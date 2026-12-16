@@ -121,15 +121,16 @@ def test_incremental_score_paste_ratio_zero():
     assert ProcessTelemetryService.calculate_incremental_score(edit_count=1, paste_ratio=0.0) == 0.80
 
 
-def test_incremental_score_paste_ratio_threshold_30():
-    """Requirement 2: Existing incremental score remains unchanged when paste ratio is 0.30."""
-    assert ProcessTelemetryService.calculate_incremental_score(edit_count=20, paste_ratio=0.30) == 1.00
-    assert ProcessTelemetryService.calculate_incremental_score(edit_count=10, paste_ratio=0.30) == 0.92
-    assert ProcessTelemetryService.calculate_incremental_score(edit_count=5, paste_ratio=0.30) == 0.85
-    assert ProcessTelemetryService.calculate_incremental_score(edit_count=1, paste_ratio=0.30) == 0.80
+def test_incremental_score_paste_ratio_threshold_40():
+    """Requirement 2: Existing incremental score remains unchanged when paste ratio <= 0.40."""
+    assert ProcessTelemetryService.calculate_incremental_score(edit_count=20, paste_ratio=0.40) == 1.00
+    assert ProcessTelemetryService.calculate_incremental_score(edit_count=10, paste_ratio=0.40) == 0.92
+    assert ProcessTelemetryService.calculate_incremental_score(edit_count=5, paste_ratio=0.40) == 0.85
+    assert ProcessTelemetryService.calculate_incremental_score(edit_count=1, paste_ratio=0.40) == 0.80
 
-    # Intermediate value below 0.30
+    # Intermediate value below 0.40
     assert ProcessTelemetryService.calculate_incremental_score(edit_count=20, paste_ratio=0.15) == 1.00
+    assert ProcessTelemetryService.calculate_incremental_score(edit_count=20, paste_ratio=0.35) == 1.00
 
 
 def test_incremental_score_paste_ratio_50():
@@ -137,8 +138,8 @@ def test_incremental_score_paste_ratio_50():
     base_score = ProcessTelemetryService.calculate_incremental_score(edit_count=20, paste_ratio=0.0)
     score_50 = ProcessTelemetryService.calculate_incremental_score(edit_count=20, paste_ratio=0.50)
 
-    # Expected factor: (1 - 0.50) / 0.70 = 0.50 / 0.70 ≈ 0.7142857
-    expected = 1.00 * ((1.0 - 0.50) / 0.70)
+    # Expected factor: (1 - 0.50) / 0.60 = 0.50 / 0.60 ≈ 0.8333333
+    expected = 1.00 * ((1.0 - 0.50) / 0.60)
     assert score_50 < base_score
     assert abs(score_50 - expected) < 1e-6
 
@@ -148,8 +149,8 @@ def test_incremental_score_paste_ratio_70():
     score_50 = ProcessTelemetryService.calculate_incremental_score(edit_count=20, paste_ratio=0.50)
     score_70 = ProcessTelemetryService.calculate_incremental_score(edit_count=20, paste_ratio=0.70)
 
-    # Expected factor: (1 - 0.70) / 0.70 = 0.30 / 0.70 ≈ 0.4285714
-    expected = 1.00 * ((1.0 - 0.70) / 0.70)
+    # Expected factor: (1 - 0.70) / 0.60 = 0.30 / 0.60 = 0.50
+    expected = 1.00 * ((1.0 - 0.70) / 0.60)
     assert score_70 < score_50
     assert abs(score_70 - expected) < 1e-6
 
@@ -167,6 +168,19 @@ def test_incremental_score_paste_ratio_100_percent():
     features = ProcessTelemetryService.compute_features("s_full_paste", events)
     assert features.paste_ratio == 1.0
     assert features.incremental_score == 0.0
+
+    # Also test Monaco simultaneous edit+paste firing for the exact same pasted block
+    t0 = datetime(2026, 1, 1, 10, 0, 0, tzinfo=timezone.utc)
+    monaco_events = [
+        ProcessEvent(session_id="s_monaco_paste", event_type="edit", delta_chars=628, paste_length=0, timestamp=t0),
+        ProcessEvent(session_id="s_monaco_paste", event_type="paste", delta_chars=628, paste_length=628, timestamp=t0 + timedelta(milliseconds=2)),
+        ProcessEvent(session_id="s_monaco_paste", event_type="run", delta_chars=0, paste_length=0, timestamp=t0 + timedelta(seconds=2)),
+    ]
+    monaco_features = ProcessTelemetryService.compute_features("s_monaco_paste", monaco_events)
+    assert monaco_features.paste_ratio == 1.0
+    assert monaco_features.incremental_score == 0.0
+    assert monaco_features.debugging_score == 0.90
+    assert monaco_features.testing_score == 0.82
 
 
 def test_missing_telemetry_does_not_produce_zero_score():

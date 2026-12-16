@@ -62,5 +62,14 @@ class Settings(BaseModel):
     weight_proc_revision: float = Field(default_factory=lambda: float(os.getenv("WEIGHT_PROC_REVISION", "0.25")))
     weight_proc_testing: float = Field(default_factory=lambda: float(os.getenv("WEIGHT_PROC_TESTING", "0.15")))
 
+    # JWT Authentication Settings
+    jwt_secret_key: str = Field(
+        default_factory=lambda: os.getenv("JWT_SECRET_KEY", "deepmisconception-dev-jwt-secret-key-2026")
+    )
+    jwt_algorithm: str = "HS256"
+    jwt_access_token_expire_minutes: int = Field(
+        default_factory=lambda: int(os.getenv("JWT_EXPIRE_MINUTES", "1440"))
+    )
+
 
 settings = Settings()

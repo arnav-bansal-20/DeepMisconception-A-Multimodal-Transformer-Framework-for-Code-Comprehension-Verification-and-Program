@@ -8,7 +8,7 @@ import { AssessmentResultsView } from './views/AssessmentResultsView';
 import { SessionHistoryView } from './views/SessionHistoryView';
 import { InstructorDashboardView } from './views/InstructorDashboardView';
 import { CodingSession, CodeSubmission, AuthUser } from './types';
-import { api } from './services/api';
+import { api, getAuthToken, setAuthToken, clearAuthToken } from './services/api';
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;
@@ -67,21 +67,30 @@ export const App: React.FC = () => {
   const [currentSession, setCurrentSession] = useState<CodingSession | null>(null);
   const [serverOnline, setServerOnline] = useState<boolean>(true);
 
-  // Restore authenticated user from localStorage on mount
+  // Restore & verify JWT authenticated user from localStorage on mount
   useEffect(() => {
+    const token = getAuthToken();
     const savedUser = localStorage.getItem('deepmisconception_auth_user');
-    if (savedUser) {
+    if (token && savedUser) {
       try {
         const user = JSON.parse(savedUser) as AuthUser;
         setCurrentUser(user);
-        if (user.role === 'teacher') {
-          setActiveTab('instructor');
-        } else {
-          setActiveTab('history');
-        }
+        setActiveTab(user.role === 'teacher' ? 'instructor' : 'history');
+        api.getMe().then((verifiedUser) => {
+          setCurrentUser(verifiedUser);
+          localStorage.setItem('deepmisconception_auth_user', JSON.stringify(verifiedUser));
+        }).catch(() => {
+          // Token expired or invalid
+          clearAuthToken();
+          localStorage.removeItem('deepmisconception_auth_user');
+          setCurrentUser(null);
+        });
       } catch {
-        // ignore corrupted user record
+        clearAuthToken();
+        localStorage.removeItem('deepmisconception_auth_user');
       }
+    } else if (savedUser && !token) {
+      localStorage.removeItem('deepmisconception_auth_user');
     }
   }, []);
 
@@ -135,7 +144,10 @@ export const App: React.FC = () => {
     }
   };
 
-  const handleLogin = async (user: AuthUser) => {
+  const handleLogin = async (user: AuthUser, token?: string) => {
+    if (token) {
+      setAuthToken(token);
+    }
     setCurrentUser(user);
     localStorage.setItem('deepmisconception_auth_user', JSON.stringify(user));
     if (user.role === 'teacher') {
@@ -146,6 +158,7 @@ export const App: React.FC = () => {
   };
 
   const handleLogout = () => {
+    clearAuthToken();
     setCurrentUser(null);
     localStorage.removeItem('deepmisconception_auth_user');
     setActiveTab('history');

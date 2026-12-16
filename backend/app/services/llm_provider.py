@@ -321,19 +321,22 @@ class MockLLMProvider(BaseLLMProvider):
 class GeminiProvider(BaseLLMProvider):
     """Google Gemini API provider using official google-genai SDK with structured output."""
 
-    def __init__(self, api_key: str, model_name: str = "gemini-3.5-flash"):
+    def __init__(self, api_key: str, model_name: str = "gemini-3.5-flash-lite"):
         self.api_key = api_key
         self.model_name = model_name
         from google import genai
-        self.client = genai.Client(api_key=api_key)
+        from google.genai import types
+        self.client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(timeout=15000),
+        )
 
     def generate_json(self, system_instruction: str, user_prompt: str) -> Dict[str, Any]:
         from google.genai import types
 
-        models_to_try = [self.model_name]
-        for fallback_m in ["gemini-3.5-flash", "gemini-3.8-flash", "gemini-2.5-flash"]:
-            if fallback_m not in models_to_try:
-                models_to_try.append(fallback_m)
+        models_to_try = ["gemini-3.5-flash-lite", "gemini-3.5-flash"]
+        if self.model_name and self.model_name not in models_to_try:
+            models_to_try.insert(0, self.model_name)
 
         last_error = None
         for model in models_to_try:

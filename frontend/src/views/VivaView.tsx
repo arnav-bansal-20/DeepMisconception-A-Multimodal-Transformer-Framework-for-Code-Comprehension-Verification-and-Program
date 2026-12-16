@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { RefreshCw, AlertCircle, ArrowRight, Sparkles } from 'lucide-react';
+import { RefreshCw, AlertCircle, ArrowRight } from 'lucide-react';
 import { VivaInterface } from '../components/VivaInterface';
 import { CodingSession, VivaQuestion } from '../types';
 import { api } from '../services/api';
@@ -55,27 +55,31 @@ export const VivaView: React.FC<VivaViewProps> = ({
     fetchQuestions();
   }, [session]);
 
-  const handleSubmitAnswer = async (questionId: string, answerText: string) => {
-    if (!session) return;
+  const handleSubmitAllAnswers = async (answers: Array<{ questionId: string; answerText: string }>) => {
+    if (!session || answers.length === 0) return;
     setIsSubmitting(true);
     setError(null);
     try {
-      const assessment = await api.submitVivaAnswer(questionId, answerText);
+      const resultsMap: Record<string, any> = {};
+      for (const item of answers) {
+        const assessment = await api.submitVivaAnswer(item.questionId, item.answerText);
+        resultsMap[item.questionId] = assessment;
+      }
 
       setQuestions((prev) =>
         prev.map((q) => {
-          if (q.id === questionId) {
+          if (resultsMap[q.id]) {
             return {
               ...q,
               has_answer: true,
-              assessment: assessment,
+              assessment: resultsMap[q.id],
             };
           }
           return q;
         })
       );
     } catch (err: any) {
-      setError(err.message || 'Failed to evaluate answer.');
+      setError(err.message || 'Failed to evaluate answers.');
     } finally {
       setIsSubmitting(false);
     }
@@ -120,16 +124,6 @@ export const VivaView: React.FC<VivaViewProps> = ({
         </div>
 
         <div className="flex items-center gap-3">
-          <button
-            onClick={handleRegenerateQuestions}
-            disabled={isLoading || isGenerating}
-            className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-50 to-indigo-50 hover:from-sky-100 hover:to-indigo-100 text-sky-800 border border-sky-300 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm"
-            title="Dynamically generate brand-new AI viva questions tailored to your current code submission"
-          >
-            <Sparkles className={`w-3.5 h-3.5 text-sky-600 ${isGenerating ? 'animate-spin' : ''}`} />
-            <span>{isGenerating ? 'Synthesizing with AI...' : 'Regenerate Questions (AI)'}</span>
-          </button>
-
           <button
             onClick={fetchQuestions}
             disabled={isLoading || isGenerating}
@@ -182,7 +176,7 @@ export const VivaView: React.FC<VivaViewProps> = ({
         questions={questions}
         activeQuestionIndex={activeQuestionIndex}
         onSelectQuestion={setActiveQuestionIndex}
-        onSubmitAnswer={handleSubmitAnswer}
+        onSubmitAllAnswers={handleSubmitAllAnswers}
         isSubmittingAnswer={isSubmitting}
         onRegenerateQuestions={handleRegenerateQuestions}
         isGeneratingQuestions={isGenerating}

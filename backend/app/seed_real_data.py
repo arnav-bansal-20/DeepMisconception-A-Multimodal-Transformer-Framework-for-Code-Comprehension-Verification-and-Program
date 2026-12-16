@@ -61,6 +61,16 @@ def seed_real_data(db: Session = None, clean: bool = True):
                 "name": "Dr. Michael Chang",
                 "department": "Information Science & Engineering",
             },
+            {
+                "faculty_id": "FAC-CSE-412",
+                "name": "Dr. Elena Vance",
+                "department": "Computer Science & Engineering",
+            },
+            {
+                "faculty_id": "FAC-AIML-508",
+                "name": "Prof. Vikram Mehta",
+                "department": "Artificial Intelligence & Data Science",
+            },
         ]
         for f in faculty_data:
             existing_f = db.query(Faculty).filter(Faculty.faculty_id == f["faculty_id"]).first()
@@ -127,6 +137,24 @@ def seed_real_data(db: Session = None, clean: bool = True):
                 "teacher_name": "Dr. Michael Chang",
                 "department": "Information Science & Engineering",
                 "description": "Modular design patterns, state accumulation, complexity analysis, and multi-dimensional matrix structures.",
+            },
+            {
+                "id": "class-cse-305",
+                "name": "CS305: Applied Problem Solving - Group Gamma",
+                "code": "CS305-GAMMA",
+                "teacher_id": "FAC-CSE-412",
+                "teacher_name": "Dr. Elena Vance",
+                "department": "Computer Science & Engineering",
+                "description": "Stack invariants, sliding-window optimization, and greedy interval consolidation.",
+            },
+            {
+                "id": "class-ai-402",
+                "name": "AI402: Graph Search & Dynamic Programming - Group Delta",
+                "code": "AI402-DELTA",
+                "teacher_id": "FAC-AIML-508",
+                "teacher_name": "Prof. Vikram Mehta",
+                "department": "Artificial Intelligence & Data Science",
+                "description": "Memoized dynamic programming, breadth-first graph traversal, and stateful cache eviction policies.",
             },
         ]
 
@@ -328,6 +356,197 @@ def seed_real_data(db: Session = None, clean: bool = True):
                 "sample_output": "Spiral traversal: [1, 2, 3, 6, 9, 8, 7, 4, 5]",
                 "classroom_id": "class-ise-204",
                 "classroom_name": "CS204: Object-Oriented Software Design",
+            },
+            {
+                "id": "asgn-balanced-parens",
+                "title": "Balanced Parentheses & Stack Matching",
+                "description": (
+                    "Write a function `is_balanced(expr: str) -> bool` that checks whether all brackets `()`, `[]`, and `{}` "
+                    "in a string are properly nested and matched using a LIFO stack."
+                ),
+                "starter_code": (
+                    "def is_balanced(expr: str) -> bool:\n"
+                    "    pairs = {')': '(', ']': '[', '}': '{'}\n"
+                    "    stack = []\n"
+                    "    for ch in expr:\n"
+                    "        if ch in '([{':\n"
+                    "            stack.append(ch)\n"
+                    "        elif ch in pairs:\n"
+                    "            if not stack or stack.pop() != pairs[ch]:\n"
+                    "                return False\n"
+                    "    return len(stack) == 0\n\n"
+                    "print(f'Balanced: {is_balanced(\"([{}])\")}')\n"
+                ),
+                "difficulty": "easy",
+                "concept_tags": ["stack", "strings", "matching", "edge-cases"],
+                "created_by": "Dr. Elena Vance",
+                "teacher_id": "FAC-CSE-412",
+                "sample_input": "expr = '([{}])'",
+                "sample_output": "Balanced: True",
+                "classroom_id": "class-cse-305",
+                "classroom_name": "CS305: Applied Problem Solving - Group Gamma",
+            },
+            {
+                "id": "asgn-sliding-window-max",
+                "title": "Fixed-Window Maximum Subarray Sum",
+                "description": (
+                    "Implement `max_window_sum(nums: list[int], k: int) -> int` using a sliding window of size `k` "
+                    "in O(n) time by updating the running sum as elements enter and leave the window."
+                ),
+                "starter_code": (
+                    "def max_window_sum(nums: list[int], k: int) -> int:\n"
+                    "    if k <= 0 or k > len(nums):\n"
+                    "        raise ValueError('Invalid window size')\n"
+                    "    window_sum = sum(nums[:k])\n"
+                    "    best = window_sum\n"
+                    "    for i in range(k, len(nums)):\n"
+                    "        window_sum += nums[i] - nums[i - k]\n"
+                    "        if window_sum > best:\n"
+                    "            best = window_sum\n"
+                    "    return best\n\n"
+                    "print(f'Max window sum: {max_window_sum([2, 1, 5, 1, 3, 2], 3)}')\n"
+                ),
+                "difficulty": "medium",
+                "concept_tags": ["sliding-window", "arrays", "prefix-state", "complexity"],
+                "created_by": "Dr. Elena Vance",
+                "teacher_id": "FAC-CSE-412",
+                "sample_input": "nums = [2, 1, 5, 1, 3, 2], k = 3",
+                "sample_output": "Max window sum: 9",
+                "classroom_id": "class-cse-305",
+                "classroom_name": "CS305: Applied Problem Solving - Group Gamma",
+            },
+            {
+                "id": "asgn-merge-intervals",
+                "title": "Overlapping Interval Consolidation",
+                "description": (
+                    "Write `merge_intervals(intervals: list[list[int]]) -> list[list[int]]` to sort and merge all "
+                    "overlapping `[start, end]` intervals into a minimal list of disjoint intervals."
+                ),
+                "starter_code": (
+                    "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n"
+                    "    if not intervals:\n"
+                    "        return []\n"
+                    "    intervals.sort(key=lambda x: x[0])\n"
+                    "    merged = [intervals[0][:]]\n"
+                    "    for start, end in intervals[1:]:\n"
+                    "        if start <= merged[-1][1]:\n"
+                    "            merged[-1][1] = max(merged[-1][1], end)\n"
+                    "        else:\n"
+                    "            merged.append([start, end])\n"
+                    "    return merged\n\n"
+                    "print(f'Merged: {merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]])}')\n"
+                ),
+                "difficulty": "hard",
+                "concept_tags": ["sorting", "intervals", "greedy", "boundary-merge"],
+                "created_by": "Dr. Elena Vance",
+                "teacher_id": "FAC-CSE-412",
+                "sample_input": "intervals = [[1, 3], [2, 6], [8, 10], [15, 18]]",
+                "sample_output": "Merged: [[1, 6], [8, 10], [15, 18]]",
+                "classroom_id": "class-cse-305",
+                "classroom_name": "CS305: Applied Problem Solving - Group Gamma",
+            },
+            {
+                "id": "asgn-fib-memo",
+                "title": "Top-Down Memoized Fibonacci Sequence",
+                "description": (
+                    "Implement `fib_memo(n: int, memo: dict[int, int] | None = None) -> int` using top-down memoization "
+                    "to eliminate redundant recursive subproblem evaluations."
+                ),
+                "starter_code": (
+                    "def fib_memo(n: int, memo: dict[int, int] | None = None) -> int:\n"
+                    "    if memo is None:\n"
+                    "        memo = {}\n"
+                    "    if n <= 1:\n"
+                    "        return n\n"
+                    "    if n in memo:\n"
+                    "        return memo[n]\n"
+                    "    memo[n] = fib_memo(n - 1, memo) + fib_memo(n - 2, memo)\n"
+                    "    return memo[n]\n\n"
+                    "print(f'Fib(10): {fib_memo(10)}')\n"
+                ),
+                "difficulty": "easy",
+                "concept_tags": ["dynamic-programming", "memoization", "recursion", "caching"],
+                "created_by": "Prof. Vikram Mehta",
+                "teacher_id": "FAC-AIML-508",
+                "sample_input": "n = 10",
+                "sample_output": "Fib(10): 55",
+                "classroom_id": "class-ai-402",
+                "classroom_name": "AI402: Graph Search & Dynamic Programming - Group Delta",
+            },
+            {
+                "id": "asgn-bfs-shortest-path",
+                "title": "Unweighted Graph Shortest Path via BFS",
+                "description": (
+                    "Implement `shortest_path_length(graph: dict[str, list[str]], start: str, goal: str) -> int` "
+                    "using Breadth-First Search with a queue and visited set to return the minimum edge distance, or -1 if unreachable."
+                ),
+                "starter_code": (
+                    "from collections import deque\n\n"
+                    "def shortest_path_length(graph: dict[str, list[str]], start: str, goal: str) -> int:\n"
+                    "    if start == goal:\n"
+                    "        return 0\n"
+                    "    visited = {start}\n"
+                    "    queue = deque([(start, 0)])\n"
+                    "    while queue:\n"
+                    "        node, dist = queue.popleft()\n"
+                    "        for nxt in graph.get(node, []):\n"
+                    "            if nxt == goal:\n"
+                    "                return dist + 1\n"
+                    "            if nxt not in visited:\n"
+                    "                visited.add(nxt)\n"
+                    "                queue.append((nxt, dist + 1))\n"
+                    "    return -1\n\n"
+                    "g = {'A': ['B', 'C'], 'B': ['D'], 'C': ['D'], 'D': []}\n"
+                    "print(f'Shortest distance: {shortest_path_length(g, \"A\", \"D\")}')\n"
+                ),
+                "difficulty": "medium",
+                "concept_tags": ["graphs", "bfs", "queue", "visited-set"],
+                "created_by": "Prof. Vikram Mehta",
+                "teacher_id": "FAC-AIML-508",
+                "sample_input": "g = {'A': ['B', 'C'], 'B': ['D'], 'C': ['D'], 'D': []}, start='A', goal='D'",
+                "sample_output": "Shortest distance: 2",
+                "classroom_id": "class-ai-402",
+                "classroom_name": "AI402: Graph Search & Dynamic Programming - Group Delta",
+            },
+            {
+                "id": "asgn-lru-cache-sim",
+                "title": "Bounded LRU Eviction Cache Simulation",
+                "description": (
+                    "Implement a `LRUCache` class supporting `get(key)` and `put(key, value)` in O(1) average time "
+                    "using `OrderedDict` to track recency and evict the least recently used entry when capacity is exceeded."
+                ),
+                "starter_code": (
+                    "from collections import OrderedDict\n\n"
+                    "class LRUCache:\n"
+                    "    def __init__(self, capacity: int):\n"
+                    "        self.capacity = capacity\n"
+                    "        self.cache = OrderedDict()\n\n"
+                    "    def get(self, key: int) -> int:\n"
+                    "        if key not in self.cache:\n"
+                    "            return -1\n"
+                    "        self.cache.move_to_end(key)\n"
+                    "        return self.cache[key]\n\n"
+                    "    def put(self, key: int, value: int) -> None:\n"
+                    "        if key in self.cache:\n"
+                    "            self.cache.move_to_end(key)\n"
+                    "        self.cache[key] = value\n"
+                    "        if len(self.cache) > self.capacity:\n"
+                    "            self.cache.popitem(last=False)\n\n"
+                    "c = LRUCache(2)\n"
+                    "c.put(1, 10)\n"
+                    "c.put(2, 20)\n"
+                    "c.get(1)\n"
+                    "c.put(3, 30)\n"
+                    "print(f'Key 2 after eviction: {c.get(2)}')\n"
+                ),
+                "difficulty": "hard",
+                "concept_tags": ["oop", "ordered-dict", "eviction-policy", "state-management"],
+                "created_by": "Prof. Vikram Mehta",
+                "teacher_id": "FAC-AIML-508",
+                "sample_input": "capacity=2, put(1,10), put(2,20), get(1), put(3,30), get(2)",
+                "sample_output": "Key 2 after eviction: -1",
+                "classroom_id": "class-ai-402",
+                "classroom_name": "AI402: Graph Search & Dynamic Programming - Group Delta",
             },
         ]
 

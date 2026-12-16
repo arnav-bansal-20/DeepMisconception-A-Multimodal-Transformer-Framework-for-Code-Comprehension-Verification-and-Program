@@ -76,7 +76,7 @@ def submit_code(sub_in: CodeSubmissionCreate, db: Session = Depends(get_db)):
             )
             for old_q in unanswered_qs:
                 db.delete(old_q)
-            db.flush()
+            db.commit()
 
             q_gen = QuestionGenerator()
             qs = q_gen.generate_questions(

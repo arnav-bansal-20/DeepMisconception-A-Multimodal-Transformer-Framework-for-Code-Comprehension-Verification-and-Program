@@ -9,17 +9,21 @@ import {
   CheckCircle2,
   Users,
   BookOpen,
-  Hash
+  Hash,
+  Lock,
+  Eye,
+  EyeOff
 } from 'lucide-react';
 import { AuthUser, UserRole, Classroom } from '../types';
 import { api } from '../services/api';
 
 interface LoginViewProps {
-  onLogin: (user: AuthUser) => void;
+  onLogin: (user: AuthUser, token?: string) => void;
 }
 
 export const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
   const [role, setRole] = useState<UserRole>('student');
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [classrooms, setClassrooms] = useState<Classroom[]>([]);
   const [selectedClassroomId, setSelectedClassroomId] = useState<string>('');
   
@@ -36,6 +40,10 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
   const [teacherId, setTeacherId] = useState('');
   const [teacherName, setTeacherName] = useState('');
   const [department, setDepartment] = useState('');
+
+  // Shared password field
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   // General auth error & loading state
   const [authError, setAuthError] = useState<string | null>(null);
@@ -62,7 +70,8 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
     setAuthError(null);
 
     if (role === 'student') {
-      if (!studentId.trim() || !studentName.trim()) return;
+      if (!studentId.trim() || !password) return;
+      if (authMode === 'register' && !studentName.trim()) return;
 
       let targetClassroom: Classroom | undefined;
       if (useCustomCode) {
@@ -82,47 +91,54 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
 
       setIsSubmittingAuth(true);
       try {
-        await api.registerStudent({
-          student_id: studentId.trim(),
-          name: studentName.trim(),
-          classroom_id: targetClassroom?.id,
-          classroom_name: targetClassroom?.name,
-        });
+        const res =
+          authMode === 'login'
+            ? await api.login({
+                role: 'student',
+                user_id: studentId.trim(),
+                password,
+                classroom_id: targetClassroom?.id,
+                classroom_name: targetClassroom?.name,
+              })
+            : await api.register({
+                role: 'student',
+                user_id: studentId.trim(),
+                name: studentName.trim(),
+                password,
+                classroom_id: targetClassroom?.id,
+                classroom_name: targetClassroom?.name,
+              });
 
-        onLogin({
-          role: 'student',
-          id: studentId.trim(),
-          name: studentName.trim(),
-          classroomId: targetClassroom?.id || '',
-          classroomName: targetClassroom?.name || '',
-          classroomCode: targetClassroom?.code || '',
-          teacherId: targetClassroom?.teacher_id || '',
-          teacherName: targetClassroom?.teacher_name || '',
-        });
+        onLogin(res.user, res.access_token);
       } catch (err: any) {
-        setAuthError(err.message || 'Student registration/login failed.');
+        setAuthError(err.message || 'Student authentication failed.');
       } finally {
         setIsSubmittingAuth(false);
       }
     } else {
-      if (!teacherId.trim() || !teacherName.trim()) return;
+      if (!teacherId.trim() || !password) return;
+      if (authMode === 'register' && !teacherName.trim()) return;
 
       setIsSubmittingAuth(true);
       try {
-        await api.registerFaculty({
-          faculty_id: teacherId.trim(),
-          name: teacherName.trim(),
-          department: department.trim() || 'Computer Science & Engineering',
-        });
+        const res =
+          authMode === 'login'
+            ? await api.login({
+                role: 'teacher',
+                user_id: teacherId.trim(),
+                password,
+              })
+            : await api.register({
+                role: 'teacher',
+                user_id: teacherId.trim(),
+                name: teacherName.trim(),
+                password,
+                department: department.trim() || 'Computer Science & Engineering',
+              });
 
-        onLogin({
-          role: 'teacher',
-          id: teacherId.trim(),
-          name: teacherName.trim(),
-          department: department.trim(),
-        });
+        onLogin(res.user, res.access_token);
       } catch (err: any) {
-        setAuthError(err.message || 'Faculty registration/login failed.');
+        setAuthError(err.message || 'Faculty authentication failed.');
       } finally {
         setIsSubmittingAuth(false);
       }
@@ -155,14 +171,14 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-sky-500 via-indigo-500 to-cyan-500" />
 
           {/* Role Selection Switcher */}
-          <div className="space-y-2 mb-6">
+          <div className="space-y-2 mb-4">
             <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 text-center">
               Select Your Academic Role
             </label>
             <div className="grid grid-cols-2 gap-3 p-1 bg-slate-100 rounded-2xl border border-slate-200">
               <button
                 type="button"
-                onClick={() => setRole('student')}
+                onClick={() => { setRole('student'); setAuthError(null); }}
                 className={`flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold transition-all ${
                   role === 'student'
                     ? 'bg-sky-600 text-white shadow-sm'
@@ -175,7 +191,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
 
               <button
                 type="button"
-                onClick={() => setRole('teacher')}
+                onClick={() => { setRole('teacher'); setAuthError(null); }}
                 className={`flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold transition-all ${
                   role === 'teacher'
                     ? 'bg-indigo-600 text-white shadow-sm'
@@ -186,6 +202,32 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
                 <span>Teacher / Faculty</span>
               </button>
             </div>
+          </div>
+
+          {/* Auth Mode Switcher (Sign In / Create Account) */}
+          <div className="grid grid-cols-2 gap-2 mb-5 p-1 bg-slate-50 rounded-xl border border-slate-200">
+            <button
+              type="button"
+              onClick={() => { setAuthMode('login'); setAuthError(null); }}
+              className={`py-1.5 rounded-lg text-[11px] font-bold transition-all ${
+                authMode === 'login'
+                  ? 'bg-white text-slate-900 shadow-sm border border-slate-200'
+                  : 'text-slate-500 hover:text-slate-800'
+              }`}
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              onClick={() => { setAuthMode('register'); setAuthError(null); }}
+              className={`py-1.5 rounded-lg text-[11px] font-bold transition-all ${
+                authMode === 'register'
+                  ? 'bg-white text-slate-900 shadow-sm border border-slate-200'
+                  : 'text-slate-500 hover:text-slate-800'
+              }`}
+            >
+              Create Account
+            </button>
           </div>
 
           {/* Login Form */}
@@ -272,24 +314,26 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-700 mb-1">
-                    Full Name
-                  </label>
-                  <div className="relative">
-                    <BookOpen className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="text"
-                      required
-                      value={studentName}
-                      onChange={(e) => setStudentName(e.target.value)}
-                      onInvalid={(e) => (e.target as HTMLInputElement).setCustomValidity('Enter Full Name')}
-                      onInput={(e) => (e.target as HTMLInputElement).setCustomValidity('')}
-                      placeholder="Enter Full Name"
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white"
-                    />
+                {authMode === 'register' && (
+                  <div>
+                    <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-700 mb-1">
+                      Full Name
+                    </label>
+                    <div className="relative">
+                      <BookOpen className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        required
+                        value={studentName}
+                        onChange={(e) => setStudentName(e.target.value)}
+                        onInvalid={(e) => (e.target as HTMLInputElement).setCustomValidity('Enter Full Name')}
+                        onInput={(e) => (e.target as HTMLInputElement).setCustomValidity('')}
+                        placeholder="Enter Full Name"
+                        className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white"
+                      />
+                    </div>
                   </div>
-                </div>
+                )}
               </>
             ) : (
               <>
@@ -312,42 +356,75 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-700 mb-1">
-                    Faculty Full Name
-                  </label>
-                  <div className="relative">
-                    <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="text"
-                      required
-                      value={teacherName}
-                      onChange={(e) => setTeacherName(e.target.value)}
-                      onInvalid={(e) => (e.target as HTMLInputElement).setCustomValidity('Enter Faculty Name')}
-                      onInput={(e) => (e.target as HTMLInputElement).setCustomValidity('')}
-                      placeholder="Enter Faculty Name"
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
-                    />
-                  </div>
-                </div>
+                {authMode === 'register' && (
+                  <>
+                    <div>
+                      <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-700 mb-1">
+                        Faculty Full Name
+                      </label>
+                      <div className="relative">
+                        <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                        <input
+                          type="text"
+                          required
+                          value={teacherName}
+                          onChange={(e) => setTeacherName(e.target.value)}
+                          onInvalid={(e) => (e.target as HTMLInputElement).setCustomValidity('Enter Faculty Name')}
+                          onInput={(e) => (e.target as HTMLInputElement).setCustomValidity('')}
+                          placeholder="Enter Faculty Name"
+                          className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+                        />
+                      </div>
+                    </div>
 
-                <div>
-                  <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-700 mb-1">
-                    Academic Department
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={department}
-                    onChange={(e) => setDepartment(e.target.value)}
-                    onInvalid={(e) => (e.target as HTMLInputElement).setCustomValidity('Enter Department')}
-                    onInput={(e) => (e.target as HTMLInputElement).setCustomValidity('')}
-                    placeholder="Enter Department"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
-                  />
-                </div>
+                    <div>
+                      <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-700 mb-1">
+                        Academic Department
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={department}
+                        onChange={(e) => setDepartment(e.target.value)}
+                        onInvalid={(e) => (e.target as HTMLInputElement).setCustomValidity('Enter Department')}
+                        onInput={(e) => (e.target as HTMLInputElement).setCustomValidity('')}
+                        placeholder="Enter Department"
+                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+                      />
+                    </div>
+                  </>
+                )}
               </>
             )}
+
+            {/* Password Input (for JWT Auth) */}
+            <div>
+              <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-700 mb-1">
+                Password
+              </label>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  minLength={4}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  onInvalid={(e) => (e.target as HTMLInputElement).setCustomValidity('Enter a password (min 4 characters)')}
+                  onInput={(e) => (e.target as HTMLInputElement).setCustomValidity('')}
+                  placeholder={authMode === 'login' ? 'Enter Password (sets password on first login)' : 'Create Password (min 4 chars)'}
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-10 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  tabIndex={-1}
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
 
             {authError && (
               <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2">

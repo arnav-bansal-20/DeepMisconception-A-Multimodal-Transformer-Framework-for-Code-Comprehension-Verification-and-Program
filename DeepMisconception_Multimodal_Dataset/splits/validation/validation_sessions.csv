@@ -1,0 +1,771 @@
+session_id,scenario_family_id,concept_area,ground_truth_label,evidence_status,code_correctness_status,num_viva_questions,n_process_events,duration_s,n_errors,n_tests,final_state_pass,annotation_confidence
+DM_0002,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,3,10,184.0,0,3,1,0.88
+DM_0003,SF_03,Conditional statements,Possible Misconception,Insufficient Evidence,incorrect,4,14,366.0,1,1,0,0.67
+DM_0011,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,4,13,287.0,1,2,0,0.98
+DM_0022,SF_22,Sets,Possible Misconception,Sufficient Evidence,incorrect,4,14,366.0,1,1,0,0.92
+DM_0023,SF_23,Strings,Understood,Sufficient Evidence,correct,4,11,167.0,0,3,1,0.93
+DM_0024,SF_24,Strings,Understood,Sufficient Evidence,correct,4,10,169.0,0,3,1,0.92
+DM_0036,SF_36,Queue,Understood,Sufficient Evidence,correct,4,10,171.0,0,3,1,0.96
+DM_0040,SF_40,Classes and objects,Understood,Insufficient Evidence,correct,5,10,184.0,0,3,1,0.67
+DM_0053,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,5,10,188.0,0,3,1,0.93
+DM_0055,SF_55,Algorithms,Understood,Insufficient Evidence,correct,4,10,166.0,0,3,1,0.65
+DM_0067,SF_02,Variables and data types,Partial Understanding,Sufficient Evidence,partially_correct,3,13,263.0,1,2,0,0.89
+DM_0068,SF_03,Conditional statements,Partial Understanding,Sufficient Evidence,partially_correct,4,13,297.0,1,2,0,0.91
+DM_0076,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,3,12,260.0,1,2,0,0.9
+DM_0087,SF_22,Sets,Understood,Insufficient Evidence,correct,3,11,173.0,0,3,1,0.73
+DM_0088,SF_23,Strings,Understood,Insufficient Evidence,correct,5,10,169.0,0,3,1,0.7
+DM_0089,SF_24,Strings,Possible Misconception,Sufficient Evidence,incorrect,5,14,453.0,1,1,0,0.93
+DM_0101,SF_36,Queue,Understood,Sufficient Evidence,correct,5,10,167.0,0,3,1,0.94
+DM_0105,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,3,10,174.0,0,3,1,0.89
+DM_0118,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,4,10,184.0,0,3,1,0.92
+DM_0120,SF_55,Algorithms,Partial Understanding,Sufficient Evidence,partially_correct,5,12,245.0,1,2,0,0.93
+DM_0132,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,10,161.0,0,3,1,0.91
+DM_0133,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,11,192.0,0,3,1,0.96
+DM_0141,SF_11,Functions,Understood,Sufficient Evidence,correct,4,10,147.0,0,3,1,0.93
+DM_0152,SF_22,Sets,Understood,Sufficient Evidence,correct,5,10,182.0,0,3,1,0.94
+DM_0153,SF_23,Strings,Understood,Insufficient Evidence,correct,5,10,167.0,0,3,1,0.71
+DM_0154,SF_24,Strings,Understood,Sufficient Evidence,correct,5,11,189.0,0,3,1,0.94
+DM_0166,SF_36,Queue,Understood,Sufficient Evidence,correct,5,10,135.0,0,3,1,0.93
+DM_0170,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,10,177.0,0,3,1,0.94
+DM_0183,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,3,10,155.0,0,3,1,0.89
+DM_0185,SF_55,Algorithms,Partial Understanding,Sufficient Evidence,partially_correct,4,13,287.0,1,2,0,0.93
+DM_0197,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,10,153.0,0,3,1,0.96
+DM_0198,SF_03,Conditional statements,Possible Misconception,Sufficient Evidence,incorrect,3,13,332.0,1,1,0,0.89
+DM_0206,SF_11,Functions,Understood,Sufficient Evidence,correct,4,10,146.0,0,3,1,0.93
+DM_0217,SF_22,Sets,Partial Understanding,Sufficient Evidence,partially_correct,5,12,270.0,1,2,0,0.95
+DM_0218,SF_23,Strings,Understood,Sufficient Evidence,correct,3,10,166.0,0,3,1,0.88
+DM_0219,SF_24,Strings,Understood,Sufficient Evidence,correct,3,10,154.0,0,3,1,0.9
+DM_0231,SF_36,Queue,Possible Misconception,Sufficient Evidence,incorrect,4,13,416.0,1,1,0,0.98
+DM_0235,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,4,11,172.0,0,3,1,0.92
+DM_0248,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,4,11,179.0,0,3,1,0.96
+DM_0250,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,10,177.0,0,3,1,0.95
+DM_0262,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,3,10,174.0,0,3,1,0.88
+DM_0263,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,168.0,0,3,1,0.89
+DM_0271,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,5,13,244.0,1,2,0,0.95
+DM_0282,SF_22,Sets,Understood,Sufficient Evidence,correct,5,10,185.0,0,3,1,0.95
+DM_0283,SF_23,Strings,Understood,Sufficient Evidence,correct,5,10,172.0,0,3,1,0.94
+DM_0284,SF_24,Strings,Possible Misconception,Sufficient Evidence,incorrect,5,14,334.0,1,1,0,0.94
+DM_0296,SF_36,Queue,Understood,Insufficient Evidence,correct,3,10,170.0,0,3,1,0.71
+DM_0300,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,10,152.0,0,3,1,0.94
+DM_0313,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,3,11,166.0,0,3,1,0.9
+DM_0315,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,10,192.0,0,3,1,0.94
+DM_0327,SF_02,Variables and data types,Partial Understanding,Insufficient Evidence,partially_correct,4,12,295.0,1,2,0,0.72
+DM_0328,SF_03,Conditional statements,Understood,Insufficient Evidence,correct,4,11,146.0,0,3,1,0.71
+DM_0336,SF_11,Functions,Understood,Sufficient Evidence,correct,3,10,144.0,0,3,1,0.9
+DM_0347,SF_22,Sets,Understood,Sufficient Evidence,correct,4,11,170.0,0,3,1,0.96
+DM_0348,SF_23,Strings,Understood,Sufficient Evidence,correct,5,11,157.0,0,3,1,0.95
+DM_0349,SF_24,Strings,Understood,Sufficient Evidence,correct,5,10,165.0,0,3,1,0.94
+DM_0361,SF_36,Queue,Partial Understanding,Sufficient Evidence,partially_correct,4,12,280.0,1,2,0,0.96
+DM_0365,SF_40,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,4,12,229.0,1,2,0,0.92
+DM_0378,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,5,10,164.0,0,3,1,0.94
+DM_0380,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,10,184.0,0,3,1,0.95
+DM_0392,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,3,10,171.0,0,3,1,0.9
+DM_0393,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,4,10,145.0,0,3,1,0.92
+DM_0401,SF_11,Functions,Understood,Sufficient Evidence,correct,4,10,170.0,0,3,1,0.92
+DM_0412,SF_22,Sets,Understood,Sufficient Evidence,correct,3,10,185.0,0,3,1,0.9
+DM_0413,SF_23,Strings,Understood,Sufficient Evidence,correct,4,10,171.0,0,3,1,0.91
+DM_0414,SF_24,Strings,Understood,Sufficient Evidence,correct,5,11,161.0,0,3,1,0.97
+DM_0426,SF_36,Queue,Understood,Sufficient Evidence,correct,4,10,161.0,0,3,1,0.91
+DM_0430,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,11,186.0,0,3,1,0.98
+DM_0443,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,5,10,165.0,0,3,1,0.94
+DM_0445,SF_55,Algorithms,Understood,Insufficient Evidence,correct,3,10,152.0,0,3,1,0.62
+DM_0457,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,10,165.0,0,3,1,0.93
+DM_0458,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,182.0,0,3,1,0.89
+DM_0466,SF_11,Functions,Understood,Sufficient Evidence,correct,4,11,204.0,0,3,1,0.93
+DM_0477,SF_22,Sets,Partial Understanding,Sufficient Evidence,partially_correct,4,12,258.0,1,2,0,0.97
+DM_0478,SF_23,Strings,Understood,Sufficient Evidence,correct,5,10,162.0,0,3,1,0.94
+DM_0479,SF_24,Strings,Understood,Sufficient Evidence,correct,3,10,181.0,0,3,1,0.98
+DM_0491,SF_36,Queue,Understood,Sufficient Evidence,correct,3,10,154.0,0,3,1,0.9
+DM_0495,SF_40,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,5,12,239.0,1,2,0,0.95
+DM_0508,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,5,10,143.0,0,3,1,0.97
+DM_0510,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,11,182.0,0,3,1,0.93
+DM_0522,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,5,10,177.0,0,3,1,0.93
+DM_0523,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,4,10,169.0,0,3,1,0.97
+DM_0531,SF_11,Functions,Understood,Sufficient Evidence,correct,3,10,176.0,0,3,1,0.97
+DM_0542,SF_22,Sets,Understood,Sufficient Evidence,correct,5,10,191.0,0,3,1,0.93
+DM_0543,SF_23,Strings,Understood,Sufficient Evidence,correct,5,11,211.0,0,3,1,0.94
+DM_0544,SF_24,Strings,Understood,Sufficient Evidence,correct,3,10,171.0,0,3,1,0.89
+DM_0556,SF_36,Queue,Understood,Sufficient Evidence,correct,3,10,192.0,0,3,1,0.89
+DM_0560,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,3,10,180.0,0,3,1,0.9
+DM_0573,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,4,11,182.0,0,3,1,0.91
+DM_0575,SF_55,Algorithms,Partial Understanding,Sufficient Evidence,partially_correct,3,12,262.0,1,2,0,0.88
+DM_0587,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,10,177.0,0,3,1,0.97
+DM_0588,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,11,164.0,0,3,1,0.89
+DM_0596,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,4,12,253.0,1,2,0,0.93
+DM_0607,SF_22,Sets,Partial Understanding,Sufficient Evidence,partially_correct,5,12,254.0,1,2,0,0.94
+DM_0608,SF_23,Strings,Understood,Sufficient Evidence,correct,4,10,193.0,0,3,1,0.92
+DM_0609,SF_24,Strings,Possible Misconception,Sufficient Evidence,incorrect,4,14,428.0,1,1,0,0.91
+DM_0621,SF_36,Queue,Understood,Sufficient Evidence,correct,5,10,177.0,0,3,1,0.94
+DM_0625,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,4,11,202.0,0,3,1,0.93
+DM_0638,SF_53,Mathematical operations,Partial Understanding,Insufficient Evidence,partially_correct,5,12,246.0,1,2,0,0.73
+DM_0640,SF_55,Algorithms,Understood,Sufficient Evidence,correct,4,11,148.0,0,3,1,0.92
+DM_0652,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,11,166.0,0,3,1,0.93
+DM_0653,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,5,10,180.0,0,3,1,0.95
+DM_0661,SF_11,Functions,Understood,Sufficient Evidence,correct,3,10,181.0,0,3,1,0.96
+DM_0672,SF_22,Sets,Understood,Insufficient Evidence,correct,4,10,151.0,0,3,1,0.65
+DM_0673,SF_23,Strings,Understood,Sufficient Evidence,correct,3,10,178.0,0,3,1,0.96
+DM_0674,SF_24,Strings,Understood,Sufficient Evidence,correct,5,10,159.0,0,3,1,0.93
+DM_0686,SF_36,Queue,Understood,Sufficient Evidence,correct,5,10,159.0,0,3,1,0.97
+DM_0690,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,10,169.0,0,3,1,0.95
+DM_0703,SF_53,Mathematical operations,Partial Understanding,Insufficient Evidence,partially_correct,4,13,258.0,1,2,0,0.64
+DM_0705,SF_55,Algorithms,Understood,Sufficient Evidence,correct,4,10,173.0,0,3,1,0.92
+DM_0717,SF_02,Variables and data types,Partial Understanding,Insufficient Evidence,partially_correct,4,12,244.0,1,2,0,0.65
+DM_0718,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,155.0,0,3,1,0.89
+DM_0726,SF_11,Functions,Understood,Sufficient Evidence,correct,5,10,172.0,0,3,1,0.96
+DM_0737,SF_22,Sets,Partial Understanding,Sufficient Evidence,partially_correct,3,12,256.0,1,2,0,0.88
+DM_0738,SF_23,Strings,Partial Understanding,Sufficient Evidence,partially_correct,5,13,260.0,1,2,0,0.94
+DM_0739,SF_24,Strings,Understood,Insufficient Evidence,correct,3,10,164.0,0,3,1,0.71
+DM_0751,SF_36,Queue,Understood,Sufficient Evidence,correct,5,10,172.0,0,3,1,0.94
+DM_0755,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,10,172.0,0,3,1,0.94
+DM_0768,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,3,10,170.0,0,3,1,0.89
+DM_0770,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,10,156.0,0,3,1,0.89
+DM_0782,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,10,172.0,0,3,1,0.91
+DM_0783,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,5,10,153.0,0,3,1,0.94
+DM_0791,SF_11,Functions,Understood,Sufficient Evidence,correct,5,10,192.0,0,3,1,0.95
+DM_0802,SF_22,Sets,Understood,Sufficient Evidence,correct,5,10,167.0,0,3,1,0.95
+DM_0803,SF_23,Strings,Understood,Sufficient Evidence,correct,5,10,157.0,0,3,1,0.94
+DM_0804,SF_24,Strings,Understood,Sufficient Evidence,correct,3,10,148.0,0,3,1,0.89
+DM_0816,SF_36,Queue,Understood,Sufficient Evidence,correct,4,10,190.0,0,3,1,0.98
+DM_0820,SF_40,Classes and objects,Understood,Insufficient Evidence,correct,4,10,168.0,0,3,1,0.72
+DM_0833,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,5,11,167.0,0,3,1,0.93
+DM_0835,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,11,156.0,0,3,1,0.95
+DM_0847,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,3,10,193.0,0,3,1,0.89
+DM_0848,SF_03,Conditional statements,Partial Understanding,Sufficient Evidence,partially_correct,5,13,301.0,1,2,0,0.94
+DM_0856,SF_11,Functions,Understood,Sufficient Evidence,correct,3,10,158.0,0,3,1,0.88
+DM_0867,SF_22,Sets,Understood,Sufficient Evidence,correct,5,10,169.0,0,3,1,0.94
+DM_0868,SF_23,Strings,Understood,Sufficient Evidence,correct,3,10,165.0,0,3,1,0.9
+DM_0869,SF_24,Strings,Understood,Sufficient Evidence,correct,5,10,162.0,0,3,1,0.94
+DM_0881,SF_36,Queue,Understood,Sufficient Evidence,correct,3,10,144.0,0,3,1,0.89
+DM_0885,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,11,174.0,0,3,1,0.94
+DM_0898,SF_53,Mathematical operations,Partial Understanding,Sufficient Evidence,partially_correct,3,13,277.0,1,2,0,0.97
+DM_0900,SF_55,Algorithms,Understood,Sufficient Evidence,correct,4,10,195.0,0,3,1,0.92
+DM_0912,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,3,11,178.0,0,3,1,0.88
+DM_0913,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,161.0,0,3,1,0.9
+DM_0921,SF_11,Functions,Understood,Sufficient Evidence,correct,4,10,155.0,0,3,1,0.91
+DM_0932,SF_22,Sets,Understood,Sufficient Evidence,correct,3,10,155.0,0,3,1,0.9
+DM_0933,SF_23,Strings,Partial Understanding,Sufficient Evidence,partially_correct,4,13,246.0,1,2,0,0.97
+DM_0934,SF_24,Strings,Understood,Sufficient Evidence,correct,4,10,166.0,0,3,1,0.93
+DM_0946,SF_36,Queue,Understood,Sufficient Evidence,correct,5,10,155.0,0,3,1,0.93
+DM_0950,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,3,10,174.0,0,3,1,0.89
+DM_0963,SF_53,Mathematical operations,Understood,Insufficient Evidence,correct,4,10,159.0,0,3,1,0.66
+DM_0965,SF_55,Algorithms,Partial Understanding,Sufficient Evidence,partially_correct,4,12,248.0,1,2,0,0.91
+DM_0977,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,10,171.0,0,3,1,0.92
+DM_0978,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,166.0,0,3,1,0.88
+DM_0986,SF_11,Functions,Understood,Sufficient Evidence,correct,3,10,174.0,0,3,1,0.88
+DM_0997,SF_22,Sets,Possible Misconception,Sufficient Evidence,incorrect,3,13,432.0,1,1,0,0.89
+DM_0998,SF_23,Strings,Understood,Sufficient Evidence,correct,5,10,144.0,0,3,1,0.95
+DM_0999,SF_24,Strings,Understood,Sufficient Evidence,correct,4,11,173.0,0,3,1,0.91
+DM_1011,SF_36,Queue,Partial Understanding,Sufficient Evidence,partially_correct,3,13,281.0,1,2,0,0.97
+DM_1015,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,3,10,166.0,0,3,1,0.89
+DM_1028,SF_53,Mathematical operations,Possible Misconception,Sufficient Evidence,incorrect,4,13,471.0,1,1,0,0.98
+DM_1030,SF_55,Algorithms,Partial Understanding,Sufficient Evidence,partially_correct,3,12,244.0,1,2,0,0.89
+DM_1042,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,3,11,198.0,0,3,1,0.9
+DM_1043,SF_03,Conditional statements,Partial Understanding,Sufficient Evidence,partially_correct,5,12,285.0,1,2,0,0.94
+DM_1051,SF_11,Functions,Understood,Insufficient Evidence,correct,5,10,185.0,0,3,1,0.68
+DM_1062,SF_22,Sets,Understood,Sufficient Evidence,correct,4,10,180.0,0,3,1,0.92
+DM_1063,SF_23,Strings,Partial Understanding,Sufficient Evidence,partially_correct,4,12,234.0,1,2,0,0.91
+DM_1064,SF_24,Strings,Understood,Sufficient Evidence,correct,3,10,153.0,0,3,1,0.96
+DM_1076,SF_36,Queue,Partial Understanding,Sufficient Evidence,partially_correct,4,13,286.0,1,2,0,0.93
+DM_1080,SF_40,Classes and objects,Possible Misconception,Sufficient Evidence,incorrect,5,13,436.0,1,1,0,0.94
+DM_1093,SF_53,Mathematical operations,Partial Understanding,Sufficient Evidence,partially_correct,3,12,256.0,1,2,0,0.98
+DM_1095,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,10,166.0,0,3,1,0.88
+DM_1107,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,10,141.0,0,3,1,0.92
+DM_1108,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,5,10,162.0,0,3,1,0.94
+DM_1116,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,5,12,276.0,1,2,0,0.94
+DM_1127,SF_22,Sets,Understood,Sufficient Evidence,correct,5,11,174.0,0,3,1,0.94
+DM_1128,SF_23,Strings,Understood,Sufficient Evidence,correct,3,10,171.0,0,3,1,0.96
+DM_1129,SF_24,Strings,Understood,Sufficient Evidence,correct,3,10,172.0,0,3,1,0.88
+DM_1141,SF_36,Queue,Understood,Sufficient Evidence,correct,5,10,160.0,0,3,1,0.95
+DM_1145,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,4,10,177.0,0,3,1,0.91
+DM_1158,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,5,10,145.0,0,3,1,0.97
+DM_1160,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,11,157.0,0,3,1,0.9
+DM_1172,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,5,10,163.0,0,3,1,0.93
+DM_1173,SF_03,Conditional statements,Partial Understanding,Sufficient Evidence,partially_correct,4,12,296.0,1,2,0,0.98
+DM_1181,SF_11,Functions,Partial Understanding,Insufficient Evidence,partially_correct,5,12,230.0,1,2,0,0.68
+DM_1192,SF_22,Sets,Possible Misconception,Sufficient Evidence,incorrect,4,14,464.0,1,1,0,0.91
+DM_1193,SF_23,Strings,Understood,Sufficient Evidence,correct,4,10,126.0,0,3,1,0.98
+DM_1194,SF_24,Strings,Partial Understanding,Sufficient Evidence,partially_correct,5,12,271.0,1,2,0,0.97
+DM_1206,SF_36,Queue,Understood,Sufficient Evidence,correct,3,10,178.0,0,3,1,0.96
+DM_1210,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,10,166.0,0,3,1,0.95
+DM_1223,SF_53,Mathematical operations,Partial Understanding,Sufficient Evidence,partially_correct,3,12,248.0,1,2,0,0.89
+DM_1225,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,10,132.0,0,3,1,0.98
+DM_1237,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,3,10,188.0,0,3,1,0.89
+DM_1238,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,5,10,167.0,0,3,1,0.95
+DM_1246,SF_11,Functions,Understood,Sufficient Evidence,correct,4,10,171.0,0,3,1,0.92
+DM_1257,SF_22,Sets,Understood,Sufficient Evidence,correct,3,10,171.0,0,3,1,0.98
+DM_1258,SF_23,Strings,Understood,Sufficient Evidence,correct,4,10,161.0,0,3,1,0.91
+DM_1259,SF_24,Strings,Understood,Sufficient Evidence,correct,4,10,135.0,0,3,1,0.92
+DM_1271,SF_36,Queue,Understood,Sufficient Evidence,correct,5,10,182.0,0,3,1,0.94
+DM_1275,SF_40,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,3,12,216.0,1,2,0,0.9
+DM_1288,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,4,10,154.0,0,3,1,0.92
+DM_1290,SF_55,Algorithms,Understood,Insufficient Evidence,correct,5,10,185.0,0,3,1,0.68
+DM_1302,SF_02,Variables and data types,Partial Understanding,Sufficient Evidence,partially_correct,4,12,266.0,1,2,0,0.91
+DM_1303,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,4,11,184.0,0,3,1,0.92
+DM_1311,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,4,12,270.0,1,2,0,0.91
+DM_1322,SF_22,Sets,Understood,Sufficient Evidence,correct,3,11,156.0,0,3,1,0.9
+DM_1323,SF_23,Strings,Possible Misconception,Sufficient Evidence,incorrect,3,13,395.0,1,1,0,0.96
+DM_1324,SF_24,Strings,Understood,Sufficient Evidence,correct,4,10,157.0,0,3,1,0.97
+DM_1336,SF_36,Queue,Partial Understanding,Sufficient Evidence,partially_correct,3,13,278.0,1,2,0,0.89
+DM_1340,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,11,164.0,0,3,1,0.98
+DM_1353,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,4,11,156.0,0,3,1,0.92
+DM_1355,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,10,151.0,0,3,1,0.89
+DM_1367,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,11,180.0,0,3,1,0.93
+DM_1368,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,176.0,0,3,1,0.88
+DM_1376,SF_11,Functions,Understood,Sufficient Evidence,correct,4,10,175.0,0,3,1,0.91
+DM_1387,SF_22,Sets,Understood,Sufficient Evidence,correct,5,10,163.0,0,3,1,0.93
+DM_1388,SF_23,Strings,Understood,Sufficient Evidence,correct,3,10,168.0,0,3,1,0.89
+DM_1389,SF_24,Strings,Partial Understanding,Insufficient Evidence,partially_correct,4,12,273.0,1,2,0,0.7
+DM_1401,SF_36,Queue,Understood,Sufficient Evidence,correct,5,11,184.0,0,3,1,0.95
+DM_1405,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,4,10,159.0,0,3,1,0.91
+DM_1418,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,4,11,180.0,0,3,1,0.92
+DM_1420,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,10,151.0,0,3,1,0.88
+DM_1432,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,3,10,157.0,0,3,1,0.89
+DM_1433,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,188.0,0,3,1,0.89
+DM_1441,SF_11,Functions,Understood,Sufficient Evidence,correct,3,10,167.0,0,3,1,0.89
+DM_1452,SF_22,Sets,Understood,Sufficient Evidence,correct,3,11,175.0,0,3,1,0.96
+DM_1453,SF_23,Strings,Understood,Sufficient Evidence,correct,3,10,147.0,0,3,1,0.9
+DM_1454,SF_24,Strings,Possible Misconception,Insufficient Evidence,incorrect,4,13,444.0,1,1,0,0.66
+DM_1466,SF_36,Queue,Understood,Sufficient Evidence,correct,3,10,143.0,0,3,1,0.88
+DM_1470,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,3,10,164.0,0,3,1,0.9
+DM_1483,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,3,10,135.0,0,3,1,0.89
+DM_1485,SF_55,Algorithms,Possible Misconception,Sufficient Evidence,incorrect,5,13,481.0,1,1,0,0.94
+DM_1497,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,11,146.0,0,3,1,0.91
+DM_1498,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,150.0,0,3,1,0.88
+DM_1506,SF_11,Functions,Possible Misconception,Sufficient Evidence,incorrect,3,13,453.0,1,1,0,0.97
+DM_1517,SF_22,Sets,Possible Misconception,Sufficient Evidence,incorrect,3,14,379.0,1,1,0,0.97
+DM_1518,SF_23,Strings,Understood,Sufficient Evidence,correct,5,10,149.0,0,3,1,0.96
+DM_1519,SF_24,Strings,Understood,Sufficient Evidence,correct,5,10,181.0,0,3,1,0.97
+DM_1531,SF_36,Queue,Understood,Sufficient Evidence,correct,5,10,147.0,0,3,1,0.94
+DM_1535,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,10,161.0,0,3,1,0.95
+DM_1548,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,3,10,155.0,0,3,1,0.89
+DM_1550,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,10,169.0,0,3,1,0.94
+DM_1562,SF_02,Variables and data types,Partial Understanding,Sufficient Evidence,partially_correct,5,12,266.0,1,2,0,0.93
+DM_1563,SF_03,Conditional statements,Possible Misconception,Sufficient Evidence,incorrect,3,13,375.0,1,1,0,0.88
+DM_1571,SF_11,Functions,Understood,Sufficient Evidence,correct,3,11,171.0,0,3,1,0.9
+DM_1582,SF_22,Sets,Possible Misconception,Sufficient Evidence,incorrect,5,14,374.0,1,1,0,0.97
+DM_1583,SF_23,Strings,Possible Misconception,Sufficient Evidence,incorrect,3,13,425.0,1,1,0,0.9
+DM_1584,SF_24,Strings,Possible Misconception,Sufficient Evidence,incorrect,4,14,437.0,1,1,0,0.91
+DM_1596,SF_36,Queue,Understood,Insufficient Evidence,correct,4,10,169.0,0,3,1,0.67
+DM_1600,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,4,10,169.0,0,3,1,0.96
+DM_1613,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,3,10,170.0,0,3,1,0.9
+DM_1615,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,10,174.0,0,3,1,0.98
+DM_1627,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,5,10,156.0,0,3,1,0.94
+DM_1628,SF_03,Conditional statements,Partial Understanding,Sufficient Evidence,partially_correct,3,12,250.0,1,2,0,0.97
+DM_1636,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,5,13,288.0,1,2,0,0.95
+DM_1647,SF_22,Sets,Partial Understanding,Sufficient Evidence,partially_correct,5,13,292.0,1,2,0,0.95
+DM_1648,SF_23,Strings,Understood,Sufficient Evidence,correct,5,10,187.0,0,3,1,0.94
+DM_1649,SF_24,Strings,Understood,Sufficient Evidence,correct,3,10,166.0,0,3,1,0.89
+DM_1661,SF_36,Queue,Partial Understanding,Sufficient Evidence,partially_correct,4,12,236.0,1,2,0,0.92
+DM_1665,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,4,10,151.0,0,3,1,0.93
+DM_1678,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,5,10,174.0,0,3,1,0.93
+DM_1680,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,11,186.0,0,3,1,0.96
+DM_1692,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,3,10,151.0,0,3,1,0.89
+DM_1693,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,152.0,0,3,1,0.89
+DM_1701,SF_11,Functions,Possible Misconception,Sufficient Evidence,incorrect,3,13,427.0,1,1,0,0.88
+DM_1712,SF_22,Sets,Understood,Sufficient Evidence,correct,3,10,188.0,0,3,1,0.98
+DM_1713,SF_23,Strings,Understood,Sufficient Evidence,correct,3,10,172.0,0,3,1,0.9
+DM_1714,SF_24,Strings,Understood,Sufficient Evidence,correct,4,11,177.0,0,3,1,0.96
+DM_1726,SF_36,Queue,Understood,Sufficient Evidence,correct,5,10,157.0,0,3,1,0.95
+DM_1730,SF_40,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,3,12,250.0,1,2,0,0.9
+DM_1743,SF_53,Mathematical operations,Partial Understanding,Insufficient Evidence,partially_correct,3,12,272.0,1,2,0,0.61
+DM_1745,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,10,140.0,0,3,1,0.93
+DM_1757,SF_02,Variables and data types,Understood,Insufficient Evidence,correct,4,10,173.0,0,3,1,0.69
+DM_1758,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,11,176.0,0,3,1,0.9
+DM_1766,SF_11,Functions,Understood,Sufficient Evidence,correct,5,10,151.0,0,3,1,0.93
+DM_1777,SF_22,Sets,Understood,Sufficient Evidence,correct,3,11,201.0,0,3,1,0.9
+DM_1778,SF_23,Strings,Understood,Sufficient Evidence,correct,4,10,178.0,0,3,1,0.97
+DM_1779,SF_24,Strings,Partial Understanding,Sufficient Evidence,partially_correct,3,12,266.0,1,2,0,0.89
+DM_1791,SF_36,Queue,Understood,Sufficient Evidence,correct,4,10,184.0,0,3,1,0.93
+DM_1795,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,3,10,169.0,0,3,1,0.9
+DM_1808,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,4,11,142.0,0,3,1,0.91
+DM_1810,SF_55,Algorithms,Partial Understanding,Sufficient Evidence,partially_correct,4,13,309.0,1,2,0,0.92
+DM_1822,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,11,195.0,0,3,1,0.92
+DM_1823,SF_03,Conditional statements,Partial Understanding,Sufficient Evidence,partially_correct,3,12,260.0,1,2,0,0.89
+DM_1831,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,4,13,274.0,1,2,0,0.91
+DM_1842,SF_22,Sets,Understood,Sufficient Evidence,correct,5,10,165.0,0,3,1,0.95
+DM_1843,SF_23,Strings,Partial Understanding,Sufficient Evidence,partially_correct,3,12,269.0,1,2,0,0.96
+DM_1844,SF_24,Strings,Partial Understanding,Sufficient Evidence,partially_correct,5,13,309.0,1,2,0,0.95
+DM_1856,SF_36,Queue,Partial Understanding,Sufficient Evidence,partially_correct,4,12,270.0,1,2,0,0.97
+DM_1860,SF_40,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,5,12,257.0,1,2,0,0.93
+DM_1873,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,3,10,172.0,0,3,1,0.88
+DM_1875,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,10,128.0,0,3,1,0.88
+DM_1887,SF_02,Variables and data types,Understood,Insufficient Evidence,correct,3,10,136.0,0,3,1,0.62
+DM_1888,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,5,10,150.0,0,3,1,0.96
+DM_1896,SF_11,Functions,Understood,Sufficient Evidence,correct,5,10,158.0,0,3,1,0.94
+DM_1907,SF_22,Sets,Understood,Sufficient Evidence,correct,4,10,166.0,0,3,1,0.92
+DM_1908,SF_23,Strings,Understood,Sufficient Evidence,correct,5,10,159.0,0,3,1,0.94
+DM_1909,SF_24,Strings,Understood,Sufficient Evidence,correct,3,10,144.0,0,3,1,0.9
+DM_1921,SF_36,Queue,Possible Misconception,Sufficient Evidence,incorrect,3,14,450.0,1,1,0,0.96
+DM_1925,SF_40,Classes and objects,Possible Misconception,Sufficient Evidence,incorrect,3,13,406.0,1,1,0,0.97
+DM_1938,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,3,11,177.0,0,3,1,0.89
+DM_1940,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,11,146.0,0,3,1,0.9
+DM_1952,SF_02,Variables and data types,Possible Misconception,Sufficient Evidence,incorrect,4,14,485.0,1,1,0,0.93
+DM_1953,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,4,10,148.0,0,3,1,0.93
+DM_1961,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,5,12,205.0,1,2,0,0.95
+DM_1972,SF_22,Sets,Partial Understanding,Sufficient Evidence,partially_correct,4,12,254.0,1,2,0,0.92
+DM_1973,SF_23,Strings,Understood,Sufficient Evidence,correct,4,10,178.0,0,3,1,0.91
+DM_1974,SF_24,Strings,Partial Understanding,Sufficient Evidence,partially_correct,5,12,278.0,1,2,0,0.95
+DM_1986,SF_36,Queue,Understood,Sufficient Evidence,correct,3,10,162.0,0,3,1,0.89
+DM_1990,SF_40,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,5,12,246.0,1,2,0,0.95
+DM_2003,SF_53,Mathematical operations,Partial Understanding,Sufficient Evidence,partially_correct,3,13,281.0,1,2,0,0.97
+DM_2005,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,11,160.0,0,3,1,0.94
+DM_2017,SF_02,Variables and data types,Understood,Insufficient Evidence,correct,3,11,175.0,0,3,1,0.62
+DM_2018,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,4,10,160.0,0,3,1,0.92
+DM_2026,SF_11,Functions,Understood,Sufficient Evidence,correct,3,10,164.0,0,3,1,0.89
+DM_2037,SF_22,Sets,Understood,Sufficient Evidence,correct,3,10,179.0,0,3,1,0.98
+DM_2038,SF_23,Strings,Understood,Sufficient Evidence,correct,4,10,152.0,0,3,1,0.93
+DM_2039,SF_24,Strings,Understood,Sufficient Evidence,correct,3,10,168.0,0,3,1,0.88
+DM_2051,SF_36,Queue,Understood,Sufficient Evidence,correct,5,11,190.0,0,3,1,0.96
+DM_2055,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,3,10,171.0,0,3,1,0.88
+DM_2068,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,4,10,160.0,0,3,1,0.92
+DM_2070,SF_55,Algorithms,Partial Understanding,Sufficient Evidence,partially_correct,4,12,254.0,1,2,0,0.91
+DM_2082,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,5,10,167.0,0,3,1,0.95
+DM_2083,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,150.0,0,3,1,0.88
+DM_2091,SF_11,Functions,Understood,Sufficient Evidence,correct,4,10,173.0,0,3,1,0.92
+DM_2102,SF_22,Sets,Understood,Insufficient Evidence,correct,5,10,174.0,0,3,1,0.67
+DM_2103,SF_23,Strings,Understood,Sufficient Evidence,correct,4,10,171.0,0,3,1,0.97
+DM_2104,SF_24,Strings,Understood,Sufficient Evidence,correct,4,10,172.0,0,3,1,0.92
+DM_2116,SF_36,Queue,Possible Misconception,Insufficient Evidence,incorrect,5,13,455.0,1,1,0,0.71
+DM_2120,SF_40,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,5,12,249.0,1,2,0,0.97
+DM_2133,SF_53,Mathematical operations,Partial Understanding,Sufficient Evidence,partially_correct,3,13,275.0,1,2,0,0.89
+DM_2135,SF_55,Algorithms,Understood,Insufficient Evidence,correct,3,10,158.0,0,3,1,0.62
+DM_2147,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,11,170.0,0,3,1,0.96
+DM_2148,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,142.0,0,3,1,0.89
+DM_2156,SF_11,Functions,Partial Understanding,Insufficient Evidence,partially_correct,5,13,309.0,1,2,0,0.64
+DM_2167,SF_22,Sets,Understood,Insufficient Evidence,correct,3,10,138.0,0,3,1,0.62
+DM_2168,SF_23,Strings,Possible Misconception,Sufficient Evidence,incorrect,3,14,424.0,1,1,0,0.89
+DM_2169,SF_24,Strings,Understood,Sufficient Evidence,correct,5,10,186.0,0,3,1,0.95
+DM_2181,SF_36,Queue,Understood,Sufficient Evidence,correct,3,11,151.0,0,3,1,0.9
+DM_2185,SF_40,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,3,13,283.0,1,2,0,0.89
+DM_2198,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,4,10,160.0,0,3,1,0.91
+DM_2200,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,11,169.0,0,3,1,0.94
+DM_2212,SF_02,Variables and data types,Partial Understanding,Sufficient Evidence,partially_correct,4,12,239.0,1,2,0,0.93
+DM_2213,SF_03,Conditional statements,Possible Misconception,Sufficient Evidence,incorrect,3,13,395.0,1,1,0,0.9
+DM_2221,SF_11,Functions,Understood,Sufficient Evidence,correct,3,10,176.0,0,3,1,0.97
+DM_2232,SF_22,Sets,Understood,Sufficient Evidence,correct,5,11,167.0,0,3,1,0.98
+DM_2233,SF_23,Strings,Partial Understanding,Sufficient Evidence,partially_correct,5,13,284.0,1,2,0,0.95
+DM_2234,SF_24,Strings,Understood,Sufficient Evidence,correct,5,11,181.0,0,3,1,0.98
+DM_2246,SF_36,Queue,Possible Misconception,Sufficient Evidence,incorrect,5,13,448.0,1,1,0,0.95
+DM_2250,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,3,10,170.0,0,3,1,0.96
+DM_2263,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,5,10,158.0,0,3,1,0.94
+DM_2265,SF_55,Algorithms,Partial Understanding,Sufficient Evidence,partially_correct,4,12,246.0,1,2,0,0.93
+DM_2277,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,3,10,156.0,0,3,1,0.89
+DM_2278,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,160.0,0,3,1,0.89
+DM_2286,SF_11,Functions,Understood,Sufficient Evidence,correct,3,10,131.0,0,3,1,0.9
+DM_2297,SF_22,Sets,Partial Understanding,Sufficient Evidence,partially_correct,5,12,247.0,1,2,0,0.93
+DM_2298,SF_23,Strings,Possible Misconception,Sufficient Evidence,incorrect,5,14,456.0,1,1,0,0.95
+DM_2299,SF_24,Strings,Understood,Insufficient Evidence,correct,3,10,176.0,0,3,1,0.62
+DM_2311,SF_36,Queue,Understood,Sufficient Evidence,correct,4,11,173.0,0,3,1,0.97
+DM_2315,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,4,10,184.0,0,3,1,0.97
+DM_2328,SF_53,Mathematical operations,Partial Understanding,Sufficient Evidence,partially_correct,4,12,240.0,1,2,0,0.92
+DM_2330,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,11,164.0,0,3,1,0.98
+DM_2342,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,10,143.0,0,3,1,0.92
+DM_2343,SF_03,Conditional statements,Partial Understanding,Insufficient Evidence,partially_correct,4,13,236.0,1,2,0,0.66
+DM_2351,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,4,13,293.0,1,2,0,0.96
+DM_2362,SF_22,Sets,Understood,Sufficient Evidence,correct,3,11,151.0,0,3,1,0.89
+DM_2363,SF_23,Strings,Understood,Sufficient Evidence,correct,4,11,174.0,0,3,1,0.92
+DM_2364,SF_24,Strings,Understood,Sufficient Evidence,correct,3,10,182.0,0,3,1,0.9
+DM_2376,SF_36,Queue,Possible Misconception,Sufficient Evidence,incorrect,5,13,503.0,1,1,0,0.93
+DM_2380,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,3,10,160.0,0,3,1,0.88
+DM_2393,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,4,10,182.0,0,3,1,0.92
+DM_2395,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,11,178.0,0,3,1,0.96
+DM_2407,SF_02,Variables and data types,Partial Understanding,Sufficient Evidence,partially_correct,4,12,261.0,1,2,0,0.96
+DM_2408,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,11,197.0,0,3,1,0.89
+DM_2416,SF_11,Functions,Possible Misconception,Sufficient Evidence,incorrect,3,13,375.0,1,1,0,0.97
+DM_2427,SF_22,Sets,Understood,Sufficient Evidence,correct,4,11,177.0,0,3,1,0.91
+DM_2428,SF_23,Strings,Partial Understanding,Sufficient Evidence,partially_correct,4,13,287.0,1,2,0,0.91
+DM_2429,SF_24,Strings,Partial Understanding,Insufficient Evidence,partially_correct,4,13,301.0,1,2,0,0.64
+DM_2441,SF_36,Queue,Understood,Sufficient Evidence,correct,3,11,152.0,0,3,1,0.9
+DM_2445,SF_40,Classes and objects,Possible Misconception,Sufficient Evidence,incorrect,5,13,430.0,1,1,0,0.94
+DM_2458,SF_53,Mathematical operations,Partial Understanding,Sufficient Evidence,partially_correct,5,12,246.0,1,2,0,0.96
+DM_2460,SF_55,Algorithms,Partial Understanding,Sufficient Evidence,partially_correct,3,13,291.0,1,2,0,0.9
+DM_2472,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,10,162.0,0,3,1,0.92
+DM_2473,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,157.0,0,3,1,0.89
+DM_2481,SF_11,Functions,Understood,Sufficient Evidence,correct,4,11,171.0,0,3,1,0.91
+DM_2492,SF_22,Sets,Partial Understanding,Sufficient Evidence,partially_correct,5,12,238.0,1,2,0,0.95
+DM_2493,SF_23,Strings,Understood,Sufficient Evidence,correct,5,10,142.0,0,3,1,0.93
+DM_2494,SF_24,Strings,Partial Understanding,Sufficient Evidence,partially_correct,5,13,266.0,1,2,0,0.97
+DM_2506,SF_36,Queue,Understood,Sufficient Evidence,correct,4,10,149.0,0,3,1,0.91
+DM_2510,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,10,141.0,0,3,1,0.97
+DM_2523,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,3,10,156.0,0,3,1,0.97
+DM_2525,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,10,177.0,0,3,1,0.89
+DM_2537,SF_02,Variables and data types,Possible Misconception,Sufficient Evidence,incorrect,4,13,335.0,1,1,0,0.92
+DM_2538,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,5,10,174.0,0,3,1,0.95
+DM_2546,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,4,13,238.0,1,2,0,0.91
+DM_2557,SF_22,Sets,Partial Understanding,Sufficient Evidence,partially_correct,5,12,267.0,1,2,0,0.95
+DM_2558,SF_23,Strings,Understood,Sufficient Evidence,correct,5,10,168.0,0,3,1,0.93
+DM_2559,SF_24,Strings,Understood,Sufficient Evidence,correct,5,10,156.0,0,3,1,0.93
+DM_2571,SF_36,Queue,Understood,Sufficient Evidence,correct,3,11,148.0,0,3,1,0.9
+DM_2575,SF_40,Classes and objects,Possible Misconception,Sufficient Evidence,incorrect,4,13,481.0,1,1,0,0.93
+DM_2588,SF_53,Mathematical operations,Understood,Insufficient Evidence,correct,4,10,176.0,0,3,1,0.69
+DM_2590,SF_55,Algorithms,Possible Misconception,Sufficient Evidence,incorrect,5,13,402.0,1,1,0,0.94
+DM_2602,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,3,10,174.0,0,3,1,0.98
+DM_2603,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,5,11,149.0,0,3,1,0.96
+DM_2611,SF_11,Functions,Understood,Sufficient Evidence,correct,3,10,188.0,0,3,1,0.89
+DM_2622,SF_22,Sets,Understood,Sufficient Evidence,correct,5,10,160.0,0,3,1,0.94
+DM_2623,SF_23,Strings,Understood,Sufficient Evidence,correct,5,10,175.0,0,3,1,0.97
+DM_2624,SF_24,Strings,Possible Misconception,Sufficient Evidence,incorrect,5,13,412.0,1,1,0,0.95
+DM_2636,SF_36,Queue,Partial Understanding,Sufficient Evidence,partially_correct,3,12,277.0,1,2,0,0.9
+DM_2640,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,3,10,152.0,0,3,1,0.89
+DM_2653,SF_53,Mathematical operations,Partial Understanding,Sufficient Evidence,partially_correct,4,12,276.0,1,2,0,0.91
+DM_2655,SF_55,Algorithms,Understood,Insufficient Evidence,correct,5,10,162.0,0,3,1,0.73
+DM_2667,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,5,10,184.0,0,3,1,0.97
+DM_2668,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,5,11,145.0,0,3,1,0.94
+DM_2676,SF_11,Functions,Understood,Sufficient Evidence,correct,5,10,153.0,0,3,1,0.94
+DM_2687,SF_22,Sets,Partial Understanding,Sufficient Evidence,partially_correct,3,12,264.0,1,2,0,0.88
+DM_2688,SF_23,Strings,Partial Understanding,Sufficient Evidence,partially_correct,3,12,266.0,1,2,0,0.89
+DM_2689,SF_24,Strings,Possible Misconception,Sufficient Evidence,incorrect,3,14,471.0,1,1,0,0.88
+DM_2701,SF_36,Queue,Understood,Sufficient Evidence,correct,4,11,198.0,0,3,1,0.92
+DM_2705,SF_40,Classes and objects,Possible Misconception,Sufficient Evidence,incorrect,3,14,360.0,1,1,0,0.89
+DM_2718,SF_53,Mathematical operations,Understood,Insufficient Evidence,correct,3,10,161.0,0,3,1,0.63
+DM_2720,SF_55,Algorithms,Possible Misconception,Sufficient Evidence,incorrect,3,13,454.0,1,1,0,0.9
+DM_2732,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,3,10,159.0,0,3,1,0.97
+DM_2733,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,5,11,176.0,0,3,1,0.94
+DM_2741,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,4,13,273.0,1,2,0,0.91
+DM_2752,SF_22,Sets,Understood,Sufficient Evidence,correct,3,10,155.0,0,3,1,0.89
+DM_2753,SF_23,Strings,Partial Understanding,Sufficient Evidence,partially_correct,3,13,296.0,1,2,0,0.88
+DM_2754,SF_24,Strings,Understood,Sufficient Evidence,correct,5,11,193.0,0,3,1,0.95
+DM_2766,SF_36,Queue,Understood,Sufficient Evidence,correct,5,10,182.0,0,3,1,0.94
+DM_2770,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,3,10,156.0,0,3,1,0.88
+DM_2783,SF_53,Mathematical operations,Partial Understanding,Insufficient Evidence,partially_correct,3,12,252.0,1,2,0,0.69
+DM_2785,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,10,160.0,0,3,1,0.9
+DM_2797,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,5,10,181.0,0,3,1,0.95
+DM_2798,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,4,10,178.0,0,3,1,0.92
+DM_2806,SF_11,Functions,Understood,Sufficient Evidence,correct,5,10,166.0,0,3,1,0.95
+DM_2817,SF_22,Sets,Understood,Insufficient Evidence,correct,5,11,158.0,0,3,1,0.68
+DM_2818,SF_23,Strings,Understood,Sufficient Evidence,correct,4,10,152.0,0,3,1,0.93
+DM_2819,SF_24,Strings,Understood,Sufficient Evidence,correct,5,10,163.0,0,3,1,0.95
+DM_2831,SF_36,Queue,Partial Understanding,Sufficient Evidence,partially_correct,3,12,236.0,1,2,0,0.97
+DM_2835,SF_40,Classes and objects,Understood,Insufficient Evidence,correct,5,10,155.0,0,3,1,0.68
+DM_2848,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,5,10,155.0,0,3,1,0.94
+DM_2850,SF_55,Algorithms,Partial Understanding,Sufficient Evidence,partially_correct,4,12,253.0,1,2,0,0.97
+DM_2862,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,3,10,167.0,0,3,1,0.96
+DM_2863,SF_03,Conditional statements,Understood,Insufficient Evidence,correct,5,10,185.0,0,3,1,0.7
+DM_2871,SF_11,Functions,Understood,Sufficient Evidence,correct,3,10,181.0,0,3,1,0.96
+DM_2882,SF_22,Sets,Understood,Sufficient Evidence,correct,5,10,190.0,0,3,1,0.96
+DM_2883,SF_23,Strings,Understood,Sufficient Evidence,correct,4,10,173.0,0,3,1,0.92
+DM_2884,SF_24,Strings,Partial Understanding,Sufficient Evidence,partially_correct,5,13,289.0,1,2,0,0.94
+DM_2896,SF_36,Queue,Partial Understanding,Sufficient Evidence,partially_correct,5,12,244.0,1,2,0,0.95
+DM_2900,SF_40,Classes and objects,Possible Misconception,Sufficient Evidence,incorrect,4,14,384.0,1,1,0,0.92
+DM_2913,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,5,11,194.0,0,3,1,0.97
+DM_2915,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,10,136.0,0,3,1,0.94
+DM_2927,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,3,10,167.0,0,3,1,0.89
+DM_2928,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,5,10,166.0,0,3,1,0.98
+DM_2936,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,4,12,238.0,1,2,0,0.92
+DM_2947,SF_22,Sets,Understood,Insufficient Evidence,correct,5,11,204.0,0,3,1,0.66
+DM_2948,SF_23,Strings,Understood,Sufficient Evidence,correct,5,10,156.0,0,3,1,0.97
+DM_2949,SF_24,Strings,Partial Understanding,Sufficient Evidence,partially_correct,3,12,262.0,1,2,0,0.89
+DM_2961,SF_36,Queue,Understood,Sufficient Evidence,correct,3,10,155.0,0,3,1,0.9
+DM_2965,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,10,155.0,0,3,1,0.95
+DM_2978,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,4,10,169.0,0,3,1,0.92
+DM_2980,SF_55,Algorithms,Partial Understanding,Sufficient Evidence,partially_correct,5,13,246.0,1,2,0,0.94
+DM_2992,SF_02,Variables and data types,Possible Misconception,Sufficient Evidence,incorrect,5,14,446.0,1,1,0,0.96
+DM_2993,SF_03,Conditional statements,Understood,Insufficient Evidence,correct,5,11,182.0,0,3,1,0.68
+DM_3001,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,4,12,319.0,1,2,0,0.93
+DM_3012,SF_22,Sets,Possible Misconception,Sufficient Evidence,incorrect,4,13,417.0,1,1,0,0.93
+DM_3013,SF_23,Strings,Partial Understanding,Sufficient Evidence,partially_correct,3,12,258.0,1,2,0,0.89
+DM_3014,SF_24,Strings,Partial Understanding,Sufficient Evidence,partially_correct,5,12,228.0,1,2,0,0.94
+DM_3026,SF_36,Queue,Understood,Sufficient Evidence,correct,3,10,186.0,0,3,1,0.89
+DM_3030,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,3,10,154.0,0,3,1,0.88
+DM_3043,SF_53,Mathematical operations,Partial Understanding,Sufficient Evidence,partially_correct,5,12,257.0,1,2,0,0.97
+DM_3045,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,10,160.0,0,3,1,0.97
+DM_3057,SF_02,Variables and data types,Understood,Insufficient Evidence,correct,5,10,163.0,0,3,1,0.67
+DM_3058,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,11,187.0,0,3,1,0.89
+DM_3066,SF_11,Functions,Understood,Sufficient Evidence,correct,3,10,166.0,0,3,1,0.9
+DM_3077,SF_22,Sets,Possible Misconception,Sufficient Evidence,incorrect,5,14,510.0,1,1,0,0.98
+DM_3078,SF_23,Strings,Understood,Sufficient Evidence,correct,5,10,170.0,0,3,1,0.97
+DM_3079,SF_24,Strings,Understood,Sufficient Evidence,correct,5,10,172.0,0,3,1,0.98
+DM_3091,SF_36,Queue,Understood,Sufficient Evidence,correct,4,10,150.0,0,3,1,0.92
+DM_3095,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,3,11,182.0,0,3,1,0.89
+DM_3108,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,4,11,177.0,0,3,1,0.91
+DM_3110,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,10,141.0,0,3,1,0.88
+DM_3122,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,10,165.0,0,3,1,0.91
+DM_3123,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,4,11,181.0,0,3,1,0.96
+DM_3131,SF_11,Functions,Understood,Sufficient Evidence,correct,5,10,171.0,0,3,1,0.95
+DM_3142,SF_22,Sets,Understood,Sufficient Evidence,correct,5,10,186.0,0,3,1,0.95
+DM_3143,SF_23,Strings,Partial Understanding,Sufficient Evidence,partially_correct,4,13,277.0,1,2,0,0.92
+DM_3144,SF_24,Strings,Possible Misconception,Sufficient Evidence,incorrect,3,13,432.0,1,1,0,0.96
+DM_3156,SF_36,Queue,Possible Misconception,Sufficient Evidence,incorrect,3,14,419.0,1,1,0,0.9
+DM_3160,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,11,189.0,0,3,1,0.94
+DM_3173,SF_53,Mathematical operations,Partial Understanding,Sufficient Evidence,partially_correct,4,13,220.0,1,2,0,0.91
+DM_3175,SF_55,Algorithms,Partial Understanding,Sufficient Evidence,partially_correct,5,12,247.0,1,2,0,0.97
+DM_3187,SF_02,Variables and data types,Partial Understanding,Sufficient Evidence,partially_correct,3,13,288.0,1,2,0,0.9
+DM_3188,SF_03,Conditional statements,Understood,Insufficient Evidence,correct,4,10,169.0,0,3,1,0.68
+DM_3196,SF_11,Functions,Understood,Sufficient Evidence,correct,3,10,159.0,0,3,1,0.96
+DM_3207,SF_22,Sets,Understood,Sufficient Evidence,correct,4,10,175.0,0,3,1,0.92
+DM_3208,SF_23,Strings,Understood,Sufficient Evidence,correct,3,10,151.0,0,3,1,0.97
+DM_3209,SF_24,Strings,Understood,Sufficient Evidence,correct,5,10,185.0,0,3,1,0.94
+DM_3221,SF_36,Queue,Understood,Sufficient Evidence,correct,4,10,153.0,0,3,1,0.92
+DM_3225,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,4,10,154.0,0,3,1,0.92
+DM_3238,SF_53,Mathematical operations,Understood,Insufficient Evidence,correct,5,10,174.0,0,3,1,0.71
+DM_3240,SF_55,Algorithms,Understood,Sufficient Evidence,correct,4,10,162.0,0,3,1,0.96
+DM_3252,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,5,10,145.0,0,3,1,0.95
+DM_3253,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,172.0,0,3,1,0.89
+DM_3261,SF_11,Functions,Understood,Sufficient Evidence,correct,3,11,143.0,0,3,1,0.89
+DM_3272,SF_22,Sets,Understood,Sufficient Evidence,correct,5,10,169.0,0,3,1,0.93
+DM_3273,SF_23,Strings,Understood,Insufficient Evidence,correct,5,10,168.0,0,3,1,0.71
+DM_3274,SF_24,Strings,Understood,Sufficient Evidence,correct,3,10,172.0,0,3,1,0.9
+DM_3286,SF_36,Queue,Understood,Sufficient Evidence,correct,3,10,178.0,0,3,1,0.9
+DM_3290,SF_40,Classes and objects,Possible Misconception,Sufficient Evidence,incorrect,5,14,429.0,1,1,0,0.96
+DM_3303,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,5,10,167.0,0,3,1,0.94
+DM_3305,SF_55,Algorithms,Understood,Insufficient Evidence,correct,4,11,180.0,0,3,1,0.65
+DM_3317,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,5,10,176.0,0,3,1,0.94
+DM_3318,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,5,10,164.0,0,3,1,0.95
+DM_3326,SF_11,Functions,Understood,Sufficient Evidence,correct,5,10,160.0,0,3,1,0.95
+DM_3337,SF_22,Sets,Partial Understanding,Sufficient Evidence,partially_correct,5,12,249.0,1,2,0,0.96
+DM_3338,SF_23,Strings,Understood,Sufficient Evidence,correct,3,11,180.0,0,3,1,0.96
+DM_3339,SF_24,Strings,Partial Understanding,Sufficient Evidence,partially_correct,3,12,229.0,1,2,0,0.89
+DM_3351,SF_36,Queue,Partial Understanding,Sufficient Evidence,partially_correct,3,12,264.0,1,2,0,0.97
+DM_3355,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,11,141.0,0,3,1,0.94
+DM_3368,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,3,10,182.0,0,3,1,0.96
+DM_3370,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,10,172.0,0,3,1,0.89
+DM_3382,SF_02,Variables and data types,Possible Misconception,Sufficient Evidence,incorrect,5,13,473.0,1,1,0,0.95
+DM_3383,SF_03,Conditional statements,Partial Understanding,Sufficient Evidence,partially_correct,4,12,280.0,1,2,0,0.92
+DM_3391,SF_11,Functions,Understood,Sufficient Evidence,correct,3,10,189.0,0,3,1,0.88
+DM_3402,SF_22,Sets,Understood,Sufficient Evidence,correct,5,10,171.0,0,3,1,0.94
+DM_3403,SF_23,Strings,Understood,Sufficient Evidence,correct,3,10,174.0,0,3,1,0.98
+DM_3404,SF_24,Strings,Partial Understanding,Sufficient Evidence,partially_correct,3,13,268.0,1,2,0,0.89
+DM_3416,SF_36,Queue,Possible Misconception,Sufficient Evidence,incorrect,4,14,471.0,1,1,0,0.91
+DM_3420,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,10,154.0,0,3,1,0.95
+DM_3433,SF_53,Mathematical operations,Possible Misconception,Sufficient Evidence,incorrect,5,13,465.0,1,1,0,0.94
+DM_3435,SF_55,Algorithms,Possible Misconception,Sufficient Evidence,incorrect,4,13,376.0,1,1,0,0.96
+DM_3447,SF_02,Variables and data types,Possible Misconception,Insufficient Evidence,incorrect,3,13,435.0,1,1,0,0.71
+DM_3448,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,11,162.0,0,3,1,0.88
+DM_3456,SF_11,Functions,Understood,Sufficient Evidence,correct,5,10,168.0,0,3,1,0.95
+DM_3467,SF_22,Sets,Understood,Sufficient Evidence,correct,4,10,191.0,0,3,1,0.97
+DM_3468,SF_23,Strings,Understood,Sufficient Evidence,correct,5,10,161.0,0,3,1,0.94
+DM_3469,SF_24,Strings,Possible Misconception,Sufficient Evidence,incorrect,5,13,418.0,1,1,0,0.95
+DM_3481,SF_36,Queue,Understood,Sufficient Evidence,correct,4,11,157.0,0,3,1,0.93
+DM_3485,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,4,10,144.0,0,3,1,0.91
+DM_3498,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,5,11,155.0,0,3,1,0.94
+DM_3500,SF_55,Algorithms,Possible Misconception,Sufficient Evidence,incorrect,5,14,490.0,1,1,0,0.95
+DM_3512,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,10,156.0,0,3,1,0.97
+DM_3513,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,4,11,178.0,0,3,1,0.97
+DM_3521,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,5,12,290.0,1,2,0,0.94
+DM_3532,SF_22,Sets,Understood,Sufficient Evidence,correct,4,10,155.0,0,3,1,0.93
+DM_3533,SF_23,Strings,Understood,Sufficient Evidence,correct,5,10,168.0,0,3,1,0.97
+DM_3534,SF_24,Strings,Partial Understanding,Sufficient Evidence,partially_correct,4,13,284.0,1,2,0,0.96
+DM_3546,SF_36,Queue,Partial Understanding,Sufficient Evidence,partially_correct,3,12,255.0,1,2,0,0.88
+DM_3550,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,10,151.0,0,3,1,0.95
+DM_3563,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,5,10,133.0,0,3,1,0.97
+DM_3565,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,10,181.0,0,3,1,0.93
+DM_3577,SF_02,Variables and data types,Partial Understanding,Sufficient Evidence,partially_correct,3,12,328.0,1,2,0,0.88
+DM_3578,SF_03,Conditional statements,Partial Understanding,Sufficient Evidence,partially_correct,3,13,241.0,1,2,0,0.9
+DM_3586,SF_11,Functions,Understood,Insufficient Evidence,correct,5,10,144.0,0,3,1,0.69
+DM_3597,SF_22,Sets,Understood,Insufficient Evidence,correct,5,10,163.0,0,3,1,0.69
+DM_3598,SF_23,Strings,Understood,Sufficient Evidence,correct,3,10,155.0,0,3,1,0.88
+DM_3599,SF_24,Strings,Understood,Sufficient Evidence,correct,4,10,152.0,0,3,1,0.92
+DM_3611,SF_36,Queue,Partial Understanding,Sufficient Evidence,partially_correct,4,12,312.0,1,2,0,0.93
+DM_3615,SF_40,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,3,13,292.0,1,2,0,0.88
+DM_3628,SF_53,Mathematical operations,Understood,Insufficient Evidence,correct,3,11,173.0,0,3,1,0.72
+DM_3630,SF_55,Algorithms,Partial Understanding,Sufficient Evidence,partially_correct,3,12,268.0,1,2,0,0.9
+DM_3642,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,10,174.0,0,3,1,0.97
+DM_3643,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,5,10,166.0,0,3,1,0.97
+DM_3651,SF_11,Functions,Understood,Insufficient Evidence,correct,5,10,177.0,0,3,1,0.73
+DM_3662,SF_22,Sets,Understood,Sufficient Evidence,correct,3,10,150.0,0,3,1,0.89
+DM_3663,SF_23,Strings,Understood,Sufficient Evidence,correct,4,10,147.0,0,3,1,0.96
+DM_3664,SF_24,Strings,Understood,Sufficient Evidence,correct,3,11,187.0,0,3,1,0.89
+DM_3676,SF_36,Queue,Possible Misconception,Sufficient Evidence,incorrect,4,13,427.0,1,1,0,0.92
+DM_3680,SF_40,Classes and objects,Understood,Insufficient Evidence,correct,4,11,170.0,0,3,1,0.72
+DM_3693,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,3,10,180.0,0,3,1,0.89
+DM_3695,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,10,153.0,0,3,1,0.94
+DM_3707,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,10,150.0,0,3,1,0.93
+DM_3708,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,4,10,161.0,0,3,1,0.91
+DM_3716,SF_11,Functions,Understood,Sufficient Evidence,correct,4,10,172.0,0,3,1,0.97
+DM_3727,SF_22,Sets,Understood,Sufficient Evidence,correct,5,10,177.0,0,3,1,0.94
+DM_3728,SF_23,Strings,Understood,Sufficient Evidence,correct,4,10,175.0,0,3,1,0.91
+DM_3729,SF_24,Strings,Understood,Sufficient Evidence,correct,3,11,176.0,0,3,1,0.9
+DM_3741,SF_36,Queue,Understood,Sufficient Evidence,correct,5,10,158.0,0,3,1,0.95
+DM_3745,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,10,169.0,0,3,1,0.97
+DM_3758,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,4,10,178.0,0,3,1,0.92
+DM_3760,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,10,153.0,0,3,1,0.9
+DM_3772,SF_02,Variables and data types,Partial Understanding,Sufficient Evidence,partially_correct,3,12,269.0,1,2,0,0.89
+DM_3773,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,157.0,0,3,1,0.97
+DM_3781,SF_11,Functions,Understood,Sufficient Evidence,correct,3,11,166.0,0,3,1,0.89
+DM_3792,SF_22,Sets,Understood,Insufficient Evidence,correct,3,10,173.0,0,3,1,0.71
+DM_3793,SF_23,Strings,Understood,Sufficient Evidence,correct,3,10,148.0,0,3,1,0.89
+DM_3794,SF_24,Strings,Understood,Sufficient Evidence,correct,5,11,156.0,0,3,1,0.95
+DM_3806,SF_36,Queue,Understood,Sufficient Evidence,correct,4,11,199.0,0,3,1,0.92
+DM_3810,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,4,10,172.0,0,3,1,0.96
+DM_3823,SF_53,Mathematical operations,Partial Understanding,Sufficient Evidence,partially_correct,3,13,303.0,1,2,0,0.9
+DM_3825,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,10,188.0,0,3,1,0.98
+DM_3837,SF_02,Variables and data types,Possible Misconception,Sufficient Evidence,incorrect,3,14,464.0,1,1,0,0.9
+DM_3838,SF_03,Conditional statements,Partial Understanding,Sufficient Evidence,partially_correct,3,13,266.0,1,2,0,0.96
+DM_3846,SF_11,Functions,Understood,Sufficient Evidence,correct,4,10,147.0,0,3,1,0.91
+DM_3857,SF_22,Sets,Possible Misconception,Sufficient Evidence,incorrect,5,13,474.0,1,1,0,0.93
+DM_3858,SF_23,Strings,Possible Misconception,Sufficient Evidence,incorrect,5,14,440.0,1,1,0,0.95
+DM_3859,SF_24,Strings,Partial Understanding,Sufficient Evidence,partially_correct,3,13,267.0,1,2,0,0.89
+DM_3871,SF_36,Queue,Understood,Sufficient Evidence,correct,4,10,167.0,0,3,1,0.93
+DM_3875,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,3,10,208.0,0,3,1,0.9
+DM_3888,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,5,10,152.0,0,3,1,0.97
+DM_3890,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,10,148.0,0,3,1,0.95
+DM_3902,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,5,10,159.0,0,3,1,0.95
+DM_3903,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,160.0,0,3,1,0.88
+DM_3911,SF_11,Functions,Understood,Sufficient Evidence,correct,3,11,200.0,0,3,1,0.9
+DM_3922,SF_22,Sets,Partial Understanding,Sufficient Evidence,partially_correct,4,13,280.0,1,2,0,0.93
+DM_3923,SF_23,Strings,Understood,Insufficient Evidence,correct,5,10,138.0,0,3,1,0.71
+DM_3924,SF_24,Strings,Understood,Sufficient Evidence,correct,3,11,150.0,0,3,1,0.9
+DM_3936,SF_36,Queue,Understood,Sufficient Evidence,correct,3,10,153.0,0,3,1,0.9
+DM_3940,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,3,10,170.0,0,3,1,0.97
+DM_3953,SF_53,Mathematical operations,Understood,Insufficient Evidence,correct,4,11,173.0,0,3,1,0.66
+DM_3955,SF_55,Algorithms,Understood,Sufficient Evidence,correct,4,10,201.0,0,3,1,0.92
+DM_3967,SF_02,Variables and data types,Partial Understanding,Sufficient Evidence,partially_correct,5,13,284.0,1,2,0,0.93
+DM_3968,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,4,10,154.0,0,3,1,0.92
+DM_3976,SF_11,Functions,Understood,Sufficient Evidence,correct,4,10,164.0,0,3,1,0.97
+DM_3987,SF_22,Sets,Understood,Sufficient Evidence,correct,5,10,189.0,0,3,1,0.95
+DM_3988,SF_23,Strings,Understood,Insufficient Evidence,correct,4,10,142.0,0,3,1,0.72
+DM_3989,SF_24,Strings,Understood,Insufficient Evidence,correct,4,10,151.0,0,3,1,0.73
+DM_4001,SF_36,Queue,Understood,Sufficient Evidence,correct,5,10,157.0,0,3,1,0.94
+DM_4005,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,10,153.0,0,3,1,0.94
+DM_4018,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,5,10,189.0,0,3,1,0.97
+DM_4020,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,10,151.0,0,3,1,0.96
+DM_4032,SF_02,Variables and data types,Possible Misconception,Sufficient Evidence,incorrect,4,14,390.0,1,1,0,0.98
+DM_4033,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,123.0,0,3,1,0.89
+DM_4041,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,3,12,282.0,1,2,0,0.96
+DM_4052,SF_22,Sets,Possible Misconception,Sufficient Evidence,incorrect,5,14,489.0,1,1,0,0.97
+DM_4053,SF_23,Strings,Partial Understanding,Sufficient Evidence,partially_correct,4,13,264.0,1,2,0,0.91
+DM_4054,SF_24,Strings,Understood,Sufficient Evidence,correct,4,10,165.0,0,3,1,0.92
+DM_4066,SF_36,Queue,Partial Understanding,Sufficient Evidence,partially_correct,4,13,276.0,1,2,0,0.92
+DM_4070,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,10,163.0,0,3,1,0.95
+DM_4083,SF_53,Mathematical operations,Partial Understanding,Sufficient Evidence,partially_correct,5,12,272.0,1,2,0,0.94
+DM_4085,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,10,137.0,0,3,1,0.95
+DM_4097,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,5,10,166.0,0,3,1,0.93
+DM_4098,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,11,169.0,0,3,1,0.89
+DM_4106,SF_11,Functions,Understood,Insufficient Evidence,correct,3,11,149.0,0,3,1,0.74
+DM_4117,SF_22,Sets,Understood,Sufficient Evidence,correct,3,10,181.0,0,3,1,0.89
+DM_4118,SF_23,Strings,Partial Understanding,Sufficient Evidence,partially_correct,4,12,249.0,1,2,0,0.92
+DM_4119,SF_24,Strings,Understood,Sufficient Evidence,correct,4,11,184.0,0,3,1,0.92
+DM_4131,SF_36,Queue,Partial Understanding,Sufficient Evidence,partially_correct,4,13,237.0,1,2,0,0.92
+DM_4135,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,4,10,171.0,0,3,1,0.92
+DM_4148,SF_53,Mathematical operations,Understood,Insufficient Evidence,correct,5,10,166.0,0,3,1,0.69
+DM_4150,SF_55,Algorithms,Possible Misconception,Sufficient Evidence,incorrect,3,13,412.0,1,1,0,0.88
+DM_4162,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,10,174.0,0,3,1,0.97
+DM_4163,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,5,10,174.0,0,3,1,0.94
+DM_4171,SF_11,Functions,Possible Misconception,Sufficient Evidence,incorrect,4,14,460.0,1,1,0,0.98
+DM_4182,SF_22,Sets,Partial Understanding,Insufficient Evidence,partially_correct,5,12,271.0,1,2,0,0.68
+DM_4183,SF_23,Strings,Understood,Insufficient Evidence,correct,4,11,170.0,0,3,1,0.71
+DM_4184,SF_24,Strings,Possible Misconception,Sufficient Evidence,incorrect,5,13,373.0,1,1,0,0.95
+DM_4196,SF_36,Queue,Partial Understanding,Sufficient Evidence,partially_correct,3,12,243.0,1,2,0,0.88
+DM_4200,SF_40,Classes and objects,Partial Understanding,Insufficient Evidence,partially_correct,3,13,249.0,1,2,0,0.62
+DM_4213,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,5,11,167.0,0,3,1,0.94
+DM_4215,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,10,178.0,0,3,1,0.94
+DM_4227,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,5,10,176.0,0,3,1,0.94
+DM_4228,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,4,11,181.0,0,3,1,0.91
+DM_4236,SF_11,Functions,Understood,Sufficient Evidence,correct,4,10,179.0,0,3,1,0.91
+DM_4247,SF_22,Sets,Partial Understanding,Sufficient Evidence,partially_correct,3,13,263.0,1,2,0,0.9
+DM_4248,SF_23,Strings,Partial Understanding,Sufficient Evidence,partially_correct,5,13,335.0,1,2,0,0.95
+DM_4249,SF_24,Strings,Partial Understanding,Sufficient Evidence,partially_correct,5,12,275.0,1,2,0,0.94
+DM_4261,SF_36,Queue,Understood,Sufficient Evidence,correct,5,10,175.0,0,3,1,0.95
+DM_4265,SF_40,Classes and objects,Understood,Insufficient Evidence,correct,4,10,155.0,0,3,1,0.67
+DM_4278,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,3,10,156.0,0,3,1,0.97
+DM_4280,SF_55,Algorithms,Understood,Sufficient Evidence,correct,4,10,174.0,0,3,1,0.91
+DM_4292,SF_02,Variables and data types,Partial Understanding,Sufficient Evidence,partially_correct,5,12,259.0,1,2,0,0.97
+DM_4293,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,165.0,0,3,1,0.88
+DM_4301,SF_11,Functions,Possible Misconception,Sufficient Evidence,incorrect,3,14,497.0,1,1,0,0.9
+DM_4312,SF_22,Sets,Understood,Sufficient Evidence,correct,3,11,186.0,0,3,1,0.9
+DM_4313,SF_23,Strings,Partial Understanding,Sufficient Evidence,partially_correct,4,13,290.0,1,2,0,0.96
+DM_4314,SF_24,Strings,Understood,Sufficient Evidence,correct,3,10,154.0,0,3,1,0.97
+DM_4326,SF_36,Queue,Understood,Sufficient Evidence,correct,5,10,146.0,0,3,1,0.94
+DM_4330,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,10,143.0,0,3,1,0.95
+DM_4343,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,3,10,180.0,0,3,1,0.98
+DM_4345,SF_55,Algorithms,Understood,Sufficient Evidence,correct,4,11,174.0,0,3,1,0.92
+DM_4357,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,5,11,180.0,0,3,1,0.95
+DM_4358,SF_03,Conditional statements,Partial Understanding,Sufficient Evidence,partially_correct,5,13,280.0,1,2,0,0.93
+DM_4366,SF_11,Functions,Possible Misconception,Sufficient Evidence,incorrect,5,13,369.0,1,1,0,0.97
+DM_4377,SF_22,Sets,Understood,Sufficient Evidence,correct,5,11,186.0,0,3,1,0.95
+DM_4378,SF_23,Strings,Understood,Sufficient Evidence,correct,5,10,179.0,0,3,1,0.93
+DM_4379,SF_24,Strings,Understood,Sufficient Evidence,correct,4,11,171.0,0,3,1,0.91
+DM_4391,SF_36,Queue,Understood,Sufficient Evidence,correct,5,11,174.0,0,3,1,0.93
+DM_4395,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,4,10,188.0,0,3,1,0.97
+DM_4408,SF_53,Mathematical operations,Understood,Insufficient Evidence,correct,5,10,169.0,0,3,1,0.68
+DM_4410,SF_55,Algorithms,Understood,Sufficient Evidence,correct,4,10,170.0,0,3,1,0.96
+DM_4422,SF_02,Variables and data types,Partial Understanding,Insufficient Evidence,partially_correct,4,12,280.0,1,2,0,0.66
+DM_4423,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,174.0,0,3,1,0.89
+DM_4431,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,5,12,249.0,1,2,0,0.93
+DM_4442,SF_22,Sets,Understood,Sufficient Evidence,correct,5,10,158.0,0,3,1,0.95
+DM_4443,SF_23,Strings,Partial Understanding,Sufficient Evidence,partially_correct,5,13,273.0,1,2,0,0.95
+DM_4444,SF_24,Strings,Understood,Sufficient Evidence,correct,5,10,136.0,0,3,1,0.94
+DM_4456,SF_36,Queue,Understood,Sufficient Evidence,correct,3,10,159.0,0,3,1,0.89
+DM_4460,SF_40,Classes and objects,Understood,Insufficient Evidence,correct,5,10,155.0,0,3,1,0.72
+DM_4473,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,5,11,158.0,0,3,1,0.93
+DM_4475,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,11,179.0,0,3,1,0.97
+DM_4487,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,5,11,204.0,0,3,1,0.94
+DM_4488,SF_03,Conditional statements,Partial Understanding,Sufficient Evidence,partially_correct,4,13,285.0,1,2,0,0.91
+DM_4496,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,3,13,271.0,1,2,0,0.89
+DM_4507,SF_22,Sets,Understood,Insufficient Evidence,correct,4,10,128.0,0,3,1,0.67
+DM_4508,SF_23,Strings,Understood,Sufficient Evidence,correct,3,11,158.0,0,3,1,0.88
+DM_4509,SF_24,Strings,Understood,Sufficient Evidence,correct,3,10,167.0,0,3,1,0.89
+DM_4521,SF_36,Queue,Understood,Sufficient Evidence,correct,5,10,167.0,0,3,1,0.95
+DM_4525,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,4,11,176.0,0,3,1,0.98
+DM_4538,SF_53,Mathematical operations,Partial Understanding,Sufficient Evidence,partially_correct,4,12,238.0,1,2,0,0.91
+DM_4540,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,10,171.0,0,3,1,0.95
+DM_4552,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,5,10,147.0,0,3,1,0.95
+DM_4553,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,167.0,0,3,1,0.89
+DM_4561,SF_11,Functions,Understood,Sufficient Evidence,correct,5,10,142.0,0,3,1,0.94
+DM_4572,SF_22,Sets,Understood,Insufficient Evidence,correct,3,10,180.0,0,3,1,0.61
+DM_4573,SF_23,Strings,Understood,Sufficient Evidence,correct,5,10,168.0,0,3,1,0.96
+DM_4574,SF_24,Strings,Understood,Sufficient Evidence,correct,5,10,171.0,0,3,1,0.96
+DM_4586,SF_36,Queue,Understood,Sufficient Evidence,correct,5,10,183.0,0,3,1,0.94
+DM_4590,SF_40,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,4,12,288.0,1,2,0,0.92
+DM_4603,SF_53,Mathematical operations,Partial Understanding,Sufficient Evidence,partially_correct,4,12,278.0,1,2,0,0.91
+DM_4605,SF_55,Algorithms,Understood,Sufficient Evidence,correct,4,10,170.0,0,3,1,0.91
+DM_4617,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,5,10,196.0,0,3,1,0.94
+DM_4618,SF_03,Conditional statements,Understood,Insufficient Evidence,correct,3,10,132.0,0,3,1,0.73
+DM_4626,SF_11,Functions,Understood,Insufficient Evidence,correct,3,11,182.0,0,3,1,0.71
+DM_4637,SF_22,Sets,Understood,Sufficient Evidence,correct,4,10,168.0,0,3,1,0.97
+DM_4638,SF_23,Strings,Understood,Sufficient Evidence,correct,4,10,183.0,0,3,1,0.96
+DM_4639,SF_24,Strings,Partial Understanding,Sufficient Evidence,partially_correct,5,13,230.0,1,2,0,0.97
+DM_4651,SF_36,Queue,Understood,Sufficient Evidence,correct,4,10,182.0,0,3,1,0.91
+DM_4655,SF_40,Classes and objects,Possible Misconception,Sufficient Evidence,incorrect,4,14,438.0,1,1,0,0.91
+DM_4668,SF_53,Mathematical operations,Possible Misconception,Sufficient Evidence,incorrect,3,13,427.0,1,1,0,0.88
+DM_4670,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,10,167.0,0,3,1,0.89
+DM_4682,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,5,10,140.0,0,3,1,0.93
+DM_4683,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,170.0,0,3,1,0.9
+DM_4691,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,3,13,283.0,1,2,0,0.96
+DM_4702,SF_22,Sets,Understood,Sufficient Evidence,correct,4,10,171.0,0,3,1,0.96
+DM_4703,SF_23,Strings,Understood,Sufficient Evidence,correct,3,10,140.0,0,3,1,0.9
+DM_4704,SF_24,Strings,Understood,Sufficient Evidence,correct,4,10,184.0,0,3,1,0.97
+DM_4716,SF_36,Queue,Understood,Sufficient Evidence,correct,5,11,177.0,0,3,1,0.94
+DM_4720,SF_40,Classes and objects,Understood,Insufficient Evidence,correct,3,10,149.0,0,3,1,0.72
+DM_4733,SF_53,Mathematical operations,Partial Understanding,Insufficient Evidence,partially_correct,5,13,267.0,1,2,0,0.64
+DM_4735,SF_55,Algorithms,Understood,Insufficient Evidence,correct,4,11,163.0,0,3,1,0.7
+DM_4747,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,3,10,162.0,0,3,1,0.89
+DM_4748,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,5,11,161.0,0,3,1,0.95
+DM_4756,SF_11,Functions,Understood,Sufficient Evidence,correct,3,10,181.0,0,3,1,0.89
+DM_4767,SF_22,Sets,Possible Misconception,Insufficient Evidence,incorrect,4,13,387.0,1,1,0,0.71
+DM_4768,SF_23,Strings,Understood,Sufficient Evidence,correct,4,11,152.0,0,3,1,0.98
+DM_4769,SF_24,Strings,Possible Misconception,Sufficient Evidence,incorrect,4,14,491.0,1,1,0,0.91
+DM_4781,SF_36,Queue,Understood,Sufficient Evidence,correct,4,11,172.0,0,3,1,0.97
+DM_4785,SF_40,Classes and objects,Understood,Insufficient Evidence,correct,5,10,155.0,0,3,1,0.68
+DM_4798,SF_53,Mathematical operations,Understood,Insufficient Evidence,correct,3,10,171.0,0,3,1,0.62
+DM_4800,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,11,163.0,0,3,1,0.89
+DM_4812,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,10,133.0,0,3,1,0.91
+DM_4813,SF_03,Conditional statements,Possible Misconception,Sufficient Evidence,incorrect,5,13,421.0,1,1,0,0.96
+DM_4821,SF_11,Functions,Partial Understanding,Sufficient Evidence,partially_correct,3,12,250.0,1,2,0,0.88
+DM_4832,SF_22,Sets,Understood,Sufficient Evidence,correct,5,10,165.0,0,3,1,0.95
+DM_4833,SF_23,Strings,Possible Misconception,Sufficient Evidence,incorrect,5,13,455.0,1,1,0,0.95
+DM_4834,SF_24,Strings,Partial Understanding,Insufficient Evidence,partially_correct,4,13,290.0,1,2,0,0.66
+DM_4846,SF_36,Queue,Understood,Sufficient Evidence,correct,4,11,196.0,0,3,1,0.97
+DM_4850,SF_40,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,5,13,241.0,1,2,0,0.94
+DM_4863,SF_53,Mathematical operations,Understood,Sufficient Evidence,correct,5,10,161.0,0,3,1,0.95
+DM_4865,SF_55,Algorithms,Understood,Sufficient Evidence,correct,3,11,186.0,0,3,1,0.89
+DM_4877,SF_02,Variables and data types,Possible Misconception,Sufficient Evidence,incorrect,5,13,496.0,1,1,0,0.95
+DM_4878,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,5,10,141.0,0,3,1,0.96
+DM_4886,SF_11,Functions,Understood,Sufficient Evidence,correct,3,11,165.0,0,3,1,0.88
+DM_4897,SF_22,Sets,Partial Understanding,Sufficient Evidence,partially_correct,4,12,202.0,1,2,0,0.91
+DM_4898,SF_23,Strings,Possible Misconception,Sufficient Evidence,incorrect,3,14,443.0,1,1,0,0.89
+DM_4899,SF_24,Strings,Understood,Sufficient Evidence,correct,4,11,188.0,0,3,1,0.91
+DM_4911,SF_36,Queue,Possible Misconception,Sufficient Evidence,incorrect,4,13,491.0,1,1,0,0.93
+DM_4915,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,4,10,160.0,0,3,1,0.92
+DM_4928,SF_53,Mathematical operations,Partial Understanding,Sufficient Evidence,partially_correct,5,13,275.0,1,2,0,0.97
+DM_4930,SF_55,Algorithms,Understood,Sufficient Evidence,correct,4,10,152.0,0,3,1,0.93
+DM_4942,SF_02,Variables and data types,Understood,Sufficient Evidence,correct,4,11,199.0,0,3,1,0.93
+DM_4943,SF_03,Conditional statements,Understood,Sufficient Evidence,correct,3,10,184.0,0,3,1,0.9
+DM_4951,SF_11,Functions,Possible Misconception,Sufficient Evidence,incorrect,3,13,391.0,1,1,0,0.9
+DM_4962,SF_22,Sets,Understood,Sufficient Evidence,correct,3,10,191.0,0,3,1,0.9
+DM_4963,SF_23,Strings,Understood,Sufficient Evidence,correct,4,11,155.0,0,3,1,0.91
+DM_4964,SF_24,Strings,Understood,Sufficient Evidence,correct,3,10,154.0,0,3,1,0.9
+DM_4976,SF_36,Queue,Partial Understanding,Sufficient Evidence,partially_correct,5,13,268.0,1,2,0,0.95
+DM_4980,SF_40,Classes and objects,Understood,Sufficient Evidence,correct,5,11,187.0,0,3,1,0.94
+DM_4993,SF_53,Mathematical operations,Partial Understanding,Sufficient Evidence,partially_correct,4,12,279.0,1,2,0,0.96
+DM_4995,SF_55,Algorithms,Understood,Sufficient Evidence,correct,5,10,174.0,0,3,1,0.94

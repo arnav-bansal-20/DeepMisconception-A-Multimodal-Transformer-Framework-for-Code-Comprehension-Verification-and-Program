@@ -1,0 +1,694 @@
+session_id,scenario_family_id,concept_area,ground_truth_label,evidence_status,code_correctness_status,num_viva_questions,n_process_events,duration_s,n_errors,n_tests,final_state_pass,annotation_confidence
+DM_0008,SF_08,Loops,Understood,Sufficient Evidence,correct,3,10,149.0,0,3,1,0.89
+DM_0015,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,5,12,242.0,1,2,0,0.98
+DM_0019,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,4,10,148.0,0,3,1,0.91
+DM_0021,SF_21,Sets,Understood,Sufficient Evidence,correct,5,10,151.0,0,3,1,0.97
+DM_0029,SF_29,Sorting,Understood,Sufficient Evidence,correct,3,10,152.0,0,3,1,0.97
+DM_0039,SF_39,Classes and objects,Understood,Insufficient Evidence,correct,4,10,160.0,0,3,1,0.69
+DM_0043,SF_43,Encapsulation,Partial Understanding,Sufficient Evidence,partially_correct,5,12,272.0,1,2,0,0.95
+DM_0052,SF_52,Input validation,Partial Understanding,Sufficient Evidence,partially_correct,4,13,259.0,1,2,0,0.97
+DM_0058,SF_58,Time complexity,Possible Misconception,Sufficient Evidence,incorrect,4,14,438.0,1,1,0,0.92
+DM_0073,SF_08,Loops,Possible Misconception,Insufficient Evidence,incorrect,3,14,471.0,1,1,0,0.63
+DM_0080,SF_15,Lists,Understood,Sufficient Evidence,correct,3,10,165.0,0,3,1,0.89
+DM_0084,SF_19,Dictionaries,Possible Misconception,Sufficient Evidence,incorrect,3,14,464.0,1,1,0,0.97
+DM_0086,SF_21,Sets,Understood,Sufficient Evidence,correct,3,10,158.0,0,3,1,0.88
+DM_0094,SF_29,Sorting,Understood,Sufficient Evidence,correct,5,10,141.0,0,3,1,0.95
+DM_0104,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,4,12,276.0,1,2,0,0.97
+DM_0108,SF_43,Encapsulation,Partial Understanding,Sufficient Evidence,partially_correct,3,13,243.0,1,2,0,0.89
+DM_0117,SF_52,Input validation,Understood,Sufficient Evidence,correct,5,10,148.0,0,3,1,0.95
+DM_0123,SF_58,Time complexity,Understood,Sufficient Evidence,correct,3,10,156.0,0,3,1,0.89
+DM_0138,SF_08,Loops,Possible Misconception,Sufficient Evidence,incorrect,3,13,443.0,1,1,0,0.97
+DM_0145,SF_15,Lists,Possible Misconception,Sufficient Evidence,incorrect,4,13,458.0,1,1,0,0.91
+DM_0149,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,3,11,160.0,0,3,1,0.89
+DM_0151,SF_21,Sets,Understood,Sufficient Evidence,correct,4,10,151.0,0,3,1,0.92
+DM_0159,SF_29,Sorting,Understood,Sufficient Evidence,correct,3,10,155.0,0,3,1,0.88
+DM_0169,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,4,12,254.0,1,2,0,0.92
+DM_0173,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,5,10,172.0,0,3,1,0.93
+DM_0182,SF_52,Input validation,Understood,Sufficient Evidence,correct,4,10,178.0,0,3,1,0.91
+DM_0188,SF_58,Time complexity,Partial Understanding,Sufficient Evidence,partially_correct,5,12,250.0,1,2,0,0.93
+DM_0203,SF_08,Loops,Partial Understanding,Insufficient Evidence,partially_correct,5,13,296.0,1,2,0,0.73
+DM_0210,SF_15,Lists,Possible Misconception,Sufficient Evidence,incorrect,4,13,386.0,1,1,0,0.92
+DM_0214,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,3,10,174.0,0,3,1,0.89
+DM_0216,SF_21,Sets,Understood,Sufficient Evidence,correct,4,10,162.0,0,3,1,0.91
+DM_0224,SF_29,Sorting,Understood,Sufficient Evidence,correct,4,11,173.0,0,3,1,0.96
+DM_0234,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,3,10,190.0,0,3,1,0.96
+DM_0238,SF_43,Encapsulation,Partial Understanding,Sufficient Evidence,partially_correct,4,12,228.0,1,2,0,0.92
+DM_0247,SF_52,Input validation,Understood,Sufficient Evidence,correct,4,10,180.0,0,3,1,0.97
+DM_0253,SF_58,Time complexity,Understood,Insufficient Evidence,correct,3,10,174.0,0,3,1,0.62
+DM_0268,SF_08,Loops,Possible Misconception,Sufficient Evidence,incorrect,3,14,398.0,1,1,0,0.89
+DM_0275,SF_15,Lists,Understood,Sufficient Evidence,correct,3,11,163.0,0,3,1,0.88
+DM_0279,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,4,10,175.0,0,3,1,0.92
+DM_0281,SF_21,Sets,Understood,Sufficient Evidence,correct,5,10,154.0,0,3,1,0.97
+DM_0289,SF_29,Sorting,Understood,Sufficient Evidence,correct,5,10,159.0,0,3,1,0.98
+DM_0299,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,4,11,174.0,0,3,1,0.92
+DM_0303,SF_43,Encapsulation,Partial Understanding,Sufficient Evidence,partially_correct,4,12,273.0,1,2,0,0.92
+DM_0312,SF_52,Input validation,Understood,Sufficient Evidence,correct,3,10,155.0,0,3,1,0.89
+DM_0318,SF_58,Time complexity,Understood,Sufficient Evidence,correct,3,10,171.0,0,3,1,0.89
+DM_0333,SF_08,Loops,Understood,Sufficient Evidence,correct,4,10,194.0,0,3,1,0.91
+DM_0340,SF_15,Lists,Possible Misconception,Sufficient Evidence,incorrect,4,14,414.0,1,1,0,0.93
+DM_0344,SF_19,Dictionaries,Possible Misconception,Sufficient Evidence,incorrect,3,14,374.0,1,1,0,0.97
+DM_0346,SF_21,Sets,Understood,Sufficient Evidence,correct,4,10,155.0,0,3,1,0.92
+DM_0354,SF_29,Sorting,Understood,Insufficient Evidence,correct,4,11,200.0,0,3,1,0.65
+DM_0364,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,3,10,181.0,0,3,1,0.88
+DM_0368,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,5,10,158.0,0,3,1,0.96
+DM_0377,SF_52,Input validation,Understood,Sufficient Evidence,correct,4,10,165.0,0,3,1,0.91
+DM_0383,SF_58,Time complexity,Possible Misconception,Sufficient Evidence,incorrect,5,13,386.0,1,1,0,0.94
+DM_0398,SF_08,Loops,Partial Understanding,Sufficient Evidence,partially_correct,4,12,296.0,1,2,0,0.92
+DM_0405,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,4,12,251.0,1,2,0,0.96
+DM_0409,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,3,10,143.0,0,3,1,0.89
+DM_0411,SF_21,Sets,Possible Misconception,Sufficient Evidence,incorrect,4,14,419.0,1,1,0,0.91
+DM_0419,SF_29,Sorting,Partial Understanding,Sufficient Evidence,partially_correct,4,12,242.0,1,2,0,0.91
+DM_0429,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,3,10,166.0,0,3,1,0.88
+DM_0433,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,3,10,157.0,0,3,1,0.89
+DM_0442,SF_52,Input validation,Possible Misconception,Sufficient Evidence,incorrect,5,13,415.0,1,1,0,0.93
+DM_0448,SF_58,Time complexity,Understood,Sufficient Evidence,correct,3,10,147.0,0,3,1,0.97
+DM_0463,SF_08,Loops,Possible Misconception,Sufficient Evidence,incorrect,4,14,379.0,1,1,0,0.93
+DM_0470,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,3,12,253.0,1,2,0,0.89
+DM_0474,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,3,10,142.0,0,3,1,0.9
+DM_0476,SF_21,Sets,Understood,Sufficient Evidence,correct,4,10,165.0,0,3,1,0.96
+DM_0484,SF_29,Sorting,Understood,Sufficient Evidence,correct,5,11,198.0,0,3,1,0.96
+DM_0494,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,3,11,201.0,0,3,1,0.89
+DM_0498,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,4,11,154.0,0,3,1,0.91
+DM_0507,SF_52,Input validation,Understood,Sufficient Evidence,correct,3,10,159.0,0,3,1,0.98
+DM_0513,SF_58,Time complexity,Possible Misconception,Sufficient Evidence,incorrect,5,13,367.0,1,1,0,0.93
+DM_0528,SF_08,Loops,Understood,Sufficient Evidence,correct,5,10,145.0,0,3,1,0.94
+DM_0535,SF_15,Lists,Understood,Sufficient Evidence,correct,5,10,161.0,0,3,1,0.96
+DM_0539,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,11,178.0,0,3,1,0.93
+DM_0541,SF_21,Sets,Understood,Sufficient Evidence,correct,3,10,155.0,0,3,1,0.9
+DM_0549,SF_29,Sorting,Understood,Sufficient Evidence,correct,3,10,190.0,0,3,1,0.88
+DM_0559,SF_39,Classes and objects,Understood,Insufficient Evidence,correct,4,10,172.0,0,3,1,0.73
+DM_0563,SF_43,Encapsulation,Understood,Insufficient Evidence,correct,3,10,187.0,0,3,1,0.71
+DM_0572,SF_52,Input validation,Understood,Insufficient Evidence,correct,4,10,172.0,0,3,1,0.64
+DM_0578,SF_58,Time complexity,Understood,Insufficient Evidence,correct,5,11,178.0,0,3,1,0.67
+DM_0593,SF_08,Loops,Understood,Insufficient Evidence,correct,3,10,157.0,0,3,1,0.7
+DM_0600,SF_15,Lists,Understood,Insufficient Evidence,correct,4,10,170.0,0,3,1,0.65
+DM_0604,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,3,11,173.0,0,3,1,0.9
+DM_0606,SF_21,Sets,Understood,Sufficient Evidence,correct,5,10,152.0,0,3,1,0.97
+DM_0614,SF_29,Sorting,Partial Understanding,Sufficient Evidence,partially_correct,3,12,284.0,1,2,0,0.96
+DM_0624,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,5,12,290.0,1,2,0,0.93
+DM_0628,SF_43,Encapsulation,Partial Understanding,Sufficient Evidence,partially_correct,4,13,301.0,1,2,0,0.91
+DM_0637,SF_52,Input validation,Understood,Sufficient Evidence,correct,3,11,159.0,0,3,1,0.89
+DM_0643,SF_58,Time complexity,Understood,Sufficient Evidence,correct,4,10,185.0,0,3,1,0.92
+DM_0658,SF_08,Loops,Understood,Sufficient Evidence,correct,4,11,149.0,0,3,1,0.92
+DM_0665,SF_15,Lists,Understood,Sufficient Evidence,correct,5,10,171.0,0,3,1,0.94
+DM_0669,SF_19,Dictionaries,Partial Understanding,Sufficient Evidence,partially_correct,4,12,290.0,1,2,0,0.92
+DM_0671,SF_21,Sets,Possible Misconception,Sufficient Evidence,incorrect,4,14,420.0,1,1,0,0.91
+DM_0679,SF_29,Sorting,Understood,Sufficient Evidence,correct,5,11,193.0,0,3,1,0.95
+DM_0689,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,4,12,232.0,1,2,0,0.91
+DM_0693,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,5,10,165.0,0,3,1,0.95
+DM_0702,SF_52,Input validation,Understood,Sufficient Evidence,correct,5,10,156.0,0,3,1,0.95
+DM_0708,SF_58,Time complexity,Understood,Sufficient Evidence,correct,4,10,176.0,0,3,1,0.96
+DM_0723,SF_08,Loops,Understood,Insufficient Evidence,correct,5,11,162.0,0,3,1,0.7
+DM_0730,SF_15,Lists,Understood,Sufficient Evidence,correct,4,10,166.0,0,3,1,0.98
+DM_0734,SF_19,Dictionaries,Partial Understanding,Sufficient Evidence,partially_correct,4,13,284.0,1,2,0,0.93
+DM_0736,SF_21,Sets,Understood,Sufficient Evidence,correct,3,10,165.0,0,3,1,0.9
+DM_0744,SF_29,Sorting,Understood,Sufficient Evidence,correct,5,10,177.0,0,3,1,0.93
+DM_0754,SF_39,Classes and objects,Understood,Insufficient Evidence,correct,4,10,183.0,0,3,1,0.66
+DM_0758,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,3,10,148.0,0,3,1,0.97
+DM_0767,SF_52,Input validation,Understood,Sufficient Evidence,correct,4,10,183.0,0,3,1,0.92
+DM_0773,SF_58,Time complexity,Understood,Sufficient Evidence,correct,5,10,159.0,0,3,1,0.94
+DM_0788,SF_08,Loops,Understood,Sufficient Evidence,correct,3,10,154.0,0,3,1,0.9
+DM_0795,SF_15,Lists,Understood,Sufficient Evidence,correct,4,10,138.0,0,3,1,0.92
+DM_0799,SF_19,Dictionaries,Partial Understanding,Sufficient Evidence,partially_correct,3,13,301.0,1,2,0,0.9
+DM_0801,SF_21,Sets,Understood,Insufficient Evidence,correct,3,10,165.0,0,3,1,0.68
+DM_0809,SF_29,Sorting,Understood,Sufficient Evidence,correct,4,10,173.0,0,3,1,0.96
+DM_0819,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,3,10,171.0,0,3,1,0.89
+DM_0823,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,4,11,142.0,0,3,1,0.91
+DM_0832,SF_52,Input validation,Possible Misconception,Sufficient Evidence,incorrect,3,13,390.0,1,1,0,0.89
+DM_0838,SF_58,Time complexity,Possible Misconception,Sufficient Evidence,incorrect,3,14,391.0,1,1,0,0.89
+DM_0853,SF_08,Loops,Understood,Sufficient Evidence,correct,4,10,162.0,0,3,1,0.92
+DM_0860,SF_15,Lists,Understood,Sufficient Evidence,correct,4,10,175.0,0,3,1,0.92
+DM_0864,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,11,191.0,0,3,1,0.95
+DM_0866,SF_21,Sets,Understood,Sufficient Evidence,correct,5,11,157.0,0,3,1,0.95
+DM_0874,SF_29,Sorting,Understood,Insufficient Evidence,correct,3,10,149.0,0,3,1,0.71
+DM_0884,SF_39,Classes and objects,Possible Misconception,Sufficient Evidence,incorrect,3,13,403.0,1,1,0,0.98
+DM_0888,SF_43,Encapsulation,Possible Misconception,Sufficient Evidence,incorrect,3,13,457.0,1,1,0,0.9
+DM_0897,SF_52,Input validation,Partial Understanding,Sufficient Evidence,partially_correct,4,12,267.0,1,2,0,0.92
+DM_0903,SF_58,Time complexity,Possible Misconception,Sufficient Evidence,incorrect,3,13,421.0,1,1,0,0.88
+DM_0918,SF_08,Loops,Understood,Sufficient Evidence,correct,4,11,181.0,0,3,1,0.93
+DM_0925,SF_15,Lists,Understood,Sufficient Evidence,correct,3,10,162.0,0,3,1,0.88
+DM_0929,SF_19,Dictionaries,Understood,Insufficient Evidence,correct,4,11,143.0,0,3,1,0.72
+DM_0931,SF_21,Sets,Understood,Sufficient Evidence,correct,5,10,153.0,0,3,1,0.95
+DM_0939,SF_29,Sorting,Understood,Insufficient Evidence,correct,4,10,144.0,0,3,1,0.66
+DM_0949,SF_39,Classes and objects,Possible Misconception,Sufficient Evidence,incorrect,5,13,486.0,1,1,0,0.96
+DM_0953,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,3,10,145.0,0,3,1,0.97
+DM_0962,SF_52,Input validation,Understood,Sufficient Evidence,correct,4,10,157.0,0,3,1,0.93
+DM_0968,SF_58,Time complexity,Understood,Sufficient Evidence,correct,3,10,161.0,0,3,1,0.9
+DM_0983,SF_08,Loops,Partial Understanding,Sufficient Evidence,partially_correct,3,12,277.0,1,2,0,0.96
+DM_0990,SF_15,Lists,Understood,Sufficient Evidence,correct,5,11,177.0,0,3,1,0.95
+DM_0994,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,10,153.0,0,3,1,0.96
+DM_0996,SF_21,Sets,Understood,Sufficient Evidence,correct,3,11,168.0,0,3,1,0.89
+DM_1004,SF_29,Sorting,Understood,Sufficient Evidence,correct,5,10,186.0,0,3,1,0.97
+DM_1014,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,3,12,263.0,1,2,0,0.89
+DM_1018,SF_43,Encapsulation,Partial Understanding,Sufficient Evidence,partially_correct,3,12,295.0,1,2,0,0.88
+DM_1027,SF_52,Input validation,Understood,Sufficient Evidence,correct,4,10,181.0,0,3,1,0.92
+DM_1033,SF_58,Time complexity,Understood,Sufficient Evidence,correct,5,10,162.0,0,3,1,0.96
+DM_1048,SF_08,Loops,Partial Understanding,Insufficient Evidence,partially_correct,4,13,268.0,1,2,0,0.64
+DM_1055,SF_15,Lists,Understood,Sufficient Evidence,correct,5,11,176.0,0,3,1,0.94
+DM_1059,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,3,11,163.0,0,3,1,0.98
+DM_1061,SF_21,Sets,Understood,Sufficient Evidence,correct,5,11,201.0,0,3,1,0.95
+DM_1069,SF_29,Sorting,Understood,Sufficient Evidence,correct,4,10,183.0,0,3,1,0.93
+DM_1079,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,5,10,167.0,0,3,1,0.94
+DM_1083,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,3,10,149.0,0,3,1,0.97
+DM_1092,SF_52,Input validation,Understood,Sufficient Evidence,correct,4,10,168.0,0,3,1,0.92
+DM_1098,SF_58,Time complexity,Understood,Sufficient Evidence,correct,3,11,156.0,0,3,1,0.97
+DM_1113,SF_08,Loops,Possible Misconception,Sufficient Evidence,incorrect,5,13,447.0,1,1,0,0.98
+DM_1120,SF_15,Lists,Understood,Sufficient Evidence,correct,5,11,168.0,0,3,1,0.98
+DM_1124,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,3,11,173.0,0,3,1,0.96
+DM_1126,SF_21,Sets,Understood,Sufficient Evidence,correct,5,11,180.0,0,3,1,0.96
+DM_1134,SF_29,Sorting,Possible Misconception,Sufficient Evidence,incorrect,4,14,457.0,1,1,0,0.92
+DM_1144,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,4,10,191.0,0,3,1,0.91
+DM_1148,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,5,10,171.0,0,3,1,0.94
+DM_1157,SF_52,Input validation,Understood,Sufficient Evidence,correct,4,10,161.0,0,3,1,0.91
+DM_1163,SF_58,Time complexity,Understood,Sufficient Evidence,correct,4,11,150.0,0,3,1,0.92
+DM_1178,SF_08,Loops,Understood,Sufficient Evidence,correct,5,11,169.0,0,3,1,0.97
+DM_1185,SF_15,Lists,Understood,Sufficient Evidence,correct,4,10,170.0,0,3,1,0.93
+DM_1189,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,10,184.0,0,3,1,0.94
+DM_1191,SF_21,Sets,Partial Understanding,Insufficient Evidence,partially_correct,5,12,283.0,1,2,0,0.7
+DM_1199,SF_29,Sorting,Understood,Sufficient Evidence,correct,5,10,137.0,0,3,1,0.94
+DM_1209,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,3,13,306.0,1,2,0,0.89
+DM_1213,SF_43,Encapsulation,Possible Misconception,Sufficient Evidence,incorrect,4,13,439.0,1,1,0,0.92
+DM_1222,SF_52,Input validation,Understood,Sufficient Evidence,correct,3,10,157.0,0,3,1,0.98
+DM_1228,SF_58,Time complexity,Possible Misconception,Sufficient Evidence,incorrect,5,14,347.0,1,1,0,0.95
+DM_1243,SF_08,Loops,Understood,Sufficient Evidence,correct,4,10,133.0,0,3,1,0.93
+DM_1250,SF_15,Lists,Understood,Sufficient Evidence,correct,5,10,161.0,0,3,1,0.94
+DM_1254,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,3,10,164.0,0,3,1,0.89
+DM_1256,SF_21,Sets,Understood,Sufficient Evidence,correct,4,11,193.0,0,3,1,0.92
+DM_1264,SF_29,Sorting,Possible Misconception,Sufficient Evidence,incorrect,3,13,468.0,1,1,0,0.9
+DM_1274,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,4,11,190.0,0,3,1,0.92
+DM_1278,SF_43,Encapsulation,Possible Misconception,Sufficient Evidence,incorrect,4,13,423.0,1,1,0,0.92
+DM_1287,SF_52,Input validation,Understood,Sufficient Evidence,correct,3,10,193.0,0,3,1,0.89
+DM_1293,SF_58,Time complexity,Understood,Sufficient Evidence,correct,5,10,166.0,0,3,1,0.95
+DM_1308,SF_08,Loops,Partial Understanding,Sufficient Evidence,partially_correct,3,13,274.0,1,2,0,0.88
+DM_1315,SF_15,Lists,Understood,Sufficient Evidence,correct,3,10,172.0,0,3,1,0.9
+DM_1319,SF_19,Dictionaries,Understood,Insufficient Evidence,correct,5,11,155.0,0,3,1,0.71
+DM_1321,SF_21,Sets,Partial Understanding,Insufficient Evidence,partially_correct,3,12,241.0,1,2,0,0.71
+DM_1329,SF_29,Sorting,Understood,Sufficient Evidence,correct,5,11,205.0,0,3,1,0.94
+DM_1339,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,5,10,159.0,0,3,1,0.95
+DM_1343,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,4,11,181.0,0,3,1,0.98
+DM_1352,SF_52,Input validation,Understood,Sufficient Evidence,correct,4,10,144.0,0,3,1,0.92
+DM_1358,SF_58,Time complexity,Partial Understanding,Sufficient Evidence,partially_correct,5,13,249.0,1,2,0,0.93
+DM_1373,SF_08,Loops,Partial Understanding,Sufficient Evidence,partially_correct,3,12,298.0,1,2,0,0.96
+DM_1380,SF_15,Lists,Understood,Sufficient Evidence,correct,3,11,164.0,0,3,1,0.89
+DM_1384,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,4,10,160.0,0,3,1,0.91
+DM_1386,SF_21,Sets,Understood,Sufficient Evidence,correct,3,11,163.0,0,3,1,0.96
+DM_1394,SF_29,Sorting,Understood,Sufficient Evidence,correct,4,10,156.0,0,3,1,0.98
+DM_1404,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,3,10,150.0,0,3,1,0.9
+DM_1408,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,3,11,193.0,0,3,1,0.89
+DM_1417,SF_52,Input validation,Understood,Sufficient Evidence,correct,3,10,166.0,0,3,1,0.89
+DM_1423,SF_58,Time complexity,Understood,Sufficient Evidence,correct,4,10,185.0,0,3,1,0.91
+DM_1438,SF_08,Loops,Understood,Sufficient Evidence,correct,3,10,184.0,0,3,1,0.88
+DM_1445,SF_15,Lists,Understood,Sufficient Evidence,correct,4,11,183.0,0,3,1,0.96
+DM_1449,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,10,170.0,0,3,1,0.93
+DM_1451,SF_21,Sets,Partial Understanding,Sufficient Evidence,partially_correct,5,13,267.0,1,2,0,0.97
+DM_1459,SF_29,Sorting,Partial Understanding,Insufficient Evidence,partially_correct,4,13,264.0,1,2,0,0.64
+DM_1469,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,4,10,186.0,0,3,1,0.92
+DM_1473,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,3,10,177.0,0,3,1,0.88
+DM_1482,SF_52,Input validation,Understood,Sufficient Evidence,correct,3,10,129.0,0,3,1,0.9
+DM_1488,SF_58,Time complexity,Understood,Sufficient Evidence,correct,4,10,173.0,0,3,1,0.91
+DM_1503,SF_08,Loops,Understood,Sufficient Evidence,correct,3,11,181.0,0,3,1,0.9
+DM_1510,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,5,13,242.0,1,2,0,0.96
+DM_1514,SF_19,Dictionaries,Partial Understanding,Sufficient Evidence,partially_correct,4,12,252.0,1,2,0,0.91
+DM_1516,SF_21,Sets,Understood,Sufficient Evidence,correct,3,10,175.0,0,3,1,0.89
+DM_1524,SF_29,Sorting,Possible Misconception,Sufficient Evidence,incorrect,5,13,394.0,1,1,0,0.98
+DM_1534,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,3,10,158.0,0,3,1,0.98
+DM_1538,SF_43,Encapsulation,Partial Understanding,Sufficient Evidence,partially_correct,3,12,247.0,1,2,0,0.98
+DM_1547,SF_52,Input validation,Partial Understanding,Sufficient Evidence,partially_correct,5,13,271.0,1,2,0,0.94
+DM_1553,SF_58,Time complexity,Partial Understanding,Sufficient Evidence,partially_correct,5,13,251.0,1,2,0,0.97
+DM_1568,SF_08,Loops,Understood,Sufficient Evidence,correct,4,10,154.0,0,3,1,0.98
+DM_1575,SF_15,Lists,Understood,Sufficient Evidence,correct,5,11,183.0,0,3,1,0.94
+DM_1579,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,3,10,176.0,0,3,1,0.97
+DM_1581,SF_21,Sets,Understood,Sufficient Evidence,correct,4,10,149.0,0,3,1,0.92
+DM_1589,SF_29,Sorting,Understood,Sufficient Evidence,correct,3,10,171.0,0,3,1,0.89
+DM_1599,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,5,10,154.0,0,3,1,0.96
+DM_1603,SF_43,Encapsulation,Partial Understanding,Sufficient Evidence,partially_correct,4,12,200.0,1,2,0,0.93
+DM_1612,SF_52,Input validation,Partial Understanding,Sufficient Evidence,partially_correct,3,12,256.0,1,2,0,0.97
+DM_1618,SF_58,Time complexity,Understood,Insufficient Evidence,correct,4,10,169.0,0,3,1,0.66
+DM_1633,SF_08,Loops,Understood,Sufficient Evidence,correct,4,10,161.0,0,3,1,0.96
+DM_1640,SF_15,Lists,Understood,Sufficient Evidence,correct,4,10,146.0,0,3,1,0.91
+DM_1644,SF_19,Dictionaries,Partial Understanding,Sufficient Evidence,partially_correct,5,13,280.0,1,2,0,0.94
+DM_1646,SF_21,Sets,Understood,Sufficient Evidence,correct,5,10,181.0,0,3,1,0.95
+DM_1654,SF_29,Sorting,Understood,Sufficient Evidence,correct,3,11,177.0,0,3,1,0.89
+DM_1664,SF_39,Classes and objects,Possible Misconception,Sufficient Evidence,incorrect,5,13,424.0,1,1,0,0.95
+DM_1668,SF_43,Encapsulation,Possible Misconception,Sufficient Evidence,incorrect,5,13,466.0,1,1,0,0.97
+DM_1677,SF_52,Input validation,Understood,Sufficient Evidence,correct,4,10,167.0,0,3,1,0.92
+DM_1683,SF_58,Time complexity,Understood,Insufficient Evidence,correct,3,11,150.0,0,3,1,0.68
+DM_1698,SF_08,Loops,Understood,Sufficient Evidence,correct,3,10,172.0,0,3,1,0.9
+DM_1705,SF_15,Lists,Possible Misconception,Sufficient Evidence,incorrect,3,13,422.0,1,1,0,0.9
+DM_1709,SF_19,Dictionaries,Possible Misconception,Sufficient Evidence,incorrect,4,13,427.0,1,1,0,0.92
+DM_1711,SF_21,Sets,Possible Misconception,Sufficient Evidence,incorrect,3,13,399.0,1,1,0,0.9
+DM_1719,SF_29,Sorting,Partial Understanding,Sufficient Evidence,partially_correct,5,13,272.0,1,2,0,0.93
+DM_1729,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,4,13,272.0,1,2,0,0.91
+DM_1733,SF_43,Encapsulation,Understood,Insufficient Evidence,correct,4,10,199.0,0,3,1,0.65
+DM_1742,SF_52,Input validation,Understood,Sufficient Evidence,correct,4,11,176.0,0,3,1,0.93
+DM_1748,SF_58,Time complexity,Understood,Insufficient Evidence,correct,5,10,153.0,0,3,1,0.7
+DM_1763,SF_08,Loops,Understood,Sufficient Evidence,correct,5,10,132.0,0,3,1,0.94
+DM_1770,SF_15,Lists,Understood,Sufficient Evidence,correct,5,10,155.0,0,3,1,0.94
+DM_1774,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,3,10,159.0,0,3,1,0.89
+DM_1776,SF_21,Sets,Partial Understanding,Sufficient Evidence,partially_correct,5,12,298.0,1,2,0,0.93
+DM_1784,SF_29,Sorting,Possible Misconception,Sufficient Evidence,incorrect,3,13,351.0,1,1,0,0.97
+DM_1794,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,5,10,173.0,0,3,1,0.96
+DM_1798,SF_43,Encapsulation,Understood,Insufficient Evidence,correct,3,10,140.0,0,3,1,0.61
+DM_1807,SF_52,Input validation,Understood,Sufficient Evidence,correct,4,11,154.0,0,3,1,0.97
+DM_1813,SF_58,Time complexity,Partial Understanding,Insufficient Evidence,partially_correct,4,13,300.0,1,2,0,0.65
+DM_1828,SF_08,Loops,Understood,Sufficient Evidence,correct,3,11,186.0,0,3,1,0.96
+DM_1835,SF_15,Lists,Understood,Sufficient Evidence,correct,4,10,175.0,0,3,1,0.96
+DM_1839,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,10,169.0,0,3,1,0.96
+DM_1841,SF_21,Sets,Understood,Sufficient Evidence,correct,4,11,166.0,0,3,1,0.92
+DM_1849,SF_29,Sorting,Understood,Sufficient Evidence,correct,4,10,142.0,0,3,1,0.92
+DM_1859,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,3,10,174.0,0,3,1,0.88
+DM_1863,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,4,11,169.0,0,3,1,0.93
+DM_1872,SF_52,Input validation,Understood,Sufficient Evidence,correct,5,10,158.0,0,3,1,0.93
+DM_1878,SF_58,Time complexity,Understood,Sufficient Evidence,correct,4,11,158.0,0,3,1,0.91
+DM_1893,SF_08,Loops,Possible Misconception,Sufficient Evidence,incorrect,4,14,487.0,1,1,0,0.91
+DM_1900,SF_15,Lists,Understood,Sufficient Evidence,correct,4,10,184.0,0,3,1,0.93
+DM_1904,SF_19,Dictionaries,Partial Understanding,Sufficient Evidence,partially_correct,4,13,308.0,1,2,0,0.92
+DM_1906,SF_21,Sets,Partial Understanding,Sufficient Evidence,partially_correct,5,12,269.0,1,2,0,0.95
+DM_1914,SF_29,Sorting,Possible Misconception,Sufficient Evidence,incorrect,5,14,396.0,1,1,0,0.95
+DM_1924,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,5,12,220.0,1,2,0,0.94
+DM_1928,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,4,11,169.0,0,3,1,0.92
+DM_1937,SF_52,Input validation,Understood,Sufficient Evidence,correct,3,11,171.0,0,3,1,0.89
+DM_1943,SF_58,Time complexity,Partial Understanding,Sufficient Evidence,partially_correct,4,12,266.0,1,2,0,0.92
+DM_1958,SF_08,Loops,Partial Understanding,Sufficient Evidence,partially_correct,3,12,244.0,1,2,0,0.89
+DM_1965,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,5,12,249.0,1,2,0,0.94
+DM_1969,SF_19,Dictionaries,Understood,Insufficient Evidence,correct,3,10,180.0,0,3,1,0.62
+DM_1971,SF_21,Sets,Understood,Sufficient Evidence,correct,3,11,202.0,0,3,1,0.89
+DM_1979,SF_29,Sorting,Understood,Sufficient Evidence,correct,5,10,176.0,0,3,1,0.94
+DM_1989,SF_39,Classes and objects,Possible Misconception,Sufficient Evidence,incorrect,4,13,389.0,1,1,0,0.91
+DM_1993,SF_43,Encapsulation,Partial Understanding,Insufficient Evidence,partially_correct,3,12,223.0,1,2,0,0.67
+DM_2002,SF_52,Input validation,Partial Understanding,Sufficient Evidence,partially_correct,4,12,299.0,1,2,0,0.93
+DM_2008,SF_58,Time complexity,Understood,Sufficient Evidence,correct,5,10,174.0,0,3,1,0.93
+DM_2023,SF_08,Loops,Understood,Sufficient Evidence,correct,5,10,180.0,0,3,1,0.95
+DM_2030,SF_15,Lists,Possible Misconception,Sufficient Evidence,incorrect,3,13,471.0,1,1,0,0.88
+DM_2034,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,11,151.0,0,3,1,0.97
+DM_2036,SF_21,Sets,Partial Understanding,Sufficient Evidence,partially_correct,4,12,266.0,1,2,0,0.91
+DM_2044,SF_29,Sorting,Partial Understanding,Sufficient Evidence,partially_correct,3,13,239.0,1,2,0,0.89
+DM_2054,SF_39,Classes and objects,Possible Misconception,Insufficient Evidence,incorrect,5,14,431.0,1,1,0,0.68
+DM_2058,SF_43,Encapsulation,Partial Understanding,Sufficient Evidence,partially_correct,4,13,269.0,1,2,0,0.96
+DM_2067,SF_52,Input validation,Understood,Sufficient Evidence,correct,4,10,164.0,0,3,1,0.96
+DM_2073,SF_58,Time complexity,Understood,Sufficient Evidence,correct,3,10,163.0,0,3,1,0.98
+DM_2088,SF_08,Loops,Understood,Sufficient Evidence,correct,3,11,168.0,0,3,1,0.9
+DM_2095,SF_15,Lists,Understood,Sufficient Evidence,correct,3,10,177.0,0,3,1,0.9
+DM_2099,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,10,154.0,0,3,1,0.94
+DM_2101,SF_21,Sets,Understood,Sufficient Evidence,correct,5,11,183.0,0,3,1,0.97
+DM_2109,SF_29,Sorting,Understood,Sufficient Evidence,correct,4,10,145.0,0,3,1,0.92
+DM_2119,SF_39,Classes and objects,Partial Understanding,Insufficient Evidence,partially_correct,4,12,308.0,1,2,0,0.64
+DM_2123,SF_43,Encapsulation,Partial Understanding,Sufficient Evidence,partially_correct,4,13,263.0,1,2,0,0.91
+DM_2132,SF_52,Input validation,Understood,Sufficient Evidence,correct,5,11,164.0,0,3,1,0.95
+DM_2138,SF_58,Time complexity,Understood,Sufficient Evidence,correct,4,11,182.0,0,3,1,0.91
+DM_2153,SF_08,Loops,Partial Understanding,Sufficient Evidence,partially_correct,4,12,238.0,1,2,0,0.92
+DM_2160,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,3,13,292.0,1,2,0,0.96
+DM_2164,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,11,179.0,0,3,1,0.94
+DM_2166,SF_21,Sets,Understood,Insufficient Evidence,correct,5,11,161.0,0,3,1,0.7
+DM_2174,SF_29,Sorting,Understood,Sufficient Evidence,correct,3,10,172.0,0,3,1,0.9
+DM_2184,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,3,11,170.0,0,3,1,0.9
+DM_2188,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,4,10,145.0,0,3,1,0.92
+DM_2197,SF_52,Input validation,Understood,Sufficient Evidence,correct,5,10,179.0,0,3,1,0.95
+DM_2203,SF_58,Time complexity,Understood,Sufficient Evidence,correct,5,10,190.0,0,3,1,0.94
+DM_2218,SF_08,Loops,Possible Misconception,Sufficient Evidence,incorrect,3,13,380.0,1,1,0,0.89
+DM_2225,SF_15,Lists,Possible Misconception,Sufficient Evidence,incorrect,3,13,405.0,1,1,0,0.97
+DM_2229,SF_19,Dictionaries,Partial Understanding,Sufficient Evidence,partially_correct,4,13,287.0,1,2,0,0.91
+DM_2231,SF_21,Sets,Partial Understanding,Sufficient Evidence,partially_correct,4,12,226.0,1,2,0,0.91
+DM_2239,SF_29,Sorting,Understood,Sufficient Evidence,correct,4,10,167.0,0,3,1,0.96
+DM_2249,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,5,11,148.0,0,3,1,0.94
+DM_2253,SF_43,Encapsulation,Partial Understanding,Sufficient Evidence,partially_correct,3,12,293.0,1,2,0,0.97
+DM_2262,SF_52,Input validation,Understood,Sufficient Evidence,correct,3,10,165.0,0,3,1,0.89
+DM_2268,SF_58,Time complexity,Understood,Sufficient Evidence,correct,5,11,192.0,0,3,1,0.95
+DM_2283,SF_08,Loops,Partial Understanding,Sufficient Evidence,partially_correct,5,12,255.0,1,2,0,0.98
+DM_2290,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,4,13,274.0,1,2,0,0.91
+DM_2294,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,11,189.0,0,3,1,0.94
+DM_2296,SF_21,Sets,Partial Understanding,Sufficient Evidence,partially_correct,5,12,262.0,1,2,0,0.94
+DM_2304,SF_29,Sorting,Possible Misconception,Sufficient Evidence,incorrect,5,14,391.0,1,1,0,0.95
+DM_2314,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,4,12,246.0,1,2,0,0.91
+DM_2318,SF_43,Encapsulation,Possible Misconception,Sufficient Evidence,incorrect,5,13,398.0,1,1,0,0.94
+DM_2327,SF_52,Input validation,Partial Understanding,Sufficient Evidence,partially_correct,4,12,277.0,1,2,0,0.92
+DM_2333,SF_58,Time complexity,Possible Misconception,Sufficient Evidence,incorrect,4,14,514.0,1,1,0,0.91
+DM_2348,SF_08,Loops,Partial Understanding,Sufficient Evidence,partially_correct,5,12,242.0,1,2,0,0.96
+DM_2355,SF_15,Lists,Understood,Sufficient Evidence,correct,5,10,176.0,0,3,1,0.93
+DM_2359,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,3,10,165.0,0,3,1,0.89
+DM_2361,SF_21,Sets,Possible Misconception,Sufficient Evidence,incorrect,5,13,489.0,1,1,0,0.95
+DM_2369,SF_29,Sorting,Understood,Sufficient Evidence,correct,3,10,169.0,0,3,1,0.97
+DM_2379,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,4,10,177.0,0,3,1,0.91
+DM_2383,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,4,10,156.0,0,3,1,0.91
+DM_2392,SF_52,Input validation,Partial Understanding,Sufficient Evidence,partially_correct,5,13,298.0,1,2,0,0.95
+DM_2398,SF_58,Time complexity,Understood,Sufficient Evidence,correct,3,10,171.0,0,3,1,0.88
+DM_2413,SF_08,Loops,Understood,Sufficient Evidence,correct,3,10,146.0,0,3,1,0.9
+DM_2420,SF_15,Lists,Possible Misconception,Sufficient Evidence,incorrect,3,14,457.0,1,1,0,0.96
+DM_2424,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,10,166.0,0,3,1,0.93
+DM_2426,SF_21,Sets,Understood,Sufficient Evidence,correct,3,11,193.0,0,3,1,0.9
+DM_2434,SF_29,Sorting,Partial Understanding,Sufficient Evidence,partially_correct,3,12,292.0,1,2,0,0.88
+DM_2444,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,3,10,170.0,0,3,1,0.88
+DM_2448,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,3,10,181.0,0,3,1,0.9
+DM_2457,SF_52,Input validation,Understood,Sufficient Evidence,correct,3,10,184.0,0,3,1,0.9
+DM_2463,SF_58,Time complexity,Understood,Sufficient Evidence,correct,3,10,181.0,0,3,1,0.89
+DM_2478,SF_08,Loops,Partial Understanding,Sufficient Evidence,partially_correct,3,12,234.0,1,2,0,0.97
+DM_2485,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,3,12,255.0,1,2,0,0.97
+DM_2489,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,10,174.0,0,3,1,0.93
+DM_2491,SF_21,Sets,Understood,Sufficient Evidence,correct,3,10,150.0,0,3,1,0.9
+DM_2499,SF_29,Sorting,Partial Understanding,Sufficient Evidence,partially_correct,3,13,240.0,1,2,0,0.96
+DM_2509,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,3,12,276.0,1,2,0,0.96
+DM_2513,SF_43,Encapsulation,Possible Misconception,Insufficient Evidence,incorrect,4,14,474.0,1,1,0,0.68
+DM_2522,SF_52,Input validation,Partial Understanding,Sufficient Evidence,partially_correct,5,12,279.0,1,2,0,0.94
+DM_2528,SF_58,Time complexity,Understood,Sufficient Evidence,correct,5,11,142.0,0,3,1,0.93
+DM_2543,SF_08,Loops,Understood,Sufficient Evidence,correct,4,10,151.0,0,3,1,0.91
+DM_2550,SF_15,Lists,Understood,Sufficient Evidence,correct,4,10,164.0,0,3,1,0.92
+DM_2554,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,11,178.0,0,3,1,0.95
+DM_2556,SF_21,Sets,Understood,Sufficient Evidence,correct,5,10,167.0,0,3,1,0.93
+DM_2564,SF_29,Sorting,Understood,Sufficient Evidence,correct,5,10,168.0,0,3,1,0.97
+DM_2574,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,5,12,238.0,1,2,0,0.94
+DM_2578,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,5,10,155.0,0,3,1,0.98
+DM_2587,SF_52,Input validation,Understood,Sufficient Evidence,correct,4,10,131.0,0,3,1,0.91
+DM_2593,SF_58,Time complexity,Partial Understanding,Sufficient Evidence,partially_correct,5,13,286.0,1,2,0,0.96
+DM_2608,SF_08,Loops,Understood,Sufficient Evidence,correct,3,10,162.0,0,3,1,0.89
+DM_2615,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,3,12,250.0,1,2,0,0.89
+DM_2619,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,3,10,175.0,0,3,1,0.89
+DM_2621,SF_21,Sets,Understood,Sufficient Evidence,correct,5,11,174.0,0,3,1,0.95
+DM_2629,SF_29,Sorting,Partial Understanding,Sufficient Evidence,partially_correct,5,13,308.0,1,2,0,0.94
+DM_2639,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,5,12,265.0,1,2,0,0.93
+DM_2643,SF_43,Encapsulation,Understood,Insufficient Evidence,correct,4,10,167.0,0,3,1,0.65
+DM_2652,SF_52,Input validation,Understood,Sufficient Evidence,correct,5,10,171.0,0,3,1,0.95
+DM_2658,SF_58,Time complexity,Understood,Sufficient Evidence,correct,5,10,157.0,0,3,1,0.93
+DM_2673,SF_08,Loops,Understood,Sufficient Evidence,correct,4,10,155.0,0,3,1,0.92
+DM_2680,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,5,12,271.0,1,2,0,0.93
+DM_2684,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,4,11,150.0,0,3,1,0.93
+DM_2686,SF_21,Sets,Understood,Sufficient Evidence,correct,4,10,124.0,0,3,1,0.91
+DM_2694,SF_29,Sorting,Understood,Sufficient Evidence,correct,4,11,158.0,0,3,1,0.91
+DM_2704,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,4,10,162.0,0,3,1,0.93
+DM_2708,SF_43,Encapsulation,Understood,Insufficient Evidence,correct,3,11,191.0,0,3,1,0.62
+DM_2717,SF_52,Input validation,Understood,Insufficient Evidence,correct,4,10,151.0,0,3,1,0.64
+DM_2723,SF_58,Time complexity,Partial Understanding,Sufficient Evidence,partially_correct,4,13,269.0,1,2,0,0.93
+DM_2738,SF_08,Loops,Partial Understanding,Sufficient Evidence,partially_correct,5,13,295.0,1,2,0,0.95
+DM_2745,SF_15,Lists,Understood,Sufficient Evidence,correct,4,10,165.0,0,3,1,0.96
+DM_2749,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,3,10,139.0,0,3,1,0.89
+DM_2751,SF_21,Sets,Partial Understanding,Sufficient Evidence,partially_correct,3,12,236.0,1,2,0,0.89
+DM_2759,SF_29,Sorting,Understood,Sufficient Evidence,correct,5,10,188.0,0,3,1,0.95
+DM_2769,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,4,10,177.0,0,3,1,0.92
+DM_2773,SF_43,Encapsulation,Understood,Insufficient Evidence,correct,5,11,209.0,0,3,1,0.69
+DM_2782,SF_52,Input validation,Partial Understanding,Sufficient Evidence,partially_correct,4,12,263.0,1,2,0,0.91
+DM_2788,SF_58,Time complexity,Understood,Sufficient Evidence,correct,4,10,153.0,0,3,1,0.91
+DM_2803,SF_08,Loops,Understood,Sufficient Evidence,correct,4,10,154.0,0,3,1,0.92
+DM_2810,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,4,12,230.0,1,2,0,0.91
+DM_2814,SF_19,Dictionaries,Partial Understanding,Sufficient Evidence,partially_correct,5,12,284.0,1,2,0,0.93
+DM_2816,SF_21,Sets,Understood,Sufficient Evidence,correct,5,10,157.0,0,3,1,0.95
+DM_2824,SF_29,Sorting,Understood,Sufficient Evidence,correct,5,10,150.0,0,3,1,0.94
+DM_2834,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,3,10,174.0,0,3,1,0.9
+DM_2838,SF_43,Encapsulation,Possible Misconception,Sufficient Evidence,incorrect,3,14,429.0,1,1,0,0.88
+DM_2847,SF_52,Input validation,Partial Understanding,Insufficient Evidence,partially_correct,4,12,259.0,1,2,0,0.69
+DM_2853,SF_58,Time complexity,Partial Understanding,Sufficient Evidence,partially_correct,5,12,284.0,1,2,0,0.94
+DM_2868,SF_08,Loops,Understood,Sufficient Evidence,correct,5,10,158.0,0,3,1,0.95
+DM_2875,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,4,13,221.0,1,2,0,0.93
+DM_2879,SF_19,Dictionaries,Partial Understanding,Sufficient Evidence,partially_correct,5,12,237.0,1,2,0,0.95
+DM_2881,SF_21,Sets,Understood,Sufficient Evidence,correct,3,11,173.0,0,3,1,0.88
+DM_2889,SF_29,Sorting,Understood,Sufficient Evidence,correct,4,11,162.0,0,3,1,0.96
+DM_2899,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,5,13,280.0,1,2,0,0.95
+DM_2903,SF_43,Encapsulation,Possible Misconception,Sufficient Evidence,incorrect,3,14,401.0,1,1,0,0.98
+DM_2912,SF_52,Input validation,Understood,Sufficient Evidence,correct,4,10,162.0,0,3,1,0.92
+DM_2918,SF_58,Time complexity,Understood,Sufficient Evidence,correct,5,10,155.0,0,3,1,0.95
+DM_2933,SF_08,Loops,Understood,Sufficient Evidence,correct,3,10,160.0,0,3,1,0.88
+DM_2940,SF_15,Lists,Understood,Insufficient Evidence,correct,5,10,155.0,0,3,1,0.69
+DM_2944,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,11,196.0,0,3,1,0.98
+DM_2946,SF_21,Sets,Understood,Sufficient Evidence,correct,3,10,179.0,0,3,1,0.88
+DM_2954,SF_29,Sorting,Understood,Sufficient Evidence,correct,4,10,151.0,0,3,1,0.91
+DM_2964,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,5,11,165.0,0,3,1,0.95
+DM_2968,SF_43,Encapsulation,Partial Understanding,Insufficient Evidence,partially_correct,4,12,230.0,1,2,0,0.67
+DM_2977,SF_52,Input validation,Understood,Sufficient Evidence,correct,4,11,151.0,0,3,1,0.92
+DM_2983,SF_58,Time complexity,Understood,Sufficient Evidence,correct,3,10,177.0,0,3,1,0.89
+DM_2998,SF_08,Loops,Understood,Sufficient Evidence,correct,3,10,159.0,0,3,1,0.88
+DM_3005,SF_15,Lists,Possible Misconception,Sufficient Evidence,incorrect,3,14,418.0,1,1,0,0.88
+DM_3009,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,10,152.0,0,3,1,0.93
+DM_3011,SF_21,Sets,Understood,Sufficient Evidence,correct,3,10,156.0,0,3,1,0.89
+DM_3019,SF_29,Sorting,Understood,Sufficient Evidence,correct,3,10,157.0,0,3,1,0.9
+DM_3029,SF_39,Classes and objects,Possible Misconception,Sufficient Evidence,incorrect,5,14,459.0,1,1,0,0.94
+DM_3033,SF_43,Encapsulation,Understood,Insufficient Evidence,correct,4,10,141.0,0,3,1,0.66
+DM_3042,SF_52,Input validation,Understood,Sufficient Evidence,correct,4,10,174.0,0,3,1,0.96
+DM_3048,SF_58,Time complexity,Understood,Sufficient Evidence,correct,3,10,175.0,0,3,1,0.9
+DM_3063,SF_08,Loops,Understood,Sufficient Evidence,correct,3,10,172.0,0,3,1,0.89
+DM_3070,SF_15,Lists,Possible Misconception,Sufficient Evidence,incorrect,5,13,444.0,1,1,0,0.93
+DM_3074,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,10,168.0,0,3,1,0.96
+DM_3076,SF_21,Sets,Understood,Sufficient Evidence,correct,4,10,176.0,0,3,1,0.93
+DM_3084,SF_29,Sorting,Understood,Sufficient Evidence,correct,3,10,172.0,0,3,1,0.89
+DM_3094,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,4,10,185.0,0,3,1,0.98
+DM_3098,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,4,10,165.0,0,3,1,0.92
+DM_3107,SF_52,Input validation,Partial Understanding,Sufficient Evidence,partially_correct,3,12,229.0,1,2,0,0.97
+DM_3113,SF_58,Time complexity,Partial Understanding,Sufficient Evidence,partially_correct,3,12,218.0,1,2,0,0.97
+DM_3128,SF_08,Loops,Partial Understanding,Sufficient Evidence,partially_correct,5,12,268.0,1,2,0,0.94
+DM_3135,SF_15,Lists,Understood,Sufficient Evidence,correct,3,10,189.0,0,3,1,0.89
+DM_3139,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,10,156.0,0,3,1,0.95
+DM_3141,SF_21,Sets,Understood,Sufficient Evidence,correct,4,11,196.0,0,3,1,0.96
+DM_3149,SF_29,Sorting,Understood,Insufficient Evidence,correct,3,11,175.0,0,3,1,0.7
+DM_3159,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,5,10,152.0,0,3,1,0.94
+DM_3163,SF_43,Encapsulation,Partial Understanding,Sufficient Evidence,partially_correct,3,13,262.0,1,2,0,0.89
+DM_3172,SF_52,Input validation,Understood,Sufficient Evidence,correct,5,10,148.0,0,3,1,0.94
+DM_3178,SF_58,Time complexity,Possible Misconception,Sufficient Evidence,incorrect,4,13,381.0,1,1,0,0.92
+DM_3193,SF_08,Loops,Understood,Sufficient Evidence,correct,5,11,169.0,0,3,1,0.94
+DM_3200,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,4,12,251.0,1,2,0,0.91
+DM_3204,SF_19,Dictionaries,Understood,Insufficient Evidence,correct,4,10,170.0,0,3,1,0.66
+DM_3206,SF_21,Sets,Understood,Sufficient Evidence,correct,3,11,166.0,0,3,1,0.96
+DM_3214,SF_29,Sorting,Understood,Sufficient Evidence,correct,3,11,181.0,0,3,1,0.89
+DM_3224,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,5,12,268.0,1,2,0,0.95
+DM_3228,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,4,10,174.0,0,3,1,0.91
+DM_3237,SF_52,Input validation,Understood,Insufficient Evidence,correct,3,10,183.0,0,3,1,0.63
+DM_3243,SF_58,Time complexity,Understood,Sufficient Evidence,correct,3,11,194.0,0,3,1,0.88
+DM_3258,SF_08,Loops,Understood,Sufficient Evidence,correct,5,10,160.0,0,3,1,0.94
+DM_3265,SF_15,Lists,Understood,Sufficient Evidence,correct,5,11,184.0,0,3,1,0.95
+DM_3269,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,4,10,174.0,0,3,1,0.92
+DM_3271,SF_21,Sets,Understood,Sufficient Evidence,correct,5,10,155.0,0,3,1,0.96
+DM_3279,SF_29,Sorting,Understood,Sufficient Evidence,correct,3,10,197.0,0,3,1,0.9
+DM_3289,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,3,10,160.0,0,3,1,0.88
+DM_3293,SF_43,Encapsulation,Possible Misconception,Sufficient Evidence,incorrect,3,14,373.0,1,1,0,0.9
+DM_3302,SF_52,Input validation,Possible Misconception,Sufficient Evidence,incorrect,3,14,449.0,1,1,0,0.89
+DM_3308,SF_58,Time complexity,Partial Understanding,Sufficient Evidence,partially_correct,5,12,265.0,1,2,0,0.94
+DM_3323,SF_08,Loops,Possible Misconception,Sufficient Evidence,incorrect,4,14,483.0,1,1,0,0.91
+DM_3330,SF_15,Lists,Understood,Sufficient Evidence,correct,5,10,155.0,0,3,1,0.96
+DM_3334,SF_19,Dictionaries,Possible Misconception,Sufficient Evidence,incorrect,4,14,470.0,1,1,0,0.98
+DM_3336,SF_21,Sets,Understood,Insufficient Evidence,correct,5,11,188.0,0,3,1,0.7
+DM_3344,SF_29,Sorting,Understood,Sufficient Evidence,correct,4,11,192.0,0,3,1,0.92
+DM_3354,SF_39,Classes and objects,Possible Misconception,Sufficient Evidence,incorrect,3,13,408.0,1,1,0,0.9
+DM_3358,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,3,11,189.0,0,3,1,0.9
+DM_3367,SF_52,Input validation,Understood,Insufficient Evidence,correct,3,10,163.0,0,3,1,0.72
+DM_3373,SF_58,Time complexity,Partial Understanding,Sufficient Evidence,partially_correct,4,12,256.0,1,2,0,0.93
+DM_3388,SF_08,Loops,Understood,Sufficient Evidence,correct,5,10,186.0,0,3,1,0.95
+DM_3395,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,5,12,239.0,1,2,0,0.96
+DM_3399,SF_19,Dictionaries,Partial Understanding,Sufficient Evidence,partially_correct,3,13,250.0,1,2,0,0.96
+DM_3401,SF_21,Sets,Understood,Sufficient Evidence,correct,5,11,167.0,0,3,1,0.97
+DM_3409,SF_29,Sorting,Understood,Sufficient Evidence,correct,3,10,172.0,0,3,1,0.89
+DM_3419,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,3,10,160.0,0,3,1,0.88
+DM_3423,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,5,10,169.0,0,3,1,0.95
+DM_3432,SF_52,Input validation,Understood,Sufficient Evidence,correct,5,10,167.0,0,3,1,0.97
+DM_3438,SF_58,Time complexity,Understood,Sufficient Evidence,correct,3,10,140.0,0,3,1,0.9
+DM_3453,SF_08,Loops,Understood,Sufficient Evidence,correct,5,11,158.0,0,3,1,0.93
+DM_3460,SF_15,Lists,Understood,Sufficient Evidence,correct,3,10,150.0,0,3,1,0.9
+DM_3464,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,10,156.0,0,3,1,0.94
+DM_3466,SF_21,Sets,Understood,Sufficient Evidence,correct,3,11,181.0,0,3,1,0.9
+DM_3474,SF_29,Sorting,Understood,Sufficient Evidence,correct,4,10,171.0,0,3,1,0.93
+DM_3484,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,4,11,185.0,0,3,1,0.97
+DM_3488,SF_43,Encapsulation,Possible Misconception,Sufficient Evidence,incorrect,4,13,436.0,1,1,0,0.96
+DM_3497,SF_52,Input validation,Understood,Sufficient Evidence,correct,5,11,161.0,0,3,1,0.95
+DM_3503,SF_58,Time complexity,Understood,Sufficient Evidence,correct,5,11,172.0,0,3,1,0.95
+DM_3518,SF_08,Loops,Understood,Sufficient Evidence,correct,3,10,163.0,0,3,1,0.9
+DM_3525,SF_15,Lists,Understood,Sufficient Evidence,correct,3,11,181.0,0,3,1,0.9
+DM_3529,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,3,10,163.0,0,3,1,0.88
+DM_3531,SF_21,Sets,Understood,Sufficient Evidence,correct,5,10,166.0,0,3,1,0.95
+DM_3539,SF_29,Sorting,Understood,Sufficient Evidence,correct,4,10,158.0,0,3,1,0.93
+DM_3549,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,3,12,246.0,1,2,0,0.88
+DM_3553,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,3,10,153.0,0,3,1,0.89
+DM_3562,SF_52,Input validation,Partial Understanding,Sufficient Evidence,partially_correct,3,13,284.0,1,2,0,0.9
+DM_3568,SF_58,Time complexity,Understood,Sufficient Evidence,correct,3,11,187.0,0,3,1,0.97
+DM_3583,SF_08,Loops,Understood,Sufficient Evidence,correct,4,11,170.0,0,3,1,0.91
+DM_3590,SF_15,Lists,Understood,Sufficient Evidence,correct,3,10,168.0,0,3,1,0.96
+DM_3594,SF_19,Dictionaries,Possible Misconception,Sufficient Evidence,incorrect,4,13,354.0,1,1,0,0.92
+DM_3596,SF_21,Sets,Partial Understanding,Sufficient Evidence,partially_correct,5,13,279.0,1,2,0,0.95
+DM_3604,SF_29,Sorting,Understood,Insufficient Evidence,correct,4,10,183.0,0,3,1,0.66
+DM_3614,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,5,10,139.0,0,3,1,0.96
+DM_3618,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,5,10,155.0,0,3,1,0.95
+DM_3627,SF_52,Input validation,Possible Misconception,Sufficient Evidence,incorrect,5,13,413.0,1,1,0,0.94
+DM_3633,SF_58,Time complexity,Understood,Sufficient Evidence,correct,5,10,142.0,0,3,1,0.96
+DM_3648,SF_08,Loops,Understood,Sufficient Evidence,correct,5,10,173.0,0,3,1,0.93
+DM_3655,SF_15,Lists,Understood,Sufficient Evidence,correct,4,11,180.0,0,3,1,0.98
+DM_3659,SF_19,Dictionaries,Understood,Insufficient Evidence,correct,3,10,182.0,0,3,1,0.71
+DM_3661,SF_21,Sets,Partial Understanding,Sufficient Evidence,partially_correct,5,12,256.0,1,2,0,0.97
+DM_3669,SF_29,Sorting,Partial Understanding,Sufficient Evidence,partially_correct,3,13,316.0,1,2,0,0.88
+DM_3679,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,5,13,253.0,1,2,0,0.93
+DM_3683,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,5,11,179.0,0,3,1,0.95
+DM_3692,SF_52,Input validation,Understood,Insufficient Evidence,correct,3,11,208.0,0,3,1,0.63
+DM_3698,SF_58,Time complexity,Understood,Sufficient Evidence,correct,5,10,153.0,0,3,1,0.93
+DM_3713,SF_08,Loops,Partial Understanding,Sufficient Evidence,partially_correct,4,13,224.0,1,2,0,0.97
+DM_3720,SF_15,Lists,Understood,Sufficient Evidence,correct,4,11,202.0,0,3,1,0.97
+DM_3724,SF_19,Dictionaries,Partial Understanding,Sufficient Evidence,partially_correct,5,12,254.0,1,2,0,0.95
+DM_3726,SF_21,Sets,Understood,Insufficient Evidence,correct,4,10,159.0,0,3,1,0.7
+DM_3734,SF_29,Sorting,Partial Understanding,Sufficient Evidence,partially_correct,3,13,259.0,1,2,0,0.88
+DM_3744,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,3,10,151.0,0,3,1,0.89
+DM_3748,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,5,10,163.0,0,3,1,0.97
+DM_3757,SF_52,Input validation,Understood,Sufficient Evidence,correct,5,10,144.0,0,3,1,0.97
+DM_3763,SF_58,Time complexity,Understood,Sufficient Evidence,correct,5,11,181.0,0,3,1,0.98
+DM_3778,SF_08,Loops,Understood,Sufficient Evidence,correct,4,10,162.0,0,3,1,0.92
+DM_3785,SF_15,Lists,Understood,Sufficient Evidence,correct,3,11,177.0,0,3,1,0.88
+DM_3789,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,10,156.0,0,3,1,0.93
+DM_3791,SF_21,Sets,Understood,Sufficient Evidence,correct,5,10,180.0,0,3,1,0.94
+DM_3799,SF_29,Sorting,Understood,Sufficient Evidence,correct,5,11,160.0,0,3,1,0.95
+DM_3809,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,5,10,188.0,0,3,1,0.94
+DM_3813,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,3,10,142.0,0,3,1,0.9
+DM_3822,SF_52,Input validation,Understood,Sufficient Evidence,correct,5,10,183.0,0,3,1,0.94
+DM_3828,SF_58,Time complexity,Understood,Sufficient Evidence,correct,4,10,180.0,0,3,1,0.92
+DM_3843,SF_08,Loops,Understood,Sufficient Evidence,correct,5,10,156.0,0,3,1,0.95
+DM_3850,SF_15,Lists,Understood,Sufficient Evidence,correct,5,10,170.0,0,3,1,0.95
+DM_3854,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,10,163.0,0,3,1,0.95
+DM_3856,SF_21,Sets,Understood,Sufficient Evidence,correct,5,10,154.0,0,3,1,0.94
+DM_3864,SF_29,Sorting,Partial Understanding,Insufficient Evidence,partially_correct,4,12,304.0,1,2,0,0.7
+DM_3874,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,4,10,157.0,0,3,1,0.91
+DM_3878,SF_43,Encapsulation,Partial Understanding,Sufficient Evidence,partially_correct,5,12,247.0,1,2,0,0.93
+DM_3887,SF_52,Input validation,Understood,Sufficient Evidence,correct,4,10,195.0,0,3,1,0.92
+DM_3893,SF_58,Time complexity,Possible Misconception,Sufficient Evidence,incorrect,3,13,424.0,1,1,0,0.98
+DM_3908,SF_08,Loops,Understood,Sufficient Evidence,correct,5,11,184.0,0,3,1,0.98
+DM_3915,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,5,12,243.0,1,2,0,0.97
+DM_3919,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,4,11,156.0,0,3,1,0.92
+DM_3921,SF_21,Sets,Possible Misconception,Sufficient Evidence,incorrect,3,14,396.0,1,1,0,0.9
+DM_3929,SF_29,Sorting,Understood,Sufficient Evidence,correct,3,10,166.0,0,3,1,0.89
+DM_3939,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,3,10,164.0,0,3,1,0.89
+DM_3943,SF_43,Encapsulation,Possible Misconception,Sufficient Evidence,incorrect,3,14,358.0,1,1,0,0.9
+DM_3952,SF_52,Input validation,Partial Understanding,Sufficient Evidence,partially_correct,3,12,246.0,1,2,0,0.97
+DM_3958,SF_58,Time complexity,Understood,Sufficient Evidence,correct,4,10,185.0,0,3,1,0.93
+DM_3973,SF_08,Loops,Understood,Sufficient Evidence,correct,5,10,171.0,0,3,1,0.97
+DM_3980,SF_15,Lists,Understood,Sufficient Evidence,correct,3,11,167.0,0,3,1,0.98
+DM_3984,SF_19,Dictionaries,Partial Understanding,Sufficient Evidence,partially_correct,3,12,301.0,1,2,0,0.89
+DM_3986,SF_21,Sets,Understood,Sufficient Evidence,correct,3,11,170.0,0,3,1,0.88
+DM_3994,SF_29,Sorting,Possible Misconception,Sufficient Evidence,incorrect,4,14,451.0,1,1,0,0.91
+DM_4004,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,5,10,143.0,0,3,1,0.94
+DM_4008,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,5,11,175.0,0,3,1,0.97
+DM_4017,SF_52,Input validation,Partial Understanding,Sufficient Evidence,partially_correct,5,13,278.0,1,2,0,0.97
+DM_4023,SF_58,Time complexity,Partial Understanding,Sufficient Evidence,partially_correct,5,12,262.0,1,2,0,0.96
+DM_4038,SF_08,Loops,Partial Understanding,Sufficient Evidence,partially_correct,3,13,294.0,1,2,0,0.9
+DM_4045,SF_15,Lists,Understood,Sufficient Evidence,correct,3,11,200.0,0,3,1,0.89
+DM_4049,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,5,10,159.0,0,3,1,0.93
+DM_4051,SF_21,Sets,Understood,Sufficient Evidence,correct,5,10,155.0,0,3,1,0.97
+DM_4059,SF_29,Sorting,Partial Understanding,Sufficient Evidence,partially_correct,5,12,262.0,1,2,0,0.94
+DM_4069,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,4,10,147.0,0,3,1,0.92
+DM_4073,SF_43,Encapsulation,Partial Understanding,Sufficient Evidence,partially_correct,3,12,272.0,1,2,0,0.88
+DM_4082,SF_52,Input validation,Understood,Sufficient Evidence,correct,3,10,142.0,0,3,1,0.97
+DM_4088,SF_58,Time complexity,Partial Understanding,Sufficient Evidence,partially_correct,4,13,258.0,1,2,0,0.91
+DM_4103,SF_08,Loops,Understood,Sufficient Evidence,correct,5,10,144.0,0,3,1,0.98
+DM_4110,SF_15,Lists,Understood,Sufficient Evidence,correct,5,11,168.0,0,3,1,0.95
+DM_4114,SF_19,Dictionaries,Partial Understanding,Insufficient Evidence,partially_correct,4,13,264.0,1,2,0,0.72
+DM_4116,SF_21,Sets,Understood,Sufficient Evidence,correct,5,10,151.0,0,3,1,0.96
+DM_4124,SF_29,Sorting,Partial Understanding,Insufficient Evidence,partially_correct,5,12,260.0,1,2,0,0.72
+DM_4134,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,3,12,263.0,1,2,0,0.96
+DM_4138,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,4,10,150.0,0,3,1,0.97
+DM_4147,SF_52,Input validation,Understood,Sufficient Evidence,correct,5,11,132.0,0,3,1,0.94
+DM_4153,SF_58,Time complexity,Partial Understanding,Sufficient Evidence,partially_correct,3,13,264.0,1,2,0,0.89
+DM_4168,SF_08,Loops,Understood,Insufficient Evidence,correct,4,10,149.0,0,3,1,0.65
+DM_4175,SF_15,Lists,Understood,Sufficient Evidence,correct,5,10,155.0,0,3,1,0.94
+DM_4179,SF_19,Dictionaries,Partial Understanding,Sufficient Evidence,partially_correct,5,13,234.0,1,2,0,0.95
+DM_4181,SF_21,Sets,Possible Misconception,Sufficient Evidence,incorrect,3,13,463.0,1,1,0,0.97
+DM_4189,SF_29,Sorting,Understood,Sufficient Evidence,correct,4,10,150.0,0,3,1,0.93
+DM_4199,SF_39,Classes and objects,Partial Understanding,Insufficient Evidence,partially_correct,5,12,250.0,1,2,0,0.7
+DM_4203,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,3,10,181.0,0,3,1,0.9
+DM_4212,SF_52,Input validation,Possible Misconception,Insufficient Evidence,incorrect,5,14,396.0,1,1,0,0.69
+DM_4218,SF_58,Time complexity,Possible Misconception,Sufficient Evidence,incorrect,5,13,475.0,1,1,0,0.94
+DM_4233,SF_08,Loops,Understood,Insufficient Evidence,correct,3,10,155.0,0,3,1,0.62
+DM_4240,SF_15,Lists,Possible Misconception,Sufficient Evidence,incorrect,5,13,369.0,1,1,0,0.95
+DM_4244,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,3,10,167.0,0,3,1,0.89
+DM_4246,SF_21,Sets,Understood,Sufficient Evidence,correct,4,10,162.0,0,3,1,0.93
+DM_4254,SF_29,Sorting,Understood,Sufficient Evidence,correct,4,10,156.0,0,3,1,0.92
+DM_4264,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,4,13,298.0,1,2,0,0.97
+DM_4268,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,4,10,172.0,0,3,1,0.92
+DM_4277,SF_52,Input validation,Understood,Insufficient Evidence,correct,4,10,165.0,0,3,1,0.65
+DM_4283,SF_58,Time complexity,Understood,Insufficient Evidence,correct,3,11,156.0,0,3,1,0.73
+DM_4298,SF_08,Loops,Understood,Sufficient Evidence,correct,4,11,178.0,0,3,1,0.92
+DM_4305,SF_15,Lists,Understood,Insufficient Evidence,correct,3,10,137.0,0,3,1,0.73
+DM_4309,SF_19,Dictionaries,Possible Misconception,Sufficient Evidence,incorrect,5,13,412.0,1,1,0,0.95
+DM_4311,SF_21,Sets,Understood,Sufficient Evidence,correct,5,10,145.0,0,3,1,0.95
+DM_4319,SF_29,Sorting,Partial Understanding,Sufficient Evidence,partially_correct,3,12,244.0,1,2,0,0.89
+DM_4329,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,5,10,172.0,0,3,1,0.93
+DM_4333,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,3,11,184.0,0,3,1,0.9
+DM_4342,SF_52,Input validation,Partial Understanding,Sufficient Evidence,partially_correct,4,12,291.0,1,2,0,0.96
+DM_4348,SF_58,Time complexity,Understood,Sufficient Evidence,correct,4,10,173.0,0,3,1,0.92
+DM_4363,SF_08,Loops,Partial Understanding,Sufficient Evidence,partially_correct,4,12,249.0,1,2,0,0.93
+DM_4370,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,3,12,257.0,1,2,0,0.89
+DM_4374,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,4,11,147.0,0,3,1,0.92
+DM_4376,SF_21,Sets,Understood,Sufficient Evidence,correct,3,10,156.0,0,3,1,0.97
+DM_4384,SF_29,Sorting,Understood,Sufficient Evidence,correct,3,11,165.0,0,3,1,0.9
+DM_4394,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,5,10,170.0,0,3,1,0.96
+DM_4398,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,3,10,141.0,0,3,1,0.89
+DM_4407,SF_52,Input validation,Partial Understanding,Insufficient Evidence,partially_correct,3,12,236.0,1,2,0,0.66
+DM_4413,SF_58,Time complexity,Understood,Insufficient Evidence,correct,5,10,182.0,0,3,1,0.7
+DM_4428,SF_08,Loops,Understood,Sufficient Evidence,correct,5,10,181.0,0,3,1,0.95
+DM_4435,SF_15,Lists,Understood,Sufficient Evidence,correct,3,10,181.0,0,3,1,0.9
+DM_4439,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,4,10,163.0,0,3,1,0.92
+DM_4441,SF_21,Sets,Partial Understanding,Sufficient Evidence,partially_correct,4,13,305.0,1,2,0,0.91
+DM_4449,SF_29,Sorting,Partial Understanding,Insufficient Evidence,partially_correct,3,12,275.0,1,2,0,0.63
+DM_4459,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,5,10,165.0,0,3,1,0.93
+DM_4463,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,5,10,150.0,0,3,1,0.96
+DM_4472,SF_52,Input validation,Understood,Sufficient Evidence,correct,3,11,209.0,0,3,1,0.96
+DM_4478,SF_58,Time complexity,Understood,Sufficient Evidence,correct,4,10,170.0,0,3,1,0.93
+DM_4493,SF_08,Loops,Partial Understanding,Sufficient Evidence,partially_correct,5,13,303.0,1,2,0,0.94
+DM_4500,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,4,12,233.0,1,2,0,0.91
+DM_4504,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,3,10,155.0,0,3,1,0.97
+DM_4506,SF_21,Sets,Understood,Sufficient Evidence,correct,3,10,167.0,0,3,1,0.96
+DM_4514,SF_29,Sorting,Partial Understanding,Sufficient Evidence,partially_correct,5,12,254.0,1,2,0,0.95
+DM_4524,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,5,10,167.0,0,3,1,0.95
+DM_4528,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,3,10,163.0,0,3,1,0.96
+DM_4537,SF_52,Input validation,Understood,Sufficient Evidence,correct,3,10,182.0,0,3,1,0.97
+DM_4543,SF_58,Time complexity,Partial Understanding,Sufficient Evidence,partially_correct,5,13,288.0,1,2,0,0.97
+DM_4558,SF_08,Loops,Understood,Sufficient Evidence,correct,5,10,172.0,0,3,1,0.95
+DM_4565,SF_15,Lists,Understood,Sufficient Evidence,correct,5,11,174.0,0,3,1,0.93
+DM_4569,SF_19,Dictionaries,Partial Understanding,Sufficient Evidence,partially_correct,4,13,273.0,1,2,0,0.92
+DM_4571,SF_21,Sets,Understood,Sufficient Evidence,correct,4,10,184.0,0,3,1,0.91
+DM_4579,SF_29,Sorting,Partial Understanding,Sufficient Evidence,partially_correct,5,12,261.0,1,2,0,0.94
+DM_4589,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,3,10,150.0,0,3,1,0.89
+DM_4593,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,3,10,159.0,0,3,1,0.89
+DM_4602,SF_52,Input validation,Understood,Sufficient Evidence,correct,3,11,176.0,0,3,1,0.9
+DM_4608,SF_58,Time complexity,Understood,Sufficient Evidence,correct,3,11,176.0,0,3,1,0.98
+DM_4623,SF_08,Loops,Possible Misconception,Sufficient Evidence,incorrect,4,13,466.0,1,1,0,0.96
+DM_4630,SF_15,Lists,Understood,Sufficient Evidence,correct,3,10,139.0,0,3,1,0.89
+DM_4634,SF_19,Dictionaries,Partial Understanding,Insufficient Evidence,partially_correct,5,12,238.0,1,2,0,0.69
+DM_4636,SF_21,Sets,Possible Misconception,Insufficient Evidence,incorrect,5,14,387.0,1,1,0,0.72
+DM_4644,SF_29,Sorting,Possible Misconception,Insufficient Evidence,incorrect,4,13,355.0,1,1,0,0.65
+DM_4654,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,4,10,160.0,0,3,1,0.97
+DM_4658,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,4,10,179.0,0,3,1,0.93
+DM_4667,SF_52,Input validation,Possible Misconception,Sufficient Evidence,incorrect,5,13,394.0,1,1,0,0.93
+DM_4673,SF_58,Time complexity,Understood,Sufficient Evidence,correct,5,11,179.0,0,3,1,0.95
+DM_4688,SF_08,Loops,Possible Misconception,Sufficient Evidence,incorrect,3,13,348.0,1,1,0,0.89
+DM_4695,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,5,12,273.0,1,2,0,0.93
+DM_4699,SF_19,Dictionaries,Partial Understanding,Insufficient Evidence,partially_correct,3,13,246.0,1,2,0,0.62
+DM_4701,SF_21,Sets,Understood,Sufficient Evidence,correct,5,10,143.0,0,3,1,0.94
+DM_4709,SF_29,Sorting,Partial Understanding,Sufficient Evidence,partially_correct,5,12,250.0,1,2,0,0.94
+DM_4719,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,5,10,180.0,0,3,1,0.95
+DM_4723,SF_43,Encapsulation,Partial Understanding,Sufficient Evidence,partially_correct,5,12,252.0,1,2,0,0.96
+DM_4732,SF_52,Input validation,Understood,Sufficient Evidence,correct,3,11,147.0,0,3,1,0.89
+DM_4738,SF_58,Time complexity,Understood,Sufficient Evidence,correct,4,11,166.0,0,3,1,0.91
+DM_4753,SF_08,Loops,Partial Understanding,Sufficient Evidence,partially_correct,3,12,264.0,1,2,0,0.97
+DM_4760,SF_15,Lists,Understood,Sufficient Evidence,correct,4,10,131.0,0,3,1,0.91
+DM_4764,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,3,11,186.0,0,3,1,0.89
+DM_4766,SF_21,Sets,Partial Understanding,Sufficient Evidence,partially_correct,3,13,241.0,1,2,0,0.98
+DM_4774,SF_29,Sorting,Understood,Insufficient Evidence,correct,4,10,196.0,0,3,1,0.67
+DM_4784,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,5,10,150.0,0,3,1,0.94
+DM_4788,SF_43,Encapsulation,Understood,Sufficient Evidence,correct,3,10,171.0,0,3,1,0.98
+DM_4797,SF_52,Input validation,Possible Misconception,Sufficient Evidence,incorrect,5,14,340.0,1,1,0,0.96
+DM_4803,SF_58,Time complexity,Understood,Sufficient Evidence,correct,3,10,161.0,0,3,1,0.9
+DM_4818,SF_08,Loops,Understood,Sufficient Evidence,correct,3,10,160.0,0,3,1,0.88
+DM_4825,SF_15,Lists,Understood,Sufficient Evidence,correct,3,11,162.0,0,3,1,0.9
+DM_4829,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,4,10,169.0,0,3,1,0.91
+DM_4831,SF_21,Sets,Understood,Insufficient Evidence,correct,4,10,169.0,0,3,1,0.64
+DM_4839,SF_29,Sorting,Partial Understanding,Insufficient Evidence,partially_correct,5,12,303.0,1,2,0,0.67
+DM_4849,SF_39,Classes and objects,Understood,Sufficient Evidence,correct,4,11,167.0,0,3,1,0.92
+DM_4853,SF_43,Encapsulation,Partial Understanding,Insufficient Evidence,partially_correct,3,13,265.0,1,2,0,0.63
+DM_4862,SF_52,Input validation,Partial Understanding,Sufficient Evidence,partially_correct,5,13,272.0,1,2,0,0.97
+DM_4868,SF_58,Time complexity,Understood,Sufficient Evidence,correct,4,11,148.0,0,3,1,0.96
+DM_4883,SF_08,Loops,Understood,Sufficient Evidence,correct,5,10,154.0,0,3,1,0.95
+DM_4890,SF_15,Lists,Partial Understanding,Insufficient Evidence,partially_correct,4,13,263.0,1,2,0,0.67
+DM_4894,SF_19,Dictionaries,Understood,Sufficient Evidence,correct,3,10,149.0,0,3,1,0.9
+DM_4896,SF_21,Sets,Possible Misconception,Sufficient Evidence,incorrect,3,14,404.0,1,1,0,0.89
+DM_4904,SF_29,Sorting,Understood,Sufficient Evidence,correct,4,11,174.0,0,3,1,0.93
+DM_4914,SF_39,Classes and objects,Understood,Insufficient Evidence,correct,3,10,160.0,0,3,1,0.71
+DM_4918,SF_43,Encapsulation,Understood,Insufficient Evidence,correct,4,10,159.0,0,3,1,0.66
+DM_4927,SF_52,Input validation,Understood,Sufficient Evidence,correct,5,10,165.0,0,3,1,0.95
+DM_4933,SF_58,Time complexity,Understood,Sufficient Evidence,correct,5,10,124.0,0,3,1,0.95
+DM_4948,SF_08,Loops,Possible Misconception,Sufficient Evidence,incorrect,5,13,409.0,1,1,0,0.95
+DM_4955,SF_15,Lists,Partial Understanding,Sufficient Evidence,partially_correct,4,12,279.0,1,2,0,0.96
+DM_4959,SF_19,Dictionaries,Possible Misconception,Sufficient Evidence,incorrect,3,13,460.0,1,1,0,0.9
+DM_4961,SF_21,Sets,Understood,Insufficient Evidence,correct,5,10,150.0,0,3,1,0.69
+DM_4969,SF_29,Sorting,Understood,Insufficient Evidence,correct,4,10,164.0,0,3,1,0.73
+DM_4979,SF_39,Classes and objects,Partial Understanding,Sufficient Evidence,partially_correct,4,13,268.0,1,2,0,0.97
+DM_4983,SF_43,Encapsulation,Possible Misconception,Sufficient Evidence,incorrect,4,13,410.0,1,1,0,0.93
+DM_4992,SF_52,Input validation,Understood,Sufficient Evidence,correct,5,10,172.0,0,3,1,0.94
+DM_4998,SF_58,Time complexity,Understood,Sufficient Evidence,correct,3,10,156.0,0,3,1,0.89

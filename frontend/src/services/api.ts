@@ -17,12 +17,27 @@ import {
 } from '../types';
 
 const API_BASE = '/api';
+const AUTH_TOKEN_KEY = 'deepmisconception_jwt_token';
+
+export function getAuthToken(): string | null {
+  return localStorage.getItem(AUTH_TOKEN_KEY);
+}
+
+export function setAuthToken(token: string): void {
+  localStorage.setItem(AUTH_TOKEN_KEY, token);
+}
+
+export function clearAuthToken(): void {
+  localStorage.removeItem(AUTH_TOKEN_KEY);
+}
 
 async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const url = `${API_BASE}${endpoint}`;
+  const token = getAuthToken();
   const response = await fetch(url, {
     headers: {
       'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options.headers,
     },
     ...options,
@@ -49,6 +64,45 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
 export const api = {
   // Health
   getHealth: () => request<{ status: string; app: string; version: string; sandbox_enabled: boolean }>('/health'),
+
+  // JWT Authentication
+  login: (data: {
+    role: 'student' | 'teacher';
+    user_id: string;
+    password: string;
+    classroom_id?: string;
+    classroom_name?: string;
+  }) =>
+    request<{
+      access_token: string;
+      token_type: string;
+      expires_in: number;
+      user: import('../types').AuthUser;
+    }>('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+
+  register: (data: {
+    role: 'student' | 'teacher';
+    user_id: string;
+    name: string;
+    password: string;
+    department?: string;
+    classroom_id?: string;
+    classroom_name?: string;
+  }) =>
+    request<{
+      access_token: string;
+      token_type: string;
+      expires_in: number;
+      user: import('../types').AuthUser;
+    }>('/auth/register', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+
+  getMe: () => request<import('../types').AuthUser>('/auth/me'),
 
   // Classrooms & Groups
   listClassrooms: (teacherId?: string) => {

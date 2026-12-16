@@ -16,7 +16,7 @@ interface VivaInterfaceProps {
   questions: VivaQuestion[];
   activeQuestionIndex: number;
   onSelectQuestion: (index: number) => void;
-  onSubmitAnswer: (questionId: string, answerText: string) => Promise<void>;
+  onSubmitAllAnswers: (answers: Array<{ questionId: string; answerText: string }>) => Promise<void>;
   isSubmittingAnswer: boolean;
   onRegenerateQuestions?: () => void;
   isGeneratingQuestions?: boolean;
@@ -26,19 +26,31 @@ export const VivaInterface: React.FC<VivaInterfaceProps> = ({
   questions,
   activeQuestionIndex,
   onSelectQuestion,
-  onSubmitAnswer,
+  onSubmitAllAnswers,
   isSubmittingAnswer,
   onRegenerateQuestions,
   isGeneratingQuestions = false,
 }) => {
-  const [answerInput, setAnswerInput] = useState('');
+  const [draftAnswers, setDraftAnswers] = useState<Record<string, string>>({});
   const activeQuestion = questions[activeQuestionIndex];
+  const answerInput = activeQuestion ? (draftAnswers[activeQuestion.id] || '') : '';
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!activeQuestion || !answerInput.trim() || isSubmittingAnswer) return;
-    await onSubmitAnswer(activeQuestion.id, answerInput.trim());
-    setAnswerInput('');
+  const unansweredQuestions = questions.filter((q) => !q.has_answer && !q.assessment);
+  const readyAnswers = unansweredQuestions
+    .map((q) => ({ questionId: q.id, answerText: (draftAnswers[q.id] || '').trim() }))
+    .filter((item) => item.answerText.length > 0);
+  const allReady = unansweredQuestions.length > 0 && readyAnswers.length === unansweredQuestions.length;
+
+  const handleSubmitAll = async () => {
+    if (!allReady || isSubmittingAnswer) return;
+    await onSubmitAllAnswers(readyAnswers);
+    setDraftAnswers((prev) => {
+      const next = { ...prev };
+      for (const item of readyAnswers) {
+        delete next[item.questionId];
+      }
+      return next;
+    });
   };
 
   if (questions.length === 0) {
@@ -100,7 +112,7 @@ export const VivaInterface: React.FC<VivaInterfaceProps> = ({
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 font-mono capitalize">
                       {q.difficulty}
                     </span>
-                    {hasAnswer && (
+                    {hasAnswer ? (
                       <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
                         verdict === 'Correct'
                           ? 'bg-emerald-50 text-emerald-800 border border-emerald-300'
@@ -110,7 +122,11 @@ export const VivaInterface: React.FC<VivaInterfaceProps> = ({
                       }`}>
                         {verdict || 'Answered'}
                       </span>
-                    )}
+                    ) : (draftAnswers[q.id] || '').trim().length > 0 ? (
+                      <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-sky-50 text-sky-700 border border-sky-200">
+                        Drafted
+                      </span>
+                    ) : null}
                   </div>
                 </div>
 
@@ -262,7 +278,7 @@ export const VivaInterface: React.FC<VivaInterfaceProps> = ({
               </div>
             ) : (
               /* Student Answer Form */
-              <form onSubmit={handleSubmit} className="space-y-4 pt-4 border-t border-slate-200">
+              <div className="space-y-4 pt-4 border-t border-slate-200">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                     Explain Your Reasoning In Your Own Words:
@@ -270,28 +286,66 @@ export const VivaInterface: React.FC<VivaInterfaceProps> = ({
                   <textarea
                     rows={4}
                     value={answerInput}
-                    onChange={(e) => setAnswerInput(e.target.value)}
+                    onChange={(e) => {
+                      if (!activeQuestion) return;
+                      const val = e.target.value;
+                      setDraftAnswers((prev) => ({ ...prev, [activeQuestion.id]: val }));
+                    }}
                     placeholder="Enter Explanation"
                     className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white font-sans"
                     disabled={isSubmittingAnswer}
                   />
                 </div>
 
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="text-xs text-slate-500 italic">
-                    Answers are dynamically evaluated against the Python AST and runtime traces.
+                    Drafts are saved per question. Answer all questions, then submit together below.
                   </p>
-                  <button
-                    type="submit"
-                    disabled={!answerInput.trim() || isSubmittingAnswer}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 text-white font-bold text-sm shadow-md hover:from-sky-500 hover:to-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
-                  >
-                    <Send className="w-4 h-4" />
-                    {isSubmittingAnswer ? 'Evaluating Answer...' : 'Submit Viva Explanation'}
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={activeQuestionIndex === 0}
+                      onClick={() => onSelectQuestion(activeQuestionIndex - 1)}
+                      className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    >
+                      Previous
+                    </button>
+                    <button
+                      type="button"
+                      disabled={activeQuestionIndex >= questions.length - 1}
+                      onClick={() => onSelectQuestion(activeQuestionIndex + 1)}
+                      className="px-3 py-1.5 rounded-lg border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    >
+                      Next Question
+                    </button>
+                  </div>
                 </div>
-              </form>
+              </div>
             )}
+          </div>
+        )}
+
+        {/* Collective Submit Bar for All Viva Questions */}
+        {unansweredQuestions.length > 0 && (
+          <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div className="text-xs text-slate-600">
+              <strong className="text-slate-900">
+                {readyAnswers.length} / {unansweredQuestions.length}
+              </strong>{' '}
+              {unansweredQuestions.length === 1 ? 'question' : 'questions'} drafted and ready to submit.
+              {!allReady && ' Complete all questions to enable submission.'}
+            </div>
+            <button
+              type="button"
+              onClick={handleSubmitAll}
+              disabled={!allReady || isSubmittingAnswer}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 text-white font-bold text-sm shadow-md hover:from-sky-500 hover:to-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            >
+              <Send className="w-4 h-4" />
+              {isSubmittingAnswer
+                ? 'Evaluating All Answers...'
+                : `Submit All Viva Answers (${readyAnswers.length}/${unansweredQuestions.length})`}
+            </button>
           </div>
         )}
       </div>

@@ -1,16 +1,29 @@
 """Database connection and session factory using SQLAlchemy."""
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine, text, event
 from sqlalchemy.orm import declarative_base, sessionmaker
 from app.config import settings
 
-# SQLite connection requires connect_args for check_same_thread
-connect_args = {"check_same_thread": False} if settings.database_url.startswith("sqlite") else {}
+# SQLite connection requires connect_args for check_same_thread and generous busy timeout
+connect_args = (
+    {"check_same_thread": False, "timeout": 30}
+    if settings.database_url.startswith("sqlite")
+    else {}
+)
 
 engine = create_engine(
     settings.database_url,
     connect_args=connect_args,
     echo=settings.debug
 )
+
+if settings.database_url.startswith("sqlite"):
+    @event.listens_for(engine, "connect")
+    def _set_sqlite_pragma(dbapi_connection, connection_record):
+        cursor = dbapi_connection.cursor()
+        cursor.execute("PRAGMA journal_mode=WAL")
+        cursor.execute("PRAGMA synchronous=NORMAL")
+        cursor.execute("PRAGMA busy_timeout=30000")
+        cursor.close()
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
@@ -44,6 +57,8 @@ def ensure_sqlite_columns():
             ("comprehension_reports", "needs_instructor_review", "BOOLEAN DEFAULT 0"),
             ("comprehension_reports", "multimodal_scores", "TEXT"),
             ("comprehension_reports", "recommended_interventions", "TEXT"),
+            ("students", "password_hash", "VARCHAR(256)"),
+            ("faculty", "password_hash", "VARCHAR(256)"),
         ]:
             try:
                 res = conn.execute(text(f"PRAGMA table_info({table})")).fetchall()

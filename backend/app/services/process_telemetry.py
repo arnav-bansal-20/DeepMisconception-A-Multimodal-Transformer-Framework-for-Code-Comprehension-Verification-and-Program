@@ -20,9 +20,9 @@ class ProcessTelemetryService:
 
         Rules:
         - S_INC_BASE = existing_incremental_score(edit_count)
-        - 0.00–0.30 paste ratio: S_INC = S_INC_BASE (no reduction)
-        - Above 0.30 and below 1.00: S_INC = S_INC_BASE * PASTE_FACTOR
-          where PASTE_FACTOR = (1 - paste_ratio) / 0.70, clamped to [0, 1]
+        - 0.00–0.40 paste ratio: S_INC = S_INC_BASE (no reduction)
+        - Above 0.40 and below 1.00: S_INC = S_INC_BASE * PASTE_FACTOR
+          where PASTE_FACTOR = (1 - paste_ratio) / 0.60, clamped to [0, 1]
         - 1.00 paste ratio: S_INC = 0.0 (total paste without incremental development)
         """
         # 1. Base incremental score from edit count
@@ -48,11 +48,13 @@ class ProcessTelemetryService:
         except (TypeError, ValueError):
             valid_paste_ratio = 0.0
 
-        # 2. Apply paste adjustment factor
-        if valid_paste_ratio <= 0.30:
+        # 2. Apply paste adjustment factor (up to 40% paste allowed without penalty)
+        if valid_paste_ratio <= 0.40:
             return s_inc_base
+        if valid_paste_ratio >= 0.98:
+            return 0.0
 
-        paste_factor = min(1.0, max(0.0, (1.0 - valid_paste_ratio) / 0.70))
+        paste_factor = min(1.0, max(0.0, (1.0 - valid_paste_ratio) / 0.60))
         return s_inc_base * paste_factor
 
     @classmethod
@@ -97,17 +99,34 @@ class ProcessTelemetryService:
         tn = sorted_events[-1].timestamp or t0
         total_duration = max(0.0, (tn - t0).total_seconds()) if (tn and t0) else 0.0
 
+        paste_events = [e for e in sorted_events if e.event_type == "paste"]
+        raw_edits = [e for e in sorted_events if e.event_type == "edit"]
+
+        # Deduplicate Monaco's simultaneous edit+paste firing for the exact same pasted block
+        manual_edits = []
+        for ed in raw_edits:
+            is_dup_paste = any(
+                (p.paste_length or 0) > 0
+                and p.paste_length == abs(ed.delta_chars or 0)
+                and ed.timestamp is not None
+                and p.timestamp is not None
+                and abs((p.timestamp - ed.timestamp).total_seconds()) <= 0.1
+                for p in paste_events
+            )
+            if not is_dup_paste:
+                manual_edits.append(ed)
+
         total_events = len(sorted_events)
-        edit_count = sum(1 for e in sorted_events if e.event_type == "edit")
-        paste_count = sum(1 for e in sorted_events if e.event_type == "paste")
+        edit_count = len(manual_edits)
+        paste_count = len(paste_events)
         run_count = sum(1 for e in sorted_events if e.event_type == "run")
         error_count = sum(
             1 for e in sorted_events 
             if e.event_type == "error" or (e.event_metadata and e.event_metadata.get("is_error"))
         )
 
-        total_chars_pasted = sum(e.paste_length or 0 for e in sorted_events if e.event_type == "paste")
-        total_chars_edited = sum(abs(e.delta_chars or 0) for e in sorted_events if e.event_type == "edit")
+        total_chars_pasted = sum(e.paste_length or 0 for e in paste_events)
+        total_chars_edited = sum(abs(e.delta_chars or 0) for e in manual_edits)
 
         total_content = total_chars_pasted + total_chars_edited
         paste_ratio = (total_chars_pasted / total_content) if total_content > 0 else 0.0
