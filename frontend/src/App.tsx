@@ -7,6 +7,7 @@ import { VivaView } from './views/VivaView';
 import { AssessmentResultsView } from './views/AssessmentResultsView';
 import { SessionHistoryView } from './views/SessionHistoryView';
 import { InstructorDashboardView } from './views/InstructorDashboardView';
+import { TeacherFollowupsView } from './views/TeacherFollowupsView';
 import { CodingSession, CodeSubmission, AuthUser } from './types';
 import { api, getAuthToken, setAuthToken, clearAuthToken } from './services/api';
 
@@ -63,9 +64,17 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
 
 export const App: React.FC = () => {
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
-  const [activeTab, setActiveTab] = useState<ActiveTab>('history');
+  const [activeTab, setActiveTab] = useState<ActiveTab>(() => {
+    const savedTab = localStorage.getItem('deepmisconception_active_tab') as ActiveTab | null;
+    return savedTab || 'history';
+  });
   const [currentSession, setCurrentSession] = useState<CodingSession | null>(null);
   const [serverOnline, setServerOnline] = useState<boolean>(true);
+
+  const updateActiveTab = (tab: ActiveTab) => {
+    setActiveTab(tab);
+    localStorage.setItem('deepmisconception_active_tab', tab);
+  };
 
   // Restore & verify JWT authenticated user from localStorage on mount
   useEffect(() => {
@@ -75,7 +84,14 @@ export const App: React.FC = () => {
       try {
         const user = JSON.parse(savedUser) as AuthUser;
         setCurrentUser(user);
-        setActiveTab(user.role === 'teacher' ? 'instructor' : 'history');
+        const savedTab = localStorage.getItem('deepmisconception_active_tab') as ActiveTab | null;
+        if (user.role === 'teacher') {
+          updateActiveTab('instructor');
+        } else if (savedTab && savedTab !== 'instructor') {
+          updateActiveTab(savedTab);
+        } else {
+          updateActiveTab('history');
+        }
         api.getMe().then((verifiedUser) => {
           setCurrentUser(verifiedUser);
           localStorage.setItem('deepmisconception_auth_user', JSON.stringify(verifiedUser));
@@ -83,14 +99,17 @@ export const App: React.FC = () => {
           // Token expired or invalid
           clearAuthToken();
           localStorage.removeItem('deepmisconception_auth_user');
+          localStorage.removeItem('deepmisconception_active_tab');
           setCurrentUser(null);
         });
       } catch {
         clearAuthToken();
         localStorage.removeItem('deepmisconception_auth_user');
+        localStorage.removeItem('deepmisconception_active_tab');
       }
     } else if (savedUser && !token) {
       localStorage.removeItem('deepmisconception_auth_user');
+      localStorage.removeItem('deepmisconception_active_tab');
     }
   }, []);
 
@@ -138,7 +157,7 @@ export const App: React.FC = () => {
       });
       setCurrentSession(session);
       localStorage.setItem('deepmisconception_active_session', JSON.stringify(session));
-      setActiveTab('workspace');
+      updateActiveTab('workspace');
     } catch (err: any) {
       alert(`Could not start problem: ${err.message}`);
     }
@@ -151,9 +170,9 @@ export const App: React.FC = () => {
     setCurrentUser(user);
     localStorage.setItem('deepmisconception_auth_user', JSON.stringify(user));
     if (user.role === 'teacher') {
-      setActiveTab('instructor');
+      updateActiveTab('instructor');
     } else {
-      setActiveTab('history');
+      updateActiveTab('history');
     }
   };
 
@@ -161,16 +180,18 @@ export const App: React.FC = () => {
     clearAuthToken();
     setCurrentUser(null);
     localStorage.removeItem('deepmisconception_auth_user');
-    setActiveTab('history');
+    localStorage.removeItem('deepmisconception_active_tab');
+    localStorage.removeItem('deepmisconception_instructor_tab');
+    updateActiveTab('history');
   };
 
   const handleSelectSession = (session: CodingSession) => {
     setCurrentSession(session);
     localStorage.setItem('deepmisconception_active_session', JSON.stringify(session));
     if (session.status === 'completed' || session.status === 'reviewed' || session.has_report) {
-      setActiveTab('assessment');
+      updateActiveTab('assessment');
     } else {
-      setActiveTab('workspace');
+      updateActiveTab('workspace');
     }
   };
 
@@ -182,10 +203,10 @@ export const App: React.FC = () => {
   const handleTabChange = (targetTab: ActiveTab) => {
     if (targetTab === 'instructor' && currentUser?.role !== 'teacher') {
       // Students cannot enter instructor studio
-      setActiveTab('history');
+      updateActiveTab('history');
       return;
     }
-    setActiveTab(targetTab);
+    updateActiveTab(targetTab);
   };
 
   // If not logged in, show the Login Page
@@ -205,14 +226,14 @@ export const App: React.FC = () => {
       />
 
       <main className="flex-1 pb-12">
-        <ErrorBoundary onReset={() => setActiveTab('workspace')}>
+        <ErrorBoundary onReset={() => updateActiveTab('workspace')}>
           {activeTab === 'workspace' && (
             <WorkspaceView
               session={currentSession}
               currentUser={currentUser}
               onCodeSubmitted={handleCodeSubmitted}
-              onNavigateToViva={() => setActiveTab('viva')}
-              onNavigateToResults={() => setActiveTab('assessment')}
+              onNavigateToViva={() => updateActiveTab('viva')}
+              onNavigateToResults={() => updateActiveTab('assessment')}
               onStartProblem={handleStartProblem}
               onSelectSession={handleSelectSession}
             />
@@ -221,7 +242,7 @@ export const App: React.FC = () => {
           {activeTab === 'viva' && (
             <VivaView
               session={currentSession}
-              onNavigateToResults={() => setActiveTab('assessment')}
+              onNavigateToResults={() => updateActiveTab('assessment')}
             />
           )}
 
@@ -229,9 +250,13 @@ export const App: React.FC = () => {
             <AssessmentResultsView
               session={currentSession}
               currentUser={currentUser}
-              onNavigateToWorkspace={() => setActiveTab('workspace')}
+              onNavigateToWorkspace={() => updateActiveTab('workspace')}
               onSelectSession={handleSelectSession}
             />
+          )}
+
+          {activeTab === 'followups' && currentUser.role === 'student' && (
+            <TeacherFollowupsView currentUser={currentUser} />
           )}
 
           {activeTab === 'history' && (
@@ -239,7 +264,7 @@ export const App: React.FC = () => {
               onSelectSession={handleSelectSession}
               onViewReport={(session) => {
                 handleSelectSession(session);
-                setActiveTab('assessment');
+                updateActiveTab('assessment');
               }}
               currentSessionId={currentSession?.id}
               currentUser={currentUser}

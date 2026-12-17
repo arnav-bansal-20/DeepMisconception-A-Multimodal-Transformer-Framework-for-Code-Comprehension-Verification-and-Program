@@ -46,8 +46,7 @@ plt.rcParams.update({
 })
 
 OUTPUT_DIRS = [
-    Path("figures/evaluation"),
-    Path("DeepMisconception/plots"),
+    Path("results/figures"),
     Path("frontend/public/figures/evaluation")
 ]
 for d in OUTPUT_DIRS:
@@ -205,7 +204,12 @@ def plot_graph4_five_fold_comparison(cv_data):
         for bar in bars:
             h = bar.get_height()
             ax.text(bar.get_x() + bar.get_width() / 2, h + 1.2, f"{h:.1f}%",
-                    ha="center", va="bottom", fontsize=7.5, fontweight="bold", color="#1E293B")
+                    ha="center", va="bottom", fontsize=7.5, fontweight="bold", color="#1E293B",
+                    zorder=5, bbox=dict(boxstyle="round,pad=0.1", facecolor="white", edgecolor="none", alpha=0.8))
+
+    mean_acc = cv_data["aggregate_macro_metrics"]["accuracy"]["mean"] * 100.0
+    ax.axhline(mean_acc, color="#DC2626", linestyle="--", linewidth=1.8, alpha=0.9, zorder=4,
+               label=f"Mean Accuracy ({mean_acc:.1f}%)")
 
     ax.set_ylabel("Validation Score (%)", fontweight="bold", labelpad=8)
     ax.set_title("Graph 4: Stratified Group-Aware 5-Fold Cross-Validation Performance Across Folds",
@@ -213,8 +217,8 @@ def plot_graph4_five_fold_comparison(cv_data):
     ax.set_xticks(x)
     ax.set_xticklabels(folds, fontweight="bold", fontsize=10)
     ax.set_ylim(60, 110)
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=4, frameon=True,
-              facecolor="#F8FAFC", edgecolor="#CBD5E1", fontsize=9)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=5, frameon=True,
+              facecolor="#F8FAFC", edgecolor="#CBD5E1", fontsize=8.5)
 
     plt.tight_layout()
     save_to_all(fig, "five_fold_cv_performance.png")

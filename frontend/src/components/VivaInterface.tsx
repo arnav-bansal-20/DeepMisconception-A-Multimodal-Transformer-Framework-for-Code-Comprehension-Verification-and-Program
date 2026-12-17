@@ -134,9 +134,16 @@ export const VivaInterface: React.FC<VivaInterfaceProps> = ({
                   {q.question_text}
                 </p>
 
-                <div className="mt-2 flex items-center gap-2 text-[11px] text-slate-500 font-medium">
-                  <span className="text-sky-700 font-mono">Concept:</span>
-                  <span className="truncate">{q.concept}</span>
+                <div className="mt-2 flex items-center justify-between gap-2 text-[11px] text-slate-500 font-medium">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="text-sky-700 font-mono">Concept:</span>
+                    <span className="truncate">{q.concept}</span>
+                  </div>
+                  {(q.rubric as any)?.source === 'teacher' && (
+                    <span className="shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold">
+                      Instructor
+                    </span>
+                  )}
                 </div>
               </div>
             );
@@ -151,9 +158,16 @@ export const VivaInterface: React.FC<VivaInterfaceProps> = ({
             {/* Header info */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
               <div>
-                <span className="text-xs font-mono font-bold text-sky-700 uppercase tracking-wider">
-                  Targeted Concept: {activeQuestion.concept}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-mono font-bold text-sky-700 uppercase tracking-wider">
+                    Targeted Concept: {activeQuestion.concept}
+                  </span>
+                  {(activeQuestion.rubric as any)?.source === 'teacher' && (
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold">
+                      Asked by {(activeQuestion.rubric as any)?.teacher_name || 'Instructor'}
+                    </span>
+                  )}
+                </div>
                 <h2 className="text-lg font-bold text-slate-900 mt-1">
                   Question #{activeQuestionIndex + 1}
                 </h2>

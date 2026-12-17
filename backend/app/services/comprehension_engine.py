@@ -164,17 +164,26 @@ class ComprehensionEngine:
             .order_by(CodeSubmission.created_at.desc())
             .first()
         )
-        questions = (
+        all_questions = (
             db.query(VivaQuestion)
             .filter(VivaQuestion.session_id == session_id)
             .order_by(VivaQuestion.created_at.asc())
             .all()
         )
-        assessments = (
-            db.query(AnswerAssessment)
-            .filter(AnswerAssessment.session_id == session_id)
-            .all()
-        )
+        # Exclude post-assessment teacher follow-up questions so they play no role in ML prediction or diagnostic scores
+        teacher_q_ids = {
+            q.id for q in all_questions
+            if isinstance(q.rubric, dict) and q.rubric.get("source") == "teacher"
+        }
+        questions = [q for q in all_questions if q.id not in teacher_q_ids]
+        assessments = [
+            a for a in (
+                db.query(AnswerAssessment)
+                .filter(AnswerAssessment.session_id == session_id)
+                .all()
+            )
+            if a.question_id not in teacher_q_ids
+        ]
         proc_events = (
             db.query(ProcessEvent)
             .filter(ProcessEvent.session_id == session_id)
@@ -546,29 +555,47 @@ class ComprehensionEngine:
             })
 
         # 3. Coding-Process Telemetry Evidence
-        if proc_features and getattr(proc_features, "paste_ratio", 0.0) >= 0.40:
+        has_heavy_paste = bool(proc_features and getattr(proc_features, "paste_ratio", 0.0) >= 0.40)
+        if has_heavy_paste:
+            paste_pct = int(round(proc_features.paste_ratio * 100))
             misconceptions_table.append({
-                "concept": "Coding-Process Observation",
-                "evidence": f"Telemetry recorded {proc_features.paste_count} paste event(s) accounting for {int(proc_features.paste_ratio * 100)}% of inserted code.",
+                "concept": "Limited Incremental Authoring Evidence",
+                "evidence": f"Telemetry recorded {proc_features.paste_count} paste event(s) accounting for {paste_pct}% of inserted code (S_incremental = {proc_features.incremental_score:.2f}, S_process = {proc_features.process_score:.2f}).",
                 "pattern": "Coding-process evidence",
-                "interpretation": "Context only: Significant block paste observed. Note that pasted code alone does not prove unauthorized source usage or a conceptual flaw; oral viva explanations verify comprehension."
+                "interpretation": f"Partial process signal: {paste_pct}% of the solution was pasted in block(s) rather than typed incrementally. While pasted code does not prove misconduct or a conceptual error, independent problem-solving progression is unverified—confirm via live follow-up: {targeted_question}"
             })
 
-        # 4. Assessment Output Uncertainty / Prediction Discrepancy (Requirements 5 & 7)
-        # If the Transformer predicted Partial Understanding or Possible Misconception,
-        # but recorded evidence across all modalities (code + viva + process) shows no demonstrated misunderstanding or incomplete explanation:
-        if (overall_label in ("Partial Understanding", "Possible Misconception") 
-            and not has_demonstrated_flaw 
-            and not has_incomplete_explanation 
-            and not has_code_error):
-            
+        # 4. Grounded Reason for Partial / Uncertain Neural Prediction (Requirements 5 & 7)
+        if (overall_label in ("Partial Understanding", "Possible Misconception")
+            and not has_demonstrated_flaw
+            and not has_incomplete_explanation
+            and not has_code_error
+            and not has_heavy_paste):
+
             diag_pct = int(round(composite_score * 100))
-            misconceptions_table.append({
-                "concept": "Assessment Output Uncertainty",
-                "evidence": f"Diagnostic score is {diag_pct}%: Code passed all test assertions with clean exit code; all {len(assessments)} evaluated viva response(s) were assessed as correct for the questions asked; process telemetry reflects normal iterative development.",
-                "pattern": "Unexplained prediction variance",
-                "interpretation": f"The model's {overall_label} prediction cannot be adequately explained by the available observations. Recorded code, viva explanations, and process features satisfy evaluated criteria without demonstrated errors. Follow-up recommended: {targeted_question}"
-            })
+            probs = (transformer_pred or {}).get("class_probabilities") or {}
+            p_u = float(probs.get("Understood", 0.0))
+            p_p = float(probs.get("Partial Understanding", 0.0))
+            p_m = float(probs.get("Possible Misconception", 0.0))
+            prob_str = f"Model probabilities: Understood={p_u:.1%}, Partial={p_p:.1%}, Misconception={p_m:.1%}."
+            assessed_concepts = ", ".join(
+                dict.fromkeys(q.concept for q in questions if q.concept)
+            ) or "core logic"
+
+            if len(assessments) <= 2:
+                misconceptions_table.append({
+                    "concept": "Limited Viva Coverage & Neural Confidence",
+                    "evidence": f"Diagnostic score is {diag_pct}% (code passed cleanly; {len(assessments)} viva question(s) answered correctly on {assessed_concepts}). {prob_str}",
+                    "pattern": "Unexplained prediction variance",
+                    "interpretation": f"Only {len(assessments)} viva question(s) were evaluated, providing narrow conceptual coverage across edge cases. Combined with neural confidence ({p_p:.1%} Partial vs. {p_u:.1%} Understood, {p_m:.1%} Misconception), full mastery is not yet confirmed. Follow-up recommended: {targeted_question}"
+                })
+            else:
+                misconceptions_table.append({
+                    "concept": "Assessment Output Uncertainty",
+                    "evidence": f"Diagnostic score is {diag_pct}% ({len(assessments)}/{len(assessments)} viva answers graded Correct; clean execution and iterative process). {prob_str}",
+                    "pattern": "Unexplained prediction variance",
+                    "interpretation": f"All evaluated code, viva, and process criteria passed without errors, while the Multimodal Transformer assigned {p_p:.1%} to {overall_label} (and {p_m:.1%} to Possible Misconception) due to cross-modal embedding alignment sensitivity. Probe edge cases to confirm full mastery: {targeted_question}"
+                })
 
         # Code & Execution Evidence (Template Section 6)
         ast_sum = (latest_sub.ast_summary or {}) if latest_sub else {}

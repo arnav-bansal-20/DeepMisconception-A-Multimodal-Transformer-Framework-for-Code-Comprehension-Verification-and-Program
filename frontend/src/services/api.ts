@@ -214,6 +214,29 @@ export const api = {
       }),
     }),
 
+  createTeacherVivaQuestion: (data: {
+    session_id: string;
+    question_text: string;
+    concept?: string;
+    difficulty?: string;
+    expected_reasoning?: string;
+    teacher_name?: string;
+  }) =>
+    request<VivaQuestion>('/viva/teacher-question', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+
+  getTeacherQuestionsBySession: (sessionId: string) =>
+    request<Array<VivaQuestion & { session_title?: string; student_id?: string; student_name?: string; teacher_name?: string }>>(
+      `/viva/teacher-questions/session/${encodeURIComponent(sessionId)}`
+    ),
+
+  getTeacherQuestionsByStudent: (studentId: string) =>
+    request<Array<VivaQuestion & { session_title?: string; student_id?: string; student_name?: string; teacher_name?: string }>>(
+      `/viva/teacher-questions/student/${encodeURIComponent(studentId)}`
+    ),
+
   submitVivaAnswer: (questionId: string, studentAnswer: string) =>
     request<AnswerAssessment>('/viva/evaluate', {
       method: 'POST',

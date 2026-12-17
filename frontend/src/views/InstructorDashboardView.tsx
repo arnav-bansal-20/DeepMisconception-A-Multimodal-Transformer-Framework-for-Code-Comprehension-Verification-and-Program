@@ -16,6 +16,9 @@ import {
   ChevronDown,
   ChevronUp,
   GraduationCap,
+  MessageSquarePlus,
+  Send,
+  X,
 } from 'lucide-react';
 import { 
   CodingSession, 
@@ -41,7 +44,14 @@ export const InstructorDashboardView: React.FC<InstructorDashboardViewProps> = (
   onSelectSession,
   currentUser,
 }) => {
-  const [activeTab, setActiveTab] = useState<'reports' | 'authoring'>('reports');
+  const [activeTab, setActiveTab] = useState<'reports' | 'authoring'>(() => {
+    const saved = localStorage.getItem('deepmisconception_instructor_tab');
+    return saved === 'authoring' ? 'authoring' : 'reports';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('deepmisconception_instructor_tab', activeTab);
+  }, [activeTab]);
   const [overview, setOverview] = useState<InstructorOverview | null>(null);
   const [sessions, setSessions] = useState<CodingSession[]>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
@@ -87,6 +97,61 @@ export const InstructorDashboardView: React.FC<InstructorDashboardViewProps> = (
 
   // Group sessions by unique student
   const [collapsedStudents, setCollapsedStudents] = useState<Record<string, boolean>>({});
+
+  // Teacher Ask Viva Question Modal State
+  const [askQuestionSession, setAskQuestionSession] = useState<CodingSession | null>(null);
+  const [teacherQuestionText, setTeacherQuestionText] = useState('');
+  const [teacherQuestionConcept, setTeacherQuestionConcept] = useState('Instructor Follow-up');
+  const [teacherExpectedReasoning, setTeacherExpectedReasoning] = useState('');
+  const [sessionVivaQuestions, setSessionVivaQuestions] = useState<VivaQuestion[]>([]);
+  const [isLoadingVivaQs, setIsLoadingVivaQs] = useState(false);
+  const [isSendingTeacherQ, setIsSendingTeacherQ] = useState(false);
+  const [teacherQSuccess, setTeacherQSuccess] = useState(false);
+  const [teacherQError, setTeacherQError] = useState<string | null>(null);
+
+  const handleOpenAskQuestion = async (session: CodingSession) => {
+    setAskQuestionSession(session);
+    setTeacherQuestionText('');
+    setTeacherQuestionConcept('Instructor Follow-up');
+    setTeacherExpectedReasoning('');
+    setTeacherQSuccess(false);
+    setTeacherQError(null);
+    setIsLoadingVivaQs(true);
+    try {
+      const qs = await api.getTeacherQuestionsBySession(session.id);
+      setSessionVivaQuestions(qs);
+    } catch {
+      setSessionVivaQuestions([]);
+    } finally {
+      setIsLoadingVivaQs(false);
+    }
+  };
+
+  const handleSendTeacherQuestion = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!askQuestionSession || !teacherQuestionText.trim() || isSendingTeacherQ) return;
+    setIsSendingTeacherQ(true);
+    setTeacherQError(null);
+    setTeacherQSuccess(false);
+    try {
+      const created = await api.createTeacherVivaQuestion({
+        session_id: askQuestionSession.id,
+        question_text: teacherQuestionText.trim(),
+        concept: teacherQuestionConcept.trim() || 'Instructor Follow-up',
+        expected_reasoning: teacherExpectedReasoning.trim() || undefined,
+        teacher_name: currentUser?.name,
+      });
+      setSessionVivaQuestions((prev) => [...prev, created]);
+      setTeacherQuestionText('');
+      setTeacherExpectedReasoning('');
+      setTeacherQSuccess(true);
+      fetchData();
+    } catch (err: any) {
+      setTeacherQError(err.message || 'Failed to send viva question.');
+    } finally {
+      setIsSendingTeacherQ(false);
+    }
+  };
 
   const toggleStudentCollapse = (key: string) => {
     setCollapsedStudents((prev) => ({
@@ -539,12 +604,22 @@ export const InstructorDashboardView: React.FC<InstructorDashboardViewProps> = (
                                   </span>
                                 </td>
                                 <td className="py-3.5 px-4 text-right">
-                                  <button
-                                    onClick={() => handleInspectStudentReport(s)}
-                                    className="px-3.5 py-1.5 bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 hover:border-indigo-600 rounded-lg font-bold text-[11px] transition-all shadow-sm"
-                                  >
-                                    Inspect Report
-                                  </button>
+                                  <div className="inline-flex items-center justify-end gap-2">
+                                    <button
+                                      type="button"
+                                      onClick={() => handleOpenAskQuestion(s)}
+                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200 hover:border-sky-600 rounded-lg font-bold text-[11px] transition-all shadow-sm"
+                                    >
+                                      <MessageSquarePlus className="w-3.5 h-3.5" />
+                                      <span>Ask Viva Question</span>
+                                    </button>
+                                    <button
+                                      onClick={() => handleInspectStudentReport(s)}
+                                      className="px-3.5 py-1.5 bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 hover:border-indigo-600 rounded-lg font-bold text-[11px] transition-all shadow-sm"
+                                    >
+                                      Inspect Report
+                                    </button>
+                                  </div>
                                 </td>
                               </tr>
                             ))}
@@ -1046,6 +1121,167 @@ export const InstructorDashboardView: React.FC<InstructorDashboardViewProps> = (
                 </div>
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* Ask Viva Question Modal */}
+      {askQuestionSession && (
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-sky-700">
+                  Targeted Follow-Up Viva
+                </span>
+                <h3 className="text-base font-bold text-slate-900">
+                  {askQuestionSession.student_name} ({askQuestionSession.student_id}) &bull; {askQuestionSession.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAskQuestionSession(null)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6 overflow-y-auto space-y-6">
+              <form onSubmit={handleSendTeacherQuestion} className="space-y-4">
+                <div>
+                  <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-700 mb-1">
+                    Targeted Follow-Up Question
+                  </label>
+                  <textarea
+                    rows={3}
+                    required
+                    minLength={5}
+                    value={teacherQuestionText}
+                    onChange={(e) => setTeacherQuestionText(e.target.value)}
+                    placeholder="e.g., What does your function return if n <= 0, and how does the accumulator state change?"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-700 mb-1">
+                      Concept Focus
+                    </label>
+                    <input
+                      type="text"
+                      value={teacherQuestionConcept}
+                      onChange={(e) => setTeacherQuestionConcept(e.target.value)}
+                      placeholder="e.g., Boundary Invariant"
+                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-700 mb-1">
+                      Expected Reasoning (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      value={teacherExpectedReasoning}
+                      onChange={(e) => setTeacherExpectedReasoning(e.target.value)}
+                      placeholder="Key mechanism expected in answer"
+                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white"
+                    />
+                  </div>
+                </div>
+
+                {teacherQError && (
+                  <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium">
+                    {teacherQError}
+                  </div>
+                )}
+                {teacherQSuccess && (
+                <div className="flex items-center gap-2">
+                  <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <span>Question sent! It is now visible in the student's Follow-ups page.</span>
+                  </div>
+                </div>
+                )}
+
+                <div className="flex items-center justify-end gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setAskQuestionSession(null)}
+                    className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900"
+                  >
+                    Close
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={!teacherQuestionText.trim() || isSendingTeacherQ}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-sm disabled:opacity-50 transition-all"
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                    <span>{isSendingTeacherQ ? 'Sending...' : 'Send Viva Question'}</span>
+                  </button>
+                </div>
+              </form>
+
+              {/* Existing Viva Questions & Student Responses for This Session */}
+              <div className="border-t border-slate-200 pt-4 space-y-3">
+                <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
+                  Session Viva Questions & Student Responses ({sessionVivaQuestions.length})
+                </h4>
+                {isLoadingVivaQs ? (
+                  <p className="text-xs text-slate-500">Loading session viva questions...</p>
+                ) : sessionVivaQuestions.length === 0 ? (
+                  <p className="text-xs text-slate-500 italic">No viva questions recorded for this session yet.</p>
+                ) : (
+                  <div className="space-y-3">
+                    {sessionVivaQuestions.map((vq, i) => {
+                      const isTeacher = (vq.rubric as any)?.source === 'teacher';
+                      return (
+                        <div key={vq.id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2 text-xs">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-bold text-slate-900">
+                              Q{i + 1}: {vq.concept}
+                            </span>
+                            <div className="flex items-center gap-1.5">
+                              {isTeacher && (
+                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                  Instructor Question
+                                </span>
+                              )}
+                              {vq.assessment ? (
+                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                                  vq.assessment.answer_label === 'Correct'
+                                    ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                                    : vq.assessment.answer_label === 'Partially Correct'
+                                    ? 'bg-amber-50 text-amber-800 border-amber-300'
+                                    : 'bg-rose-50 text-rose-800 border-rose-300'
+                                }`}>
+                                  {vq.assessment.answer_label}
+                                </span>
+                              ) : (
+                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
+                                  Awaiting Student Answer
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                          <p className="text-slate-800 font-medium">{vq.question_text}</p>
+                          {vq.assessment && (
+                            <div className="bg-white p-2.5 rounded-lg border border-slate-200 space-y-1">
+                              <div className="text-[10px] font-mono uppercase text-slate-500 font-bold">
+                                Student Response:
+                              </div>
+                              <p className="text-slate-700 italic">"{vq.assessment.student_answer}"</p>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       )}

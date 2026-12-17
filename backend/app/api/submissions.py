@@ -75,6 +75,8 @@ def submit_code(sub_in: CodeSubmissionCreate, db: Session = Depends(get_db)):
                 .all()
             )
             for old_q in unanswered_qs:
+                if isinstance(old_q.rubric, dict) and old_q.rubric.get("source") == "teacher":
+                    continue
                 db.delete(old_q)
             db.commit()
 

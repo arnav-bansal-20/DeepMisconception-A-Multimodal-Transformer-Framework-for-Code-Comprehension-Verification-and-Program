@@ -10,6 +10,7 @@ from app.models.viva_question import VivaQuestion
 from app.models.answer_assessment import AnswerAssessment
 from app.schemas.viva import (
     VivaGenerateRequest,
+    TeacherVivaQuestionCreate,
     VivaQuestionResponse,
     VivaAnswerSubmit,
     AnswerAssessmentResponse,
@@ -61,6 +62,8 @@ def generate_viva_questions(req: VivaGenerateRequest, db: Session = Depends(get_
         .all()
     )
     for old_q in unanswered_qs:
+        if isinstance(old_q.rubric, dict) and old_q.rubric.get("source") == "teacher":
+            continue
         db.delete(old_q)
     db.flush()
 
@@ -113,6 +116,102 @@ def generate_viva_questions(req: VivaGenerateRequest, db: Session = Depends(get_
         )
 
     return response
+
+
+@router.post("/teacher-question", response_model=VivaQuestionResponse, status_code=status.HTTP_201_CREATED)
+def create_teacher_viva_question(req: TeacherVivaQuestionCreate, db: Session = Depends(get_db)):
+    """Allow an instructor to add a targeted follow-up viva question for a specific student session."""
+    session = db.query(CodingSession).filter(CodingSession.id == req.session_id).first()
+    if not session:
+        raise HTTPException(status_code=404, detail="Coding session not found")
+
+    latest_sub = (
+        db.query(CodeSubmission)
+        .filter(CodeSubmission.session_id == req.session_id)
+        .order_by(CodeSubmission.created_at.desc())
+        .first()
+    )
+
+    teacher_label = (req.teacher_name or session.teacher_name or "Instructor").strip()
+    vq = VivaQuestion(
+        session_id=session.id,
+        submission_id=latest_sub.id if latest_sub else None,
+        question_text=req.question_text.strip(),
+        focal_code=req.focal_code.strip() if req.focal_code and req.focal_code.strip() else None,
+        concept=(req.concept or "Instructor Follow-up").strip(),
+        difficulty=(req.difficulty or "medium").strip(),
+        expected_reasoning=req.expected_reasoning.strip() if req.expected_reasoning and req.expected_reasoning.strip() else None,
+        rubric={"source": "teacher", "teacher_name": teacher_label},
+        misconception_indicators=[],
+    )
+    db.add(vq)
+    db.commit()
+    db.refresh(vq)
+    return VivaQuestionResponse.model_validate(vq)
+
+
+def _serialize_teacher_question(q: VivaQuestion, session: CodingSession) -> dict:
+    has_ans = q.assessment is not None
+    assessment_dict = AnswerAssessmentResponse.model_validate(q.assessment).model_dump() if has_ans and q.assessment else None
+    q_dict = VivaQuestionResponse(
+        id=q.id,
+        session_id=q.session_id,
+        submission_id=q.submission_id,
+        question_text=q.question_text,
+        focal_code=q.focal_code,
+        concept=q.concept,
+        difficulty=q.difficulty,
+        expected_reasoning=q.expected_reasoning,
+        rubric=q.rubric,
+        misconception_indicators=q.misconception_indicators,
+        created_at=q.created_at,
+        has_answer=has_ans,
+        assessment=assessment_dict,
+    ).model_dump()
+    q_dict["session_title"] = session.title
+    q_dict["student_id"] = session.student_id
+    q_dict["student_name"] = session.student_name
+    q_dict["teacher_name"] = (q.rubric or {}).get("teacher_name") if isinstance(q.rubric, dict) else session.teacher_name
+    return q_dict
+
+
+@router.get("/teacher-questions/session/{session_id}", summary="List teacher follow-up questions for a session")
+def get_teacher_questions_by_session(session_id: str, db: Session = Depends(get_db)):
+    """Retrieve all teacher-asked follow-up questions and student responses for a specific session."""
+    session = db.query(CodingSession).filter(CodingSession.id == session_id).first()
+    if not session:
+        raise HTTPException(status_code=404, detail="Coding session not found")
+    questions = (
+        db.query(VivaQuestion)
+        .filter(VivaQuestion.session_id == session_id)
+        .order_by(VivaQuestion.created_at.desc())
+        .all()
+    )
+    return [
+        _serialize_teacher_question(q, session)
+        for q in questions
+        if isinstance(q.rubric, dict) and q.rubric.get("source") == "teacher"
+    ]
+
+
+@router.get("/teacher-questions/student/{student_id}", summary="List all teacher follow-up questions for a student")
+def get_teacher_questions_by_student(student_id: str, db: Session = Depends(get_db)):
+    """Retrieve all teacher-asked follow-up questions across all sessions for a given student."""
+    sessions = db.query(CodingSession).filter(CodingSession.student_id == student_id).all()
+    sess_map = {s.id: s for s in sessions}
+    if not sess_map:
+        return []
+    questions = (
+        db.query(VivaQuestion)
+        .filter(VivaQuestion.session_id.in_(list(sess_map.keys())))
+        .order_by(VivaQuestion.created_at.desc())
+        .all()
+    )
+    return [
+        _serialize_teacher_question(q, sess_map[q.session_id])
+        for q in questions
+        if isinstance(q.rubric, dict) and q.rubric.get("source") == "teacher"
+    ]
 
 
 @router.post("/evaluate", response_model=AnswerAssessmentResponse, status_code=status.HTTP_201_CREATED)
@@ -216,6 +315,9 @@ def get_session_viva_questions(session_id: str, db: Session = Depends(get_db)):
     
     response = []
     for q in questions:
+        # Keep post-assessment teacher follow-up questions on the dedicated Follow-ups page
+        if isinstance(q.rubric, dict) and q.rubric.get("source") == "teacher":
+            continue
         has_ans = q.assessment is not None
         assessment_dict = None
         if has_ans and q.assessment:
@@ -239,3 +341,99 @@ def get_session_viva_questions(session_id: str, db: Session = Depends(get_db)):
         response.append(q_resp)
 
     return response
+
+
+@router.post("/teacher-question", response_model=VivaQuestionResponse, status_code=status.HTTP_201_CREATED)
+def create_teacher_viva_question(req: TeacherVivaQuestionCreate, db: Session = Depends(get_db)):
+    """Allow an instructor to add a targeted follow-up viva question for a specific student session."""
+    session = db.query(CodingSession).filter(CodingSession.id == req.session_id).first()
+    if not session:
+        raise HTTPException(status_code=404, detail="Coding session not found")
+
+    latest_sub = (
+        db.query(CodeSubmission)
+        .filter(CodeSubmission.session_id == req.session_id)
+        .order_by(CodeSubmission.created_at.desc())
+        .first()
+    )
+
+    teacher_label = (req.teacher_name or session.teacher_name or "Instructor").strip()
+    vq = VivaQuestion(
+        session_id=session.id,
+        submission_id=latest_sub.id if latest_sub else None,
+        question_text=req.question_text.strip(),
+        focal_code=req.focal_code.strip() if req.focal_code and req.focal_code.strip() else None,
+        concept=(req.concept or "Instructor Follow-up").strip(),
+        difficulty=(req.difficulty or "medium").strip(),
+        expected_reasoning=req.expected_reasoning.strip() if req.expected_reasoning and req.expected_reasoning.strip() else None,
+        rubric={"source": "teacher", "teacher_name": teacher_label},
+        misconception_indicators=[],
+    )
+    db.add(vq)
+    db.commit()
+    db.refresh(vq)
+    return VivaQuestionResponse.model_validate(vq)
+
+
+def _serialize_teacher_question(q: VivaQuestion, session: CodingSession) -> dict:
+    has_ans = q.assessment is not None
+    assessment_dict = AnswerAssessmentResponse.model_validate(q.assessment).model_dump() if has_ans and q.assessment else None
+    q_dict = VivaQuestionResponse(
+        id=q.id,
+        session_id=q.session_id,
+        submission_id=q.submission_id,
+        question_text=q.question_text,
+        focal_code=q.focal_code,
+        concept=q.concept,
+        difficulty=q.difficulty,
+        expected_reasoning=q.expected_reasoning,
+        rubric=q.rubric,
+        misconception_indicators=q.misconception_indicators,
+        created_at=q.created_at,
+        has_answer=has_ans,
+        assessment=assessment_dict,
+    ).model_dump()
+    q_dict["session_title"] = session.title
+    q_dict["student_id"] = session.student_id
+    q_dict["student_name"] = session.student_name
+    q_dict["teacher_name"] = (q.rubric or {}).get("teacher_name") if isinstance(q.rubric, dict) else session.teacher_name
+    return q_dict
+
+
+@router.get("/teacher-questions/session/{session_id}", summary="List teacher follow-up questions for a session")
+def get_teacher_questions_by_session(session_id: str, db: Session = Depends(get_db)):
+    """Retrieve all teacher-asked follow-up questions and student responses for a specific session."""
+    session = db.query(CodingSession).filter(CodingSession.id == session_id).first()
+    if not session:
+        raise HTTPException(status_code=404, detail="Coding session not found")
+    questions = (
+        db.query(VivaQuestion)
+        .filter(VivaQuestion.session_id == session_id)
+        .order_by(VivaQuestion.created_at.desc())
+        .all()
+    )
+    return [
+        _serialize_teacher_question(q, session)
+        for q in questions
+        if isinstance(q.rubric, dict) and q.rubric.get("source") == "teacher"
+    ]
+
+
+@router.get("/teacher-questions/student/{student_id}", summary="List all teacher follow-up questions for a student")
+def get_teacher_questions_by_student(student_id: str, db: Session = Depends(get_db)):
+    """Retrieve all teacher-asked follow-up questions across all sessions for a given student."""
+    sessions = db.query(CodingSession).filter(CodingSession.student_id == student_id).all()
+    sess_map = {s.id: s for s in sessions}
+    if not sess_map:
+        return []
+    questions = (
+        db.query(VivaQuestion)
+        .filter(VivaQuestion.session_id.in_(list(sess_map.keys())))
+        .order_by(VivaQuestion.created_at.desc())
+        .all()
+    )
+    return [
+        _serialize_teacher_question(q, sess_map[q.session_id])
+        for q in questions
+        if isinstance(q.rubric, dict) and q.rubric.get("source") == "teacher"
+    ]

@@ -11,6 +11,17 @@ class VivaGenerateRequest(BaseModel):
     count: int = Field(default=3, ge=1, le=5)
 
 
+class TeacherVivaQuestionCreate(BaseModel):
+    """Schema for an instructor asking a targeted follow-up viva question on a student session."""
+    session_id: str
+    question_text: str = Field(..., min_length=5, description="Targeted viva question from the instructor")
+    concept: str = Field(default="Instructor Follow-up", max_length=128)
+    difficulty: str = Field(default="medium", max_length=32)
+    focal_code: Optional[str] = None
+    expected_reasoning: Optional[str] = None
+    teacher_name: Optional[str] = None
+
+
 class VivaQuestionResponse(BaseModel):
     """Schema for a dynamically generated viva question."""
     id: str
